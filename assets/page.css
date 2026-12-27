@@ -1,0 +1,25 @@
+/* The small pages: passes, shared ride, club. Rules in DESIGN.md, same tokens as index.html. */
+@font-face{font-family:Lit;font-weight:700;src:url(fonts/serif_bold.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Int;font-weight:400;src:url(fonts/sans_regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Int;font-weight:600 700;src:url(fonts/sans_semibold.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Num;font-weight:800;src:url(fonts/numeral_heavy.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--bg:#06121e;--panel:#0d2030;--text:#f1f6fa;--muted:#94aabb;--accent:#2bb8e6;--onAccent:#03131e;--signal:#fac929;--sign:#6b3d26;
+  --line:color-mix(in srgb,var(--text) 12%,transparent);--strong:color-mix(in srgb,var(--text) 24%,transparent);
+  --serif:Lit,ui-serif,"New York",Georgia,serif;--mono:ui-monospace,"SF Mono",Menlo,monospace;--num:Num,Impact,"Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;background:url(grain.png) 0 0/96px,radial-gradient(460px at 0 0,color-mix(in srgb,var(--accent) 8%,transparent),transparent) no-repeat,var(--bg)}
+body{margin:0 auto;max-width:680px;padding:calc(10px + env(safe-area-inset-top)) 20px calc(40px + env(safe-area-inset-bottom));color:var(--text);font:17px/1.5 Int,-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}img,svg{display:block;max-width:100%}a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+h1,h2{font-family:var(--serif);font-weight:700;line-height:1.08;letter-spacing:-.015em;text-wrap:balance;overflow-wrap:anywhere}h1{font-size:clamp(38px,10.5vw,60px)}h2{font-size:25px;margin:44px 0 6px}
+.home{display:inline-flex;align-items:center;min-height:44px;font:700 20px var(--serif);color:var(--text);text-decoration:none}
+.k{font:500 13px/1.5 var(--mono);color:var(--muted)}.lead{color:var(--muted);font-size:18px;margin-top:14px;text-wrap:pretty}
+header{margin:26px 0 0}header h1{margin-top:6px}
+.figs{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:22px}.figs b{display:block;font:800 clamp(56px,17vw,92px)/.95 var(--num);font-variant-numeric:tabular-nums}
+.snow{border:1px solid color-mix(in srgb,var(--signal) 45%,transparent);border-radius:6px;padding:14px 16px;margin-top:24px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;min-height:52px;padding:13px 0;border-bottom:1px solid var(--line);color:var(--text);text-decoration:none}.row span:last-child{white-space:nowrap}
+.btn{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:6px;padding:0 18px;margin-top:10px;font-weight:600;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);color:var(--accent);text-decoration:none}.btn.on{background:var(--accent);color:var(--onAccent)}
+.acts{margin-top:24px}.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:12px}.photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px}
+.signs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.sign{background:var(--sign);border:2px solid var(--text);border-radius:6px;padding:8px 14px;color:var(--text);text-decoration:none;font-weight:600}.sign small{display:block;font:500 12px var(--mono);opacity:.85}
+.road{margin-top:24px;width:100%;height:auto;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+footer{margin-top:52px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}footer a{display:inline-flex;align-items:center;min-height:44px;margin-right:18px;color:var(--text)}
