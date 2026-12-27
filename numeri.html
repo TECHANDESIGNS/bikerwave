@@ -22,6 +22,7 @@ input,select{min-height:44px;padding:0 12px;border-radius:6px;border:1px solid v
 .err{border-left:3px solid var(--warn);padding-left:12px;color:var(--text)}.err:empty{display:none}.code{font-size:28px!important;letter-spacing:.35em;text-align:center;min-height:60px}
 .qr{background:#fff;border-radius:6px;padding:12px;width:204px;height:204px}.key{font:500 14px/1.6 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 12px;user-select:all;-webkit-user-select:all}
 .steps li{display:grid;gap:10px;padding:14px 0;border-top:1px solid var(--line)}.steps b{font-weight:600}
+.apps{border:1px solid var(--strong);border-radius:6px;background:var(--panel);overflow:hidden}.apps>*{display:grid;width:100%;text-align:left;padding:12px 14px;min-height:58px;color:var(--text);text-decoration:none}.apps>*+*{border-top:1px solid var(--line)}
 /* frame */
 .app{display:grid;grid-template-columns:minmax(0,1fr);max-width:1240px;margin:auto;padding:calc(env(safe-area-inset-top)) 0 calc(48px + env(safe-area-inset-bottom))}
 .side{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px;padding:12px 20px 4px;font-weight:600}.brand img{width:24px;height:24px;border-radius:6px}.brand .s{margin-left:auto;font-weight:400}
@@ -104,14 +105,32 @@ async function second() {
   other(); const f = $("door").querySelector("form"); f.code.addEventListener("input", () => { if (f.code.value.replace(/\D/g, "").length == 6) f.requestSubmit(); });
   onForm(async f => { await verify(f.dev?.value || good[0].id, f.code.value); await open_(); });
 }
+// Which app keeps the codes is the owner's choice. The Android app tells which ones are installed; iPhone has Apple's own and the one chosen in Settings.
+function chooser({ uri, secret }) {
+  const box = $("apps"), ios = /iPhone|iPad|iPod/.test(navigator.userAgent), store = id => "https://play.google.com/store/apps/details?id=" + id;
+  let list;
+  if (window.BW?.apps) {
+    const here = JSON.parse(BW.apps()); list = here.map(a => ({ t: a.id == "com.azure.authenticator" ? "Microsoft Authenticator" : a.name, s: "Installata", run: () => host("otp:" + JSON.stringify({ app: a.id, uri })) }));
+    for (const [t, id] of [["Google Authenticator", "com.google.android.apps.authenticator2"], ["Microsoft Authenticator", "com.azure.authenticator"], ["2FAS", "com.twofasapp"]]) if (!here.some(a => a.id == id)) list.push({ t, s: "Da installare", href: store(id) });
+  } else if (ios) list = [{ t: "Password di Apple", s: "Già sul tuo iPhone", href: uri.replace(/^otpauth:/, "apple-otpauth:") }, { t: "Un’altra app", s: "Quella scelta in Impostazioni, per esempio Google Authenticator", href: uri }];
+  else list = [{ t: "App dei codici", s: "Se ne hai più di una, scegli tu quale", href: uri }];
+  list.push({ t: "Copia la chiave", s: "Per incollarla in qualsiasi app", copy: true });
+  box.innerHTML = list.map((a, i) => `<${a.href ? `a href="${esc(a.href)}"${a.href.startsWith("https") ? ` target="_blank" rel="noopener"` : ""}` : `button type="button"`} data-i="${i}"><b>${esc(a.t)}</b><span class="s">${esc(a.s)}</span></${a.href ? "a" : "button"}>`).join("");
+  box.hidden = !box.hidden; $("pickapp").setAttribute("aria-expanded", !box.hidden);
+  box.onclick = async e => {
+    const el = e.target.closest("[data-i]"), a = el && list[el.dataset.i]; if (!a) return; if (a.run) return a.run(); if (!a.copy) return;
+    let done = true; if (host) host("copy:" + secret); else try { await navigator.clipboard.writeText(secret); } catch { done = false; }
+    el.querySelector(".s").textContent = done ? "Copiata: incollala nell’app dei codici" : "Tieni premuto sulla chiave qui sotto e copiala";
+  };
+}
 async function enroll(all, extra = false) {
   for (const f of all.filter(f => f.status != "verified")) await call("/auth/v1/factors/" + f.id, { method: "DELETE" });   // left half way
   const name = (extra ? "Dispositivo " : "Principale ") + new Date().toLocaleDateString("it-IT") + " " + new Date().toLocaleTimeString("it-IT");
   const n = await call("/auth/v1/factors", { body: { factor_type: "totp", friendly_name: name, issuer: "Biker Wave" } }), svg = n.totp.qr_code.slice(n.totp.qr_code.indexOf("<svg"));
   door(`<div><h1>${extra ? "Aggiungi un dispositivo" : "Proteggi il pannello"}</h1><p>${extra ? "Così hai una riserva se perdi il primo." : "D’ora in poi, oltre alla password, serve un codice dal tuo telefono."}</p></div>
-  <ol class="steps"><li><b>1. Collega un’app dei codici</b><span class="s">Va bene Password di Apple, Google Authenticator o simili. Inquadra il codice da un altro schermo, oppure tocca il pulsante su questo telefono.</span><img class="qr" alt="Codice QR per l’app dei codici" src="data:image/svg+xml,${encodeURIComponent(svg)}"><a class="btn" href="${esc(n.totp.uri)}">Apri su questo telefono</a><span class="s">Oppure copia la chiave a mano:</span><span class="key">${esc(n.totp.secret)}</span></li>
+  <ol class="steps"><li><b>1. Collega un’app dei codici</b><span class="s">Va bene Password di Apple, Google Authenticator o simili. Inquadra il codice da un altro schermo, oppure tocca il pulsante e scegli l’app.</span><img class="qr" alt="Codice QR per l’app dei codici" src="data:image/svg+xml,${encodeURIComponent(svg)}"><button type="button" class="btn" id="pickapp" aria-expanded="false">Apri su questo telefono</button><div id="apps" class="apps" hidden></div><span class="s">Oppure copia la chiave a mano:</span><span class="key">${esc(n.totp.secret)}</span></li>
   <li><b>2. Scrivi il codice che vedi</b><form>${codeField}<p class="err" role="alert"></p><button class="btn p">Attiva</button></form></li></ol>${extra ? `<button type="button" class="s" id="back" style="min-height:44px;text-align:left">Annulla</button>` : out}`);
-  other(); $("back")?.addEventListener("click", () => open_());
+  other(); $("pickapp").addEventListener("click", () => chooser(n.totp)); $("back")?.addEventListener("click", () => open_());
   onForm(async f => { await verify(n.id, f.code.value); await open_(); });
 }
 async function start() {
