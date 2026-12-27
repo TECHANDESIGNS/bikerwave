@@ -332,6 +332,9 @@ if (token || code) {
   const A = `<a class="store" href="${APP_STORE}">${apple}<span><small>Scarica su</small><strong>App Store</strong></span></a>`, G = `<a class="store" href="${PLAY_STORE}">${play}<span><small>Disponibile su</small><strong>Google Play</strong></span></a>`;
   document.querySelectorAll("[data-stores]").forEach(el => el.innerHTML = mine == "a" ? A : mine == "g" ? G : A + G);
   if (mine) $("get").href = mine == "a" ? APP_STORE : PLAY_STORE;
+  // Totals only: a visit, a tap on a store. No cookie, nothing saved, no user; not counted for who asks not to be tracked, nor for tests and bots. Invites and live pages never get here.
+  const hit = n => { if (navigator.globalPrivacyControl || navigator.webdriver || /Headless|bot|crawl|spider/i.test(navigator.userAgent) || location.hostname != "techandesigns.github.io") return; fetch(URL_ + "count_event", { method: "POST", keepalive: true, headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify({ p_name: n }) }).catch(() => {}); };
+  hit("web_visit"); addEventListener("click", e => { const h = e.target.closest?.("a")?.href; if (h == APP_STORE) hit("web_ios"); else if (h == PLAY_STORE) hit("web_android"); });
   // Remove this line the day the new version is live in both stores.
   document.querySelectorAll("[data-note]").forEach(el => el.textContent = "La versione che vedi qui è in arrivo: negli store trovi ancora la precedente, con un altro nome e un altro logo.");
 
