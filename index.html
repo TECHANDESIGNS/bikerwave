@@ -277,6 +277,7 @@ function calendar(x, code) { // same file as the apps make
   return URL.createObjectURL(new Blob([l.join("\r\n") + "\r\n"], { type:"text/calendar" }));
 }
 
+// duedita:// and not bikerwave://: apps up to 1.1.1 know only this one, the newer ones both. Change it when app_release closes 1.1.1.
 async function invite(code) {
   const x = await rpc("invite_preview", { p_code: code });
   if (!x || x.code) { app.innerHTML = `<a class="back" href="./">← ${NAME}</a><h1>Invito non valido</h1><p class="k">Il codice non esiste più.</p>`; return; }
