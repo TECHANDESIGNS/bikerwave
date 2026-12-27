@@ -5,7 +5,8 @@
 <script>
 // Supabase puts the session, or the error, after "#". The app signs in by itself: take it out of the address at once, and keep nothing.
 const back = new URLSearchParams((location.hash || location.search).slice(1)), failed = back.has('error') || back.has('error_code')
-history.replaceState(null, '', location.pathname)
+if (back.get('type') == 'recovery' && back.get('access_token')) location.replace('password.html' + location.hash) // forgotten password
+else history.replaceState(null, '', location.pathname)
 </script>
 <style>
 @font-face{font-family:Lit;font-weight:700;src:url(assets/fonts/serif_bold.woff2) format("woff2");font-display:swap}
@@ -29,7 +30,7 @@ p{color:var(--muted);text-wrap:pretty}
 <body><main>
 <img src="assets/icon.png" alt="">
 <div id="ok"><p class="k">Biker Wave  ·  account</p><h1>Email confermata. Si parte.</h1><p>Torna nell’app, tocca Accedi ed entra con la tua email e la password che hai scelto.</p></div>
-<div id="no" hidden><p class="k">Biker Wave  ·  account</p><h1>Questo link non vale più.</h1><p>È scaduto, oppure l’hai già usato. Se l’hai già usato va tutto bene: apri l’app e fai Accedi. Altrimenti, nell’app tocca “Invia di nuovo”.</p></div>
+<div id="no" hidden><p class="k">Biker Wave  ·  account</p><h1>Questo link non vale più.</h1><p>È scaduto, oppure l’hai già usato. Se l’hai già usato va tutto bene: apri l’app e fai Accedi. Altrimenti, nell’app tocca “Invia di nuovo” o “Password dimenticata?”.</p></div>
 <a class="b" href="duedita://confirm">Apri Biker Wave</a>
 <div class="lane"></div>
 <p class="s">Sei al computer? Apri l’app sul telefono: l’account è lo stesso. <a href="supporto.html">Serve aiuto?</a></p>
