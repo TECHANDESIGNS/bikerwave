@@ -2,20 +2,21 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
+<script>/* The old address: the home page moves to the new one, invites and live links (?u ?c ?l) stay and work, because published apps open them. */ if (location.hostname == "techandesigns.github.io" && !/[?&][ucl]=/.test(location.search)) location.replace("https://bikerwave.vercel.app/" + location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Biker Wave · L’app dei motociclisti</title>
 <meta name="description" content="Trova chi è in sella vicino a te, organizza uscite, colleziona 81 passi di montagna, rivivi i giri in 3D e parti più sicuro. Gratis, senza pubblicità, per iPhone e Android.">
 <meta name="theme-color" content="#06121e">
-<link rel="canonical" href="https://techandesigns.github.io/due-dita/">
+<link rel="canonical" href="https://bikerwave.vercel.app/">
 <meta property="og:title" content="Biker Wave · L’app dei motociclisti">
 <meta property="og:description" content="Quando incroci una moto, abbassi due dita. Qui quel saluto diventa un giro insieme.">
-<meta property="og:image" content="https://techandesigns.github.io/due-dita/assets/og.jpg">
+<meta property="og:image" content="https://bikerwave.vercel.app/assets/og.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.png?3">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?3">
 <link rel="preload" href="assets/fonts/serif_bold.woff2" as="font" type="font/woff2" crossorigin>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Biker Wave", "operatingSystem": "iOS 16, Android 8", "applicationCategory": "TravelApplication", "inLanguage": "it", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "url": "https://techandesigns.github.io/due-dita/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Biker Wave", "operatingSystem": "iOS 16, Android 8", "applicationCategory": "TravelApplication", "inLanguage": "it", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "url": "https://bikerwave.vercel.app/"}</script>
 <style>
 @font-face{font-family:Lit;font-weight:700;src:url(assets/fonts/serif_bold.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Lit;font-weight:600;font-style:italic;src:url(assets/fonts/serif_semibold_italic.woff2) format("woff2");font-display:swap}
@@ -333,7 +334,7 @@ if (token || code) {
   document.querySelectorAll("[data-stores]").forEach(el => el.innerHTML = mine == "a" ? A : mine == "g" ? G : A + G);
   if (mine) $("get").href = mine == "a" ? APP_STORE : PLAY_STORE;
   // Totals only: a visit, a tap on a store. No cookie, nothing saved, no user; not counted for who asks not to be tracked, nor for tests and bots. Invites and live pages never get here.
-  const hit = n => { if (navigator.globalPrivacyControl || navigator.webdriver || /Headless|bot|crawl|spider/i.test(navigator.userAgent) || location.hostname != "techandesigns.github.io") return; fetch(URL_ + "count_event", { method: "POST", keepalive: true, headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify({ p_name: n }) }).catch(() => {}); };
+  const hit = n => { if (navigator.globalPrivacyControl || navigator.webdriver || /Headless|bot|crawl|spider/i.test(navigator.userAgent) || location.hostname != "bikerwave.vercel.app") return; fetch(URL_ + "count_event", { method: "POST", keepalive: true, headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify({ p_name: n }) }).catch(() => {}); };
   hit("web_visit"); addEventListener("click", e => { const h = e.target.closest?.("a")?.href; if (h == APP_STORE) hit("web_ios"); else if (h == PLAY_STORE) hit("web_android"); });
   // Remove this line the day the new version is live in both stores.
   document.querySelectorAll("[data-note]").forEach(el => el.textContent = "La versione che vedi qui è in arrivo: negli store trovi ancora la precedente, con un altro nome e un altro logo.");
