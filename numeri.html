@@ -146,7 +146,7 @@ async function load() {
   days = {}; a.forEach(r => (days[r.m] ??= {})[r.d] = (days[r.m][r.d] || 0) + +r.n); first = a.find(r => r.m == "riders")?.d; D = b; R = c;
   $("when").textContent = "ore " + new Date().toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
 }
-async function open_() { await load(); $("door").hidden = true; $("door").innerHTML = ""; $("app").hidden = false; draw(); }
+async function open_() { await load(); $("door").hidden = true; $("door").innerHTML = ""; $("app").hidden = false; draw(); scrollTo(0, 0); }
 async function again(quiet) { $("again").disabled = true; try { await load(); $("warn").textContent = ""; draw(); } catch (x) { if (x instanceof Stop) {} else if (/mfa/.test(x.message)) second(); else if (!quiet) $("warn").textContent = x.message; } $("again").disabled = false; }
 
 // ── Pieces ──
