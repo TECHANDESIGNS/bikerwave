@@ -1,4 +1,28 @@
 {
+ "redirects": [
+  {
+   "source": "/",
+   "has": [
+    {
+     "type": "host",
+     "value": "bikerwave.vercel.app"
+    }
+   ],
+   "destination": "https://riderwave.vercel.app/",
+   "permanent": true
+  },
+  {
+   "source": "/:page(passi/.*|privacy\\.html|terms\\.html|supporto\\.html|sicurezza-minori\\.html|giro\\.html|club\\.html)",
+   "has": [
+    {
+     "type": "host",
+     "value": "bikerwave.vercel.app"
+    }
+   ],
+   "destination": "https://riderwave.vercel.app/:page",
+   "permanent": true
+  }
+ ],
  "headers": [
   {
    "source": "/.well-known/apple-app-site-association",
