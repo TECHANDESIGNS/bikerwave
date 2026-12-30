@@ -1,17 +1,7 @@
 <!doctype html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#06121e">
-<title>Un motoclub su Rider Wave</title><meta property="og:title" content="Un motoclub su Rider Wave"><meta property="og:description" content="Chi sono, dove girano e le prossime uscite aperte a tutti."><meta property="og:image" content="https://riderwave.vercel.app/assets/og.jpg"><link rel="icon" href="assets/icon.png?3"><link rel="stylesheet" href="assets/page.css"></head>
-<body><a class="home" href="./">Rider Wave</a><main id="m"><p class="lead">Un attimo…</p></main>
-<footer><a href="./">Che cos’è Rider Wave</a><a href="privacy.html">Privacy</a><a href="supporto.html">Segnala un problema</a></footer>
-<script>
-const KEY = "sb_publishable_zT_NBQNflV5BSJbB7kZF7w_C-N-F41W", c = (new URLSearchParams(location.search).get("c") || "").toUpperCase(), m = document.getElementById("m");
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-(async () => {
-  let x = null; try { const r = await fetch("https://wdqnzinieupecggoapep.supabase.co/rest/v1/rpc/club_page", { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify({ p_code: c }) }); if (!r.ok) throw 0; x = await r.json(); } catch { m.innerHTML = `<header><h1>Non riesco a caricare il club</h1></header><p class="lead">Controlla la connessione e ricarica la pagina.</p>`; return; }
-  if (!x) { m.innerHTML = `<header><h1>Questo club non ha una pagina</h1></header><p class="lead">Chi l’ha fondato può averla spenta. Se hai un codice d’invito, usalo nell’app.</p>`; return; }
-  document.title = x.name + ", motoclub su Rider Wave"; const when = d => new Date(d).toLocaleString("it-IT", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
-  m.innerHTML = `<header><p class="k">Motoclub${x.city ? ", " + esc(x.city) : ""}</p><h1>${esc(x.name)}</h1>${x.note ? `<p class="lead">${esc(x.note)}</p>` : ""}</header><div class="figs"><div><b>${+x.members}</b><span class="k">${x.members == 1 ? "iscritto" : "iscritti"}</span></div></div>
-    <div class="acts"><a class="btn on" href="./?c=${encodeURIComponent(c)}">Entra nel club</a></div>
-    <h2>Prossime uscite aperte a tutti</h2>${x.outings.length ? `<ul>${x.outings.map(o => `<li><a class="row" href="./?u=${encodeURIComponent(o.code)}"><span>${esc(o.title)}<br><span class="k" style="white-space:normal">${esc(when(o.starts_at))}, ${esc(o.meet_name)}</span></span></a></li>`).join("")}</ul>` : `<p class="lead">Per ora niente in programma.</p>`}`;
-})();
-</script></body></html>
+<html lang="it" data-any><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Un motoclub su Rider Wave</title><meta property="og:title" content="Un motoclub su Rider Wave"><meta property="og:description" content="Chi sono, dove girano e le prossime uscite aperte a tutti."><meta property="og:image" content="https://riderwave.vercel.app/assets/og.jpg"><link rel="icon" href="assets/icon.png?3"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?3"><link rel="stylesheet" href="assets/page.css"><link rel="stylesheet" href="assets/stampe.css"></head>
+<body data-print="bosco"><main><i class="lane"></i></main>
+<!-- One address for everybody: the language is chosen by site.js, the texts are in web/i18n. -->
+<script src="assets/site.js"></script><script src="assets/club.js"></script>
+</body></html>

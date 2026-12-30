@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Correo confirmado · Rider Wave</title><meta name="description" content="Tu cuenta de Rider Wave.">
+<!--head-->
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#19a7e0"><link rel="icon" href="../assets/icon.png?3"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?3">
+<link rel="preload" href="../assets/fonts/segnale_largo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../assets/page.css"><link rel="stylesheet" href="../assets/stampe.css">
+<!--/head-->
+<!-- Where the link of the confirmation email lands (Supabase: Authentication, URL Configuration). The account is already confirmed when this page opens. -->
+<script>
+// Supabase puts the session, or the error, after "#". The app signs in by itself: take it out of the address at once, and keep nothing.
+const back = new URLSearchParams((location.hash || location.search).slice(1)), failed = back.has('error') || back.has('error_code')
+if (!window.moving) back.get('type') == 'recovery' && back.get('access_token') ? location.replace('password.html' + location.hash) // forgotten password
+  : history.replaceState(null, '', location.pathname) // moving: the same page in another language does it
+</script></head>
+<body class="account" data-print="alpino"><!--top--><header class="top"><a class="lock" href="./"><i></i><span translate="no">Rider Wave</span></a><nav class="ways" aria-label="Otras páginas"><a href="passi/">¿Puedo pasar?</a><a href="strada.html">¿Qué carretera es?</a><a href="curve.html">El atlas de las curvas</a><a href="onda.html">La Onda</a></nav><a class="get" href="./#scarica">Descargar la app</a><details class="post"><summary aria-label="Menú"></summary><div><a class="go" href="passi/">¿Puedo pasar?</a><a class="go" href="strada.html">¿Qué carretera es?</a><a class="go" href="curve.html">El atlas de las curvas</a><a class="go" href="onda.html">La Onda</a><a class="go" href="luce.html">La luz</a><a class="go" href="./#scarica">Descargar la app</a></div></details></header><!--/top-->
+<main>
+<div id="ok"><p class="k">Tu cuenta</p><h1>Correo confirmado. En marcha.</h1><p>Vuelve a la app, toca Iniciar sesión y entra con tu correo y la contraseña que elegiste.</p></div>
+<div id="no" hidden><p class="k">Tu cuenta</p><h1>Este enlace ya no vale.</h1><p>Ha caducado o ya lo has usado. Si ya lo has usado, todo bien: abre la app e inicia sesión. Si no, en la app toca «Enviar de nuevo» o «¿Has olvidado la contraseña?».</p></div>
+<a class="btn on" href="duedita://confirm">Abrir Rider Wave</a>
+<p>¿Estás en el ordenador? Abre la app en el móvil: la cuenta es la misma.</p>
+</main>
+<!--foot--><footer><nav class="menu" aria-label="Otras páginas"><a href="passi/">¿Puedo pasar?</a><a href="strada.html">¿Qué carretera es?</a><a href="curve.html">El atlas de las curvas</a><a href="onda.html">La Onda</a><a href="luce.html">La luz</a></nav><nav aria-label="Información"><a href="privacy.html">Privacidad</a><a href="terms.html">Condiciones</a><a href="supporto.html">Soporte</a><a href="sicurezza-minori.html">Protección de menores</a></nav><nav class="langs" aria-label="Idioma"><a href="../conferma.html?l=it" hreflang="it" lang="it">Italiano</a><a href="../en/conferma.html" hreflang="en" lang="en">English</a><a href="../de/conferma.html" hreflang="de" lang="de">Deutsch</a><a href="../fr/conferma.html" hreflang="fr" lang="fr">Français</a><a href="../es/conferma.html" hreflang="es" lang="es" aria-current="true">Español</a><a href="../nl/conferma.html" hreflang="nl" lang="nl">Nederlands</a></nav><p>© 2026 Rider Wave. Solo para mayores de edad. Respeta las normas de tráfico y no uses el móvil mientras conduces.</p></footer><!--/foot-->
+<script>if (failed) { ok.hidden = true; no.hidden = false }</script>
+</body></html>

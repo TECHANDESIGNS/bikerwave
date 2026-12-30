@@ -1,0 +1,84 @@
+/* The home page: a road seen from the saddle. The picture is the canvas behind (manifesto.js, regia.js); here are the words that ride along with it. */
+.home{background:var(--bg);overflow-x:clip}[data-any] #landing{display:none}
+#mondo{position:fixed;left:0;top:0;width:100%;height:100lvh;z-index:0;background:#19a7e0 url(alba-alta.webp) center bottom/cover;touch-action:pan-y}@media(min-aspect-ratio:1/1){#mondo{background-image:url(alba-larga.webp)}}
+.home main,.home footer{position:relative;z-index:1}.home>#landing>main{width:auto;pointer-events:none}.home main :is(a,button,input,label,details,.flat,.issue){pointer-events:auto}
+.home .top.plain{background:var(--bg)}.home .top{position:fixed;left:0;right:0;top:0;z-index:20;width:auto;padding-inline:20px;height:calc(72px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);color:var(--head,var(--text));transition:color .35s}
+.w{width:min(1200px,100% - 40px);margin-inline:auto}.home main>section{scroll-margin-top:-20px}
+
+/* A chapter: tall as the road it needs, with the words standing still while the world moves */
+.leg{position:relative;color:var(--text);height:calc(var(--long,210) * 1svh)}.leg.over,.leg[data-print=notte]{--text:var(--paint);--muted:var(--paint);color:var(--paint)}
+#saluto{height:auto}.stick.first{height:calc(var(--first,128) * 1svh)}.stick.second{height:calc(var(--second,200) * 1svh)}
+.pane{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:calc(84px + env(safe-area-inset-top)) 20px calc(22px + env(safe-area-inset-bottom))}
+.voice h1{font-size:clamp(56px,17.2vw,104px);line-height:.88;letter-spacing:-.035em}.voice h1 span{display:block;width:max-content;max-width:100%}.voice h2{font-size:clamp(35px,10vw,66px);line-height:.93;letter-spacing:-.03em}.voice .lead{font-weight:550;line-height:1.34;margin-top:13px;font-size:clamp(17px,4.6vw,21px)}
+.low{display:grid;gap:13px;justify-items:start}.low .k{color:inherit;font-weight:600}.low .board{width:100%;max-width:520px}.board p{font:450 18px/1.38 var(--testo);font-weight:550}.board .stores{margin-top:14px}.board .store{flex:1 1 146px;padding:0 12px;gap:9px;background:var(--paint);color:var(--roadS);min-height:58px}.board .store:only-child{max-width:none;min-height:62px}.board .store:only-child strong{font-size:25px}.board .store strong{font-size:21px}.board .store svg{width:23px;height:23px}.board .store::before{border-color:var(--roadS)}
+.go.big{font-size:27px;min-height:64px}
+@media(prefers-reduced-motion:no-preference){.voice h1 span{animation:pull 1s var(--brake) both}.voice h1 span+span{animation-delay:.09s}@keyframes pull{from{opacity:0;transform:translateX(-46px) skewX(-9deg)}}.first .low{animation:rise .9s .35s var(--brake) both}@keyframes rise{from{opacity:0;transform:translateY(40px)}}}
+
+/* two hours */
+#time{font-weight:400}.facts{display:flex;gap:4px 24px;flex-wrap:wrap;align-items:baseline}.facts div{display:flex;align-items:baseline;gap:6px}.facts dd{font:400 clamp(46px,13vw,72px)/.86 var(--stretto)}.facts dt{font-weight:600}.facts .by{flex-basis:100%;margin-top:5px;font-weight:600}
+.dial{position:relative;display:block;width:100%;max-width:520px;padding-inline:1px}.dial input{height:66px}.dial input::-webkit-slider-runnable-track{height:22px;border-radius:5px;background:repeating-linear-gradient(90deg,var(--paint) 0 20px,transparent 20px 34px) center/100% 4px no-repeat,var(--road)}.dial input::-moz-range-track{height:22px;border-radius:5px;background:repeating-linear-gradient(90deg,var(--paint) 0 20px,transparent 20px 34px) center/100% 4px no-repeat,var(--road)}.dial input::-webkit-slider-thumb{width:66px;height:66px;margin-top:-22px;border-width:10px}.dial input::-moz-range-thumb{width:66px;height:66px;border-width:10px}
+.dial b{position:absolute;top:0;left:calc((100% - 66px) * var(--at,.25));width:66px;height:66px;display:grid;place-items:center;pointer-events:none;font:400 35px/1 var(--stretto);color:#081521;padding-bottom:1px}
+
+/* can I get through */
+.told{display:grid;gap:7px;min-height:6.1em;align-content:start}.told b{font:400 clamp(62px,17vw,104px)/.8 var(--stretto);margin-left:-.02em;white-space:nowrap}.told span{font-size:16px;line-height:1.34;font-weight:500}.told .no{color:#ff7a63}.told .yes{color:#57e39a}.told .depends{color:#ffc81e}
+.told .lane{width:180px;margin:16px 0 10px}#passo .board{padding:19px 17px 16px}#passo .pick{gap:6px;margin-top:10px;flex-wrap:nowrap}#passo .chip{flex:auto;padding:0 8px 1px;font-size:19px;min-height:44px;background:none;border-color:var(--paint)}#passo .chip[aria-pressed=true]{background:var(--paint);color:var(--roadS)}
+/* words on a map have a halo, as on every good map */
+#ore .voice>*,#ore .legend{paint-order:stroke fill;-webkit-text-stroke:9px var(--bg);stroke-linejoin:round}#filo .voice>*{paint-order:stroke fill;-webkit-text-stroke:8px var(--land);stroke-linejoin:round}#passo .voice>*{paint-order:stroke fill;-webkit-text-stroke:8px var(--bg);stroke-linejoin:round}#ore .legend{background:var(--bg);border:3px solid var(--road);border-radius:11px;padding:14px 16px 13px;width:100%;max-width:470px;-webkit-text-stroke:0}#ore .dial b{-webkit-text-stroke:0}
+
+/* the thread */
+.line{display:grid;gap:10px;max-width:440px!important}.line p{font:400 clamp(24px,6.8vw,32px)/1.04 var(--stretto);min-height:2.1em;display:flex;align-items:end}.line i{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--paint) calc(var(--join,1) * 100%),transparent 0),repeating-linear-gradient(90deg,#fac929 0 14px,transparent 14px 24px);transition:background .3s}.line.lost p{color:#fac929}
+
+/* the life of the bike: every part says its own, on a small plate tied to it */
+.parts{position:absolute;inset:0;max-width:none!important;pointer-events:none}.parts li{position:absolute;left:0;top:0;width:max-content;max-width:210px;padding:9px 13px 10px;background:var(--paint);color:var(--roadS);border-radius:7px;opacity:0;transition:opacity .3s;font-size:15px;line-height:1.2;font-weight:600}.parts li::before{content:"";position:absolute;left:var(--x);bottom:100%;width:3px;height:var(--far);background:var(--paint)}.parts li.up::before{bottom:auto;top:100%}.parts b{display:block;font:400 25px/1 var(--stretto)}.parts li.on{opacity:1}
+
+/* the planet */
+#mondo-passi h2 .n{display:block;font-size:clamp(104px,32vw,230px);letter-spacing:-.02em;margin-bottom:8px}.next{display:flex;align-items:center;gap:14px}.next .n{font-size:76px}.next strong{display:block;font:400 25px/1.05 var(--stretto)}
+
+/* ── Sheets laid over the road ── */
+.flat{position:relative;margin:0;padding:clamp(74px,17vw,150px) 0;background:var(--bg);color:var(--text)}.flat .voice .lead{max-width:30em}.flat .voice .k{margin-top:14px;color:inherit;font-weight:600}
+.flat::before{content:"";position:absolute;left:0;right:0;top:0;height:9px;background:var(--road)}
+/* the magazine and the film: a hand of cards that opens */
+.issue{position:relative;height:clamp(390px,104vw,640px);margin-top:0;--card:clamp(176px,47vw,300px)}.issue figure{position:absolute;left:50%;bottom:6%;width:var(--card);margin-left:calc(var(--card) / -2);transform-origin:50% 128%;rotate:calc((var(--i) - 2.5) * var(--open,0) * 10.5deg);z-index:var(--i);transition:rotate .5s var(--brake),scale .5s var(--brake),translate .5s var(--brake)}.issue button,.issue video{display:block;width:100%;border-radius:9px;box-shadow:0 0 0 3px var(--road),0 14px 30px color-mix(in srgb,var(--road) 34%,transparent)}.issue img{width:100%;height:auto;border-radius:9px}.issue video{height:auto;aspect-ratio:9/16;object-fit:cover;background:var(--roadS)}.issue .film{z-index:9;width:calc(var(--card) * .80);margin-left:calc(var(--card) * -.40);bottom:3%}.issue .near{z-index:20;rotate:0deg;scale:min(1.62,calc(86vw / var(--card-n,180)));translate:0 -6%}
+
+/* the roadbook: a paper roll between two rollers */
+.roll{position:relative;margin-top:34px;max-width:760px}.roll ol{background:#fff;color:#101418;border-inline:5px solid var(--road);counter-reset:note}.roll li{display:grid;grid-template-columns:34px 76px 1fr;align-items:stretch;min-height:92px;border-bottom:3px solid #101418;counter-increment:note}.roll li::before{content:counter(note);display:grid;place-items:center;font:400 23px/1 var(--stretto);border-right:3px solid #101418}.roll li svg{width:100%;height:100%;max-height:132px;padding:7px;border-right:3px solid #101418;align-self:center}.roll li b{font:400 clamp(24px,6.4vw,30px)/1 var(--stretto);grid-column:3}.roll li>div{padding:11px 10px 12px 13px;align-self:center}.roll li p{margin-top:4px;font-size:16px;line-height:1.32}.roll .ps{display:block;min-height:0;counter-increment:none;background:#101418;color:#fff;font:400 29px/1 var(--stretto);padding:15px 16px 14px;text-align:right}.roll .ps::before{content:none}
+.roll .new b::after{content:"nuovo";display:inline-block;margin-left:9px;padding:2px 7px 3px;background:var(--hot);color:#101418;border-radius:4px;font-size:.62em;vertical-align:.2em}:lang(en) .roll .new b::after{content:"new"}:lang(de) .roll .new b::after{content:"neu"}:lang(fr) .roll .new b::after{content:"nouveau"}:lang(es) .roll .new b::after{content:"nuevo"}:lang(nl) .roll .new b::after{content:"nieuw"}
+.roller{position:sticky;z-index:3;display:block;height:34px;margin-inline:-9px;border-radius:9px;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--road) 82%,#fff) 0 3px,var(--road) 3px 13px) var(--turn,0) 0,var(--road);box-shadow:0 10px 16px -8px rgb(0 0 0/.45)}.roller:first-child{top:74px}.roller:last-child{bottom:14px;box-shadow:0 -10px 16px -8px rgb(0 0 0/.45)}
+
+/* the light sign over the motorway */
+.vms{padding-bottom:clamp(80px,18vw,150px)}.panel{margin-top:32px;padding:10px;background:#02070c;border:5px solid #24455e;border-radius:15px}.panel canvas{width:100%;height:auto;aspect-ratio:96/50;display:block}@media(min-width:900px){.panel canvas{aspect-ratio:176/40}}.tongues{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;max-width:400px;min-height:48px;margin:22px 0}.tongues button{min-height:48px;display:grid;place-items:center;border-radius:9px}.tongues .oval{width:min(46px,100%);min-width:0;padding-inline:0;justify-content:center;text-align:center;transition:scale .3s var(--fork)}.tongues [aria-pressed=true] .oval{background:#ffb21a;scale:1.18}
+
+/* questions */
+.ask4 h2{font-size:clamp(35px,10vw,66px);line-height:.93}.list{margin-top:28px;border-top:6px solid var(--text)}.list details{border-bottom:3px solid var(--text)}.list summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;padding:14px 0;cursor:pointer;list-style:none;font:400 clamp(25px,6.6vw,34px)/1.04 var(--stretto)}.list summary::-webkit-details-marker{display:none}.list summary::after{content:"";flex:none;width:26px;height:26px;background:linear-gradient(currentColor 0 0) center/100% 5px no-repeat,linear-gradient(currentColor 0 0) center/5px 100% no-repeat;transition:rotate .4s var(--fork)}.list [open] summary::after{rotate:135deg}.list details p{padding:0 0 22px;max-width:34em;font-weight:550}
+
+.end{--long:132}.end .pane{justify-content:flex-start}.end .store{background:var(--roadS)}
+
+@media(min-width:900px){
+  .home .top{padding-inline:max(34px,calc(50vw - 640px))}.pane{padding:min(17vh,150px) max(34px,calc(50vw - 640px)) 48px}.pane>*{max-width:min(50vw,700px)}.pane .lead{max-width:27em}.leg{--long:220}
+  .first .pane{padding-top:112px}.first .pane>*{max-width:none}.voice h1{font-size:clamp(90px,min(10.4vw,17vh),168px)}.voice h2{font-size:clamp(44px,min(4.9vw,9vh),80px)}.first .low .board{max-width:440px}
+  .told b{font-size:150px}.parts li{max-width:220px}
+  .flat .w:has(>.issue){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:30px}.flat .voice h2{font-size:clamp(46px,5vw,78px)}.issue{height:680px;margin-top:0;--card:290px}
+  .book .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,640px);gap:70px;align-items:start}.book .voice{position:sticky;top:120px}.roll{margin-top:0}.roll li{grid-template-columns:54px 118px 1fr;min-height:124px}.roller:first-child{top:84px}.roller:last-child{bottom:24px}
+  .ask4{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:60px}.list{margin-top:6px}
+  .end .pane{justify-content:flex-start}
+}
+@media(max-height:700px) and (max-width:899px){.voice h2{font-size:32px}.voice .lead{font-size:16px;margin-top:9px}.pane{padding-top:72px}.board p{font-size:16px}.told b{font-size:70px}}
+@media(prefers-reduced-motion:reduce){.leg,.stick.first,.stick.second{--long:118;--first:104;--second:118}.issue{--open:1!important}}
+/* a question stays on one line: under it stands the sign */
+#passo h2{white-space:nowrap}@media(max-width:899px){#passo h2{font-size:min(9.7vw,66px)}html:lang(de) #passo h2{font-size:min(8.5vw,58px)}}@media(min-width:900px){html:lang(de) #passo h2{font-size:min(4.4vw,8vh,72px)}}
+/* the bike on a tall screen: one part at a time, on a board, with a line up to it */
+@media(max-width:899px){#moto{height:300svh}}
+.parts.down li{left:20px;right:20px;top:auto;bottom:calc(60px + env(safe-area-inset-bottom));width:auto;max-width:none;padding:20px 22px 21px;background:var(--road);color:var(--paint);border-radius:13px;font-size:18px;line-height:1.3;transition:opacity .14s}
+.parts.down li::after{content:"";position:absolute;inset:5px;border:2px solid var(--paint);border-radius:9px}
+.parts.down li::before{left:calc(var(--x) - 9px);width:18px;background:radial-gradient(circle at 50% 9px,var(--paint) 7px,transparent 7.6px),linear-gradient(var(--paint),var(--paint)) 50% 9px/3px 100% no-repeat}
+.parts.down b{font-size:38px;margin-bottom:5px}
+/* No 3D here, or no scripts: a printed page. Each chapter on its own ink, one under the other; the first keeps its picture */
+[data-flat] :is(.leg,.stick){height:auto!important}[data-flat] .leg{background:var(--bg)}[data-flat] .leg.over{background:var(--land)}[data-flat] #saluto{background:none}[data-flat] .second{background:var(--bg)}[data-flat] .home .top{position:absolute}
+[data-flat] .pane{position:static;height:auto;gap:30px;padding-block:64px 68px}[data-flat] .first .pane{height:100svh;padding-block:calc(84px + env(safe-area-inset-top)) 22px}[data-flat] :is(#ore,#filo,#passo) .voice>*{-webkit-text-stroke:0}
+[data-flat] .parts{position:static;display:grid;gap:9px}[data-flat] .parts li{position:static;opacity:1;width:auto;max-width:520px;transform:none!important}[data-flat] .parts li::before{display:none}[data-flat] #issue{--open:1}
+@media(min-width:900px){[data-flat] .pane{display:grid;grid-template-columns:1fr 1fr;column-gap:60px;align-items:end;padding-block:110px}[data-flat] .first .pane{display:flex;align-items:stretch}}
+/* short phones: everything a little higher, the sign of the pass stands right under the words */
+@media(max-height:700px) and (max-width:899px){.pane{padding-top:calc(74px + env(safe-area-inset-top))}.voice .lead{margin-top:6px;line-height:1.28}}
+/* a phone lying on its side */
+@media(max-height:500px){.pane,.first .pane{padding-top:66px;padding-bottom:14px;gap:8px}.voice h1{font-size:min(17vh,72px)}.voice h2,#passo h2,html:lang(de) #passo h2{font-size:29px}.voice .lead{font-size:15px;line-height:1.26;margin-top:5px;max-width:31em}.low{gap:8px}.low .board,#passo .board{padding:14px 18px 15px}.board p{font-size:15px;line-height:1.28}.board .stores{margin-top:9px}.board .store,.board .store:only-child{min-height:46px}
+  .told{min-height:0;gap:3px}.told b{font-size:46px}.told span{font-size:14px}#passo .pick{margin-top:7px}#passo .chip{min-height:38px}#passo .low>.go,#ore .legend .k{display:none}.facts dd{font-size:36px}.dial input{height:50px}.dial b{transform:translateY(-8px) scale(.8)}#mondo-passi h2 .n{font-size:64px}}

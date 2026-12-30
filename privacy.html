@@ -1,383 +1,288 @@
-<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Informativa privacy · Rider Wave</title><style>
-:root { --bg:#06121e; --panel:#0d2030; --text:#f1f6fa; --muted:#94aabb; --line:rgba(241,246,250,.12); --accent:#2bb8e6; }
-* { box-sizing:border-box; }
-body { margin:0; color:var(--text); font:17px/1.6 -apple-system, system-ui, sans-serif; }
-html{background:url(assets/grain.png) 0 0/96px,radial-gradient(460px at 0 0,color-mix(in srgb,var(--accent) 8%,transparent),transparent) no-repeat,var(--bg)} /* the apps' Backdrop: glow and film grain (tools/grain.py). On html, or Safari leaves flat strips under its bars */
-main { max-width:680px; margin:0 auto; padding:40px 20px 64px; }
-h1, h2, h3 { font-family:ui-serif, "New York", Georgia, serif; line-height:1.15; }
-h1 { font-size:40px; margin:8px 0 12px; }
-h2 { font-size:24px; margin:36px 0 10px; padding-top:18px; border-top:1px solid var(--line); }
-h3 { font-size:19px; margin:22px 0 6px; }
-.k { font:12px ui-monospace, Menlo, monospace; color:var(--muted); }
-a { color:var(--accent); }
-ul { padding-left:20px; } li { margin:4px 0; }
-table { border-collapse:collapse; width:100%; font-size:14px; margin:12px 0; }
-td, th { border-top:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top; }
-blockquote { margin:14px 0; padding:2px 0 2px 14px; border-left:2px solid var(--accent); color:var(--accent); }
-.os { display:flex; gap:10px; margin:24px 0; }
-.os a { flex:1; padding:12px; text-align:center; text-decoration:none; border:1px solid var(--accent); border-radius:6px; }
-section + section { margin-top:72px; border-top:3px solid var(--accent); }
-header a { text-decoration:none; color:var(--text); font-family:ui-serif, "New York", Georgia, serif; font-weight:700; }
-</style></head>
-<body><main><header><a href="./">Rider Wave</a> <span class="k">· informativa privacy</span></header>
-<p>Le app per iPhone e per Android trattano alcuni dati in modo diverso. Scegli la tua:</p>
-<nav class="os"><a href="#iphone">iPhone</a><a href="#android">Android</a></nav>
-<section id="iphone"><p class="k" style="padding-top:20px">App per iPhone</p>
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Informativa privacy · Rider Wave</title><meta name="description" content="Quali dati tratta Rider Wave, perché, per quanto tempo e quali diritti hai.">
+<script>(()=>{const q=new URLSearchParams(location.search),L=["it","en","de","fr","es","nl"],a=q.get("l"),n=navigator,l=L.includes(a)?a:/bot|crawl|spider|slurp|externalhit/i.test(n.userAgent)||document.referrer.startsWith(location.origin+"/")?"it":(n.languages||[n.language]).map(x=>x.slice(0,2)).find(x=>L.includes(x))||"en";if(l!="it"){window.moving=1;q.delete("l");location.replace(""+l+"/privacy.html"+(q+""?"?"+q:"")+location.hash)}})()</script>
+<link rel="canonical" href="https://riderwave.vercel.app/privacy.html">
+<link rel="alternate" hreflang="it" href="https://riderwave.vercel.app/privacy.html"><link rel="alternate" hreflang="en" href="https://riderwave.vercel.app/en/privacy.html"><link rel="alternate" hreflang="de" href="https://riderwave.vercel.app/de/privacy.html"><link rel="alternate" hreflang="fr" href="https://riderwave.vercel.app/fr/privacy.html"><link rel="alternate" hreflang="es" href="https://riderwave.vercel.app/es/privacy.html"><link rel="alternate" hreflang="nl" href="https://riderwave.vercel.app/nl/privacy.html"><link rel="alternate" hreflang="x-default" href="https://riderwave.vercel.app/en/privacy.html">
+<meta property="og:title" content="Informativa privacy · Rider Wave"><meta property="og:description" content="Quali dati tratta Rider Wave, perché, per quanto tempo e quali diritti hai."><meta property="og:image" content="https://riderwave.vercel.app/assets/og.jpg"><meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#eef2f3"><link rel="icon" href="assets/icon.png?3"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?3">
+<link rel="preload" href="assets/fonts/segnale_largo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/page.css"><link rel="stylesheet" href="assets/stampe.css"></head>
+<body data-print="mappa"><header class="top"><a class="lock" href="./"><i></i><span translate="no">Rider Wave</span></a><nav class="ways" aria-label="Altre pagine"><a href="passi/">Posso passare?</a><a href="strada.html">Che strada è?</a><a href="curve.html">L’atlante delle curve</a><a href="onda.html">L’Onda</a></nav><a class="get" href="./#scarica">Scarica l’app</a><details class="post"><summary aria-label="Menu"></summary><div><a class="go" href="passi/">Posso passare?</a><a class="go" href="strada.html">Che strada è?</a><a class="go" href="curve.html">L’atlante delle curve</a><a class="go" href="onda.html">L’Onda</a><a class="go" href="luce.html">La luce</a><a class="go" href="./#scarica">Scarica l’app</a></div></details></header>
+<i id="iphone"></i><i id="android"></i><main class="legal">
+<nav class="os" aria-label="Mostra solo le righe del tuo telefono"><a href="#iphone">iPhone</a><a href="#android">Android</a><a href="#tutto">Tutti e due</a></nav>
 <p>Ultimo aggiornamento: 30 dicembre 2026</p>
 <h1>Informativa privacy di Rider Wave</h1>
-<p>Questa informativa spiega quali dati tratta l&#x27;app Rider Wave, perché, per quanto tempo e quali diritti hai. È scritta ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679 (&quot;GDPR&quot;) e del Codice Privacy italiano (D.Lgs. 196/2003).</p>
+<p>Questa informativa spiega quali dati tratta l'app Rider Wave, perché, per quanto tempo e quali diritti hai. È scritta ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679 ("GDPR") e del Codice Privacy italiano (D.Lgs. 196/2003).</p>
 <p>In breve:</p>
 <ul>
 <li>Rider Wave è solo per maggiorenni (18+).</li>
 <li>Non ci sono pubblicità né tracciamento. Contiamo solo totali (per esempio quanti giri al giorno), senza registrare chi ha fatto cosa. Non vendiamo i tuoi dati.</li>
-<li>La tua posizione precisa resta sul server in una tabella privata: gli altri vedono solo un&#x27;area approssimativa, a meno che tu non scelga &quot;precisa&quot;.</li>
-<li>Puoi esportare i tuoi dati ed eliminare l&#x27;account in qualsiasi momento dall&#x27;app.</li>
+<li>La tua posizione precisa resta sul server in una tabella privata: gli altri vedono solo un'area approssimativa, a meno che tu non scelga "precisa".</li>
+<li>Puoi esportare i tuoi dati ed eliminare l'account in qualsiasi momento dall'app.</li>
 </ul>
-<p>Rider Wave è il nome attuale dell&#x27;app che prima si chiamava Due Dita e poi Biker Wave: titolare, account e dati sono gli stessi, e questa informativa vale sempre.</p>
-<h2>1. Chi è il titolare del trattamento</h2>
+<p>Rider Wave è il nome attuale dell'app che prima si chiamava Due Dita e poi Biker Wave: titolare, account e dati sono gli stessi, e questa informativa vale sempre.</p>
+<h2 id="impressum">1. Chi è il titolare del trattamento</h2>
 <p>Giovanni Mulè, trading as Formule</p>
 <p>Twenty20 Business Centre, Triq L-Intornjatur, Birkirkara CBD 3050, Malta</p>
 <p>P.IVA MT25403930</p>
-<p>Email per la privacy: info@giovannimule.com</p>
+<p>Email per la privacy: <a href="mailto:info@giovannimule.com">info@giovannimule.com</a></p>
 <p>Responsabile della protezione dei dati (DPO): non nominato</p>
 <h2>2. Quali dati trattiamo</h2>
 <h3>Account</h3>
 <ul>
-<li><strong>Identificativo utente</strong>: un codice univoco generato quando crei un account. L&#x27;account demo, invece, funziona solo sul tuo iPhone: non crea nessun account sul server.</li>
-<li><strong>Accedi con Apple</strong>: riceviamo da Apple un identificativo stabile e, solo la prima volta, il nome se decidi di condividerlo. Con Apple non chiediamo la tua email. Se Apple dovesse comunque includerne una (anche un indirizzo &quot;relay&quot; anonimo di Apple), è usata solo per gestire l&#x27;account e non per comunicazioni commerciali.</li>
-<li><strong>Email e password</strong> (se scegli questa strada invece di Apple): servono per creare l&#x27;account, confermarlo e accedere. La password è conservata solo in forma cifrata irreversibile (hash): non possiamo leggerla. L&#x27;email non è visibile agli altri motociclisti e non la usiamo per comunicazioni commerciali.</li>
-<li><strong>Continua con Google</strong> (se scegli questa strada): riceviamo da Google un identificativo stabile, la tua email e il nome che hai su quell&#x27;account. Servono solo a creare l&#x27;account e a riconoscerti; non leggiamo contatti, posta o altri dati di Google e l&#x27;email non è visibile agli altri.</li>
-<li>Se lo scegli, puoi salvare le credenziali nel gestore di password del tuo iPhone.</li>
+<li class="iphone"><b class="for">iPhone</b> <strong>Identificativo utente</strong>: un codice univoco generato quando crei un account. L'account demo, invece, funziona solo sul tuo iPhone: non crea nessun account sul server.</li>
+<li class="android"><b class="for">Android</b> <strong>Identificativo utente</strong>: un codice univoco generato quando crei un account. L'account demo, invece, funziona sul telefono; se con la demo usi una funzione online viene creato un account di prova senza nome né email.</li>
+<li class="iphone"><b class="for">iPhone</b> <strong>Accedi con Apple</strong>: riceviamo da Apple un identificativo stabile e, solo la prima volta, il nome se decidi di condividerlo. Con Apple non chiediamo la tua email. Se Apple dovesse comunque includerne una (anche un indirizzo "relay" anonimo di Apple), è usata solo per gestire l'account e non per comunicazioni commerciali.</li>
+<li><strong>Email e password</strong>: servono per creare l'account, confermarlo e accedere. La password è conservata solo in forma cifrata irreversibile (hash): non possiamo leggerla. L'email non è visibile agli altri motociclisti e non la usiamo per comunicazioni commerciali.</li>
+<li><strong>Continua con Google</strong> (se scegli questa strada): riceviamo da Google un identificativo stabile, la tua email e il nome che hai su quell'account. Servono solo a creare l'account e a riconoscerti; non leggiamo contatti, posta o altri dati di Google e l'email non è visibile agli altri.</li>
+<li>Se lo scegli, puoi salvare le credenziali nel gestore di password del tuo telefono.</li>
 </ul>
 <h3>Profilo</h3>
-<p>Nome o soprannome, marca, modello e categoria della moto, stili di guida, esperienza, biografia, foto del profilo, foto della moto. Queste informazioni sono visibili agli altri motociclisti.</p>
+<p>Nome o soprannome, casco disegnato o foto, marca, modello e categoria della moto, stili di guida, esperienza, biografia, foto della moto e, se la scegli, la tua bandiera. Queste informazioni sono visibili agli altri motociclisti.</p>
+<p>La lingua e il fuso orario dell'app stanno in una tabella privata: servono a scriverti gli avvisi nella tua lingua e con l'ora giusta. Il numero di emergenza viene scelto sul telefono in base al Paese in cui ti trovi, senza inviarci nulla.</p>
 <h3>Posizione</h3>
 <ul>
-<li><strong>Posizione attuale</strong>: quando l&#x27;app è aperta e hai concesso il permesso, inviamo periodicamente la tua posizione al server (al massimo ogni 2 minuti o ogni 300 metri). È salvata in una <strong>tabella privata</strong> che nessun altro utente può leggere.</li>
+<li><strong>Posizione attuale</strong>: quando l'app è aperta e hai concesso il permesso, inviamo periodicamente la tua posizione al server (al massimo ogni 2 minuti o ogni 300 metri). È salvata in una <strong>tabella privata</strong> che nessun altro utente può leggere.</li>
 <li><strong>Cosa vedono gli altri</strong>: in base alle tue impostazioni:</li>
-<li><em>Approssimativa</em> (predefinita): un&#x27;area con raggio da 1 a 20 km, con il centro spostato rispetto al punto reale, così nessuno può risalire a dove ti trovi;</li>
+<li><em>Approssimativa</em> (predefinita): un'area con raggio da 1 a 20 km, con il centro spostato rispetto al punto reale, così nessuno può risalire a dove ti trovi;</li>
 <li><em>Precisa</em>: il punto esatto, solo se lo scegli tu;</li>
 <li><em>Chi può vederti</em>: tutti, solo amici, contatti selezionati o nessuno.</li>
 <li>Una presenza più vecchia di 7 giorni non viene mostrata a nessuno.</li>
-<li><strong>Disponibilità</strong>: lo stato &quot;disponibile per un giro&quot;, la nota e la destinazione che scrivi.</li>
+<li><strong>Disponibilità</strong>: lo stato "disponibile per un giro", la nota e la destinazione che scrivi.</li>
 </ul>
 <h3>Giri registrati</h3>
-<p>Traccia GPS, distanza, durata, data, titolo, note, foto e visibilità (community, amici, solo io). Durante la registrazione l&#x27;app continua a rilevare la posizione anche con lo schermo spento (vedi sezione 3). Fuori dalla registrazione non usiamo la posizione in background.</p>
-<h3>&quot;Incrociati sulla strada&quot;</h3>
-<p>Funzione facoltativa e reciproca. Se l&#x27;hai attivata tu <strong>e</strong> l&#x27;altro motociclista, il server confronta i giri: quando due giri si sovrappongono nel tempo e passano a meno di 300 metri l&#x27;uno dall&#x27;altro, ciascuno dei due vede il nome e la moto dell&#x27;altro. Non viene mostrato il percorso dell&#x27;altro né il punto esatto dell&#x27;incrocio. Se la funzione è disattivata non vedi nessuno e nessuno vede te.</p>
-<h3>Passi, affinità e mappa dell&#x27;attività</h3>
+<p>Traccia GPS, distanza, durata, data, titolo, note, foto e visibilità (community, amici, solo io). Durante la registrazione l'app continua a rilevare la posizione anche con lo schermo spento (vedi sezione 3). Fuori dalla registrazione non usiamo la posizione in background.</p>
+<h3>"Incrociati sulla strada"</h3>
+<p>Funzione facoltativa e reciproca. Se l'hai attivata tu <strong>e</strong> l'altro motociclista, il server confronta i giri: quando due giri si sovrappongono nel tempo e passano a meno di 300 metri l'uno dall'altro, ciascuno dei due vede il nome e la moto dell'altro. Non viene mostrato il percorso dell'altro né il punto esatto dell'incrocio. Se la funzione è disattivata non vedi nessuno e nessuno vede te.</p>
+<h3>Passi, affinità e mappa dell'attività</h3>
 <ul>
 <li><strong>Passi</strong>: quando un giro passa entro 600 metri dalla cima di un passo del catalogo, il server lo segna con la data. Serve per la tua collezione, la rarità dei passi, il campionato, gli obiettivi dei club e i territori. Contiamo solo i passi, mai la velocità.</li>
-<li><strong>Affinità e cose in comune</strong>: confrontiamo tipo di moto, stili, lunghezza abituale dei giri, giorni in cui esci, passi e zone percorse da te e dall&#x27;altro motociclista. L&#x27;altro vede una percentuale e frasi come &quot;2 passi in comune&quot;, mai i tuoi giri privati, gli orari o dove abiti.</li>
-<li><strong>Mappa dell&#x27;attività</strong>: dividiamo il territorio in riquadri di circa 2 km e contiamo quanti motociclisti ci sono passati. Un riquadro si accende solo con almeno tre persone diverse.</li>
+<li><strong>Affinità e cose in comune</strong>: confrontiamo tipo di moto, stili, lunghezza abituale dei giri, giorni in cui esci, passi e zone percorse da te e dall'altro motociclista. L'altro vede una percentuale e frasi come "2 passi in comune", mai i tuoi giri privati, gli orari o dove abiti.</li>
+<li><strong>Mappa dell'attività</strong>: dividiamo il territorio in riquadri di circa 2 km e contiamo quanti motociclisti ci sono passati. Un riquadro si accende solo con almeno tre persone diverse.</li>
 <li><strong>Reputazione</strong>: quante persone diverse hai incrociato (verificate dal GPS di entrambi) o conosciuto di persona.</li>
 </ul>
-<p>Puoi spegnere ognuna di queste funzioni in Garage → Privacy e posizione: &quot;Suggeriscimi agli altri&quot;, &quot;Mostra cosa abbiamo in comune&quot;, &quot;Conta nella mappa dell&#x27;attività&quot;.</p>
+<p>Puoi spegnere ognuna di queste funzioni in Garage → Impostazioni → Privacy e posizione: "Suggeriscimi agli altri", "Mostra cosa abbiamo in comune", "Conta nella mappa dell'attività".</p>
+<h3>Passi seguiti, prime ruote, custodi e numero</h3>
+<ul>
+<li><strong>Passi seguiti</strong>: ricordiamo quali passi segui, per avvisarti quando aprono. Nessun altro lo vede.</li>
+<li><strong>Prima ruota</strong>: se sei il primo dell'anno con la tua bandiera su un passo, la pagina del passo mostra bandiera e data. Il tuo nome compare solo se accendi l'interruttore, altrimenti c'è scritto "Qualcuno".</li>
+<li><strong>Custode</strong>: se hai attraversato spesso un passo possiamo proporti di curarne la pagina. Solo se accetti compaiono il tuo nome e le frasi che scegli. Non lo proponiamo mai vicino alla zona da cui partono di solito i tuoi giri.</li>
+<li><strong>Numero</strong>: i primi mille motociclisti di ogni bandiera ricevono un numero, visibile sul loro profilo.</li>
+</ul>
+<h3>L'Onda</h3>
+<p>Se metti il tuo giro nell'Onda, dal telefono partono solo 64 punti della sua forma, senza luogo né orario, i chilometri e la tua bandiera. Il manifesto è pubblico e non mostra nomi. Il legame tra la forma e il tuo account serve a evitare doppioni e a mostrarti la tua: lo cancelliamo dopo 60 giorni.</p>
+<h3>Segni sulla strada, luce e regali</h3>
+<ul>
+<li><strong>Segni</strong>: quando lasci un segno salviamo luogo, frasi scelte, data e, se la aggiungi, la voce. Chi si ferma nello stesso posto vede il tuo nome proprio, le frasi e quanti giorni fa: gli amici subito, gli altri dopo 24 ore. La voce la sentono solo gli amici. Un segno dura 120 giorni o finché non lo togli.</li>
+<li><strong>La luce</strong>: mostriamo dove è stata posata e in che giorno, un giorno dopo. Non diciamo mai che qualcuno l'ha con sé, né chi.</li>
+<li><strong>Una strada in regalo</strong>: chi la riceve vede il disegno della strada senza il primo e l'ultimo chilometro, il nome che le hai dato, una frase pronta e la tua bandiera. Il tuo nome lo vede solo se ti saluta. Se elimini l'account il disegno resta a chi l'ha ricevuto, senza alcun legame con te.</li>
+</ul>
+<h3>Muro dei passi</h3>
+<p>Se metti la tua moto sul muro di un passo, gli altri motociclisti vedono la foto, il tuo nome proprio, la bandiera e la data. Prima di pubblicare puoi coprire targhe e volti: fallo sempre. La togli quando vuoi.</p>
+<h3>Stessa ora</h3>
+<p>Se un tuo amico girava nello stesso momento, la pagina del tuo giro mostra il suo nome e la sua strada, e viceversa, rispettando la visibilità scelta per ogni giro.</p>
+<h3>Benvenuto</h3>
+<p>Se sei lontano dal tuo Paese e chiedi un benvenuto, chi si è offerto entro 40 km vede il tuo nome, la bandiera e le frasi scelte. Usiamo un punto arrotondato a circa 10 km. Dura 48 ore o finché non lo chiudi.</p>
+<h3>Adesivo per la moto</h3>
+<p>Chi inquadra il codice del tuo adesivo può lasciarti un saluto già scritto, senza account. Di te non vede niente: né nome, né numero di gara, né moto. Di chi saluta non conserviamo niente. Se cambi codice, quello vecchio smette di funzionare.</p>
+<h3>Il passeggero</h3>
+<p>Il link per il passeggero vale per un giro e per un solo telefono, che riconosciamo con un numero casuale. La posizione del passeggero resta sul suo telefono. Le foto che scatta entrano nel tuo giro e le trattiamo come le tue. Il link si spegne quando il giro finisce.</p>
 <h3>Incontri con il codice QR</h3>
 <p>Il codice che mostri vale 10 minuti e contiene un numero casuale, non i tuoi dati. Se tutti e due avete la posizione attiva controlliamo che siate vicini; conserviamo con chi e in che giorno, non il luogo. Per leggere il codice la fotocamera non salva e non invia immagini.</p>
+<p class="android"><b class="for">Android</b> Il lettore è quello di Google Play Services: legge il codice sul telefono, l'app non vede la fotocamera.</p>
 <h3>Messaggi vocali e radio del gruppo</h3>
-<p>Il microfono registra solo quando premi il pulsante. L&#x27;audio è salvato in uno spazio privato: lo può ascoltare solo chi può leggere quella chat.</p>
+<p>Il microfono registra solo quando premi il pulsante. L'audio è salvato in uno spazio privato: lo può ascoltare solo chi può leggere quella chat.</p>
 <h3>Segnalazioni sulla strada e roadbook</h3>
 <p>Tipo, punto, nota e ora delle segnalazioni (neve, ghiaia, chiusure…) sono visibili agli altri motociclisti insieme al tuo nome. I roadbook sono privati, a meno che tu non li condivida con un codice.</p>
 <h3>Rapporti con altri utenti e contenuti</h3>
 <ul>
-<li>Saluti &quot;due dita&quot; (richieste di amicizia; due saluti reciproci = amici).</li>
+<li>Saluti "due dita" (richieste di amicizia; due saluti reciproci = amici).</li>
 <li>Messaggi diretti con altri motociclisti.</li>
 <li>Utenti bloccati e segnalazioni che invii (o che ricevi).</li>
 <li>Percorsi salvati e percorsi pubblicati.</li>
 <li>Luoghi che aggiungi alla mappa (punti panoramici, ritrovi) con nome, nota e coordinate.</li>
 </ul>
 <h3>Uscite di gruppo e motoclub</h3>
-<p>Titolo, data, punto e nome del ritrovo, note e partecipanti delle uscite che organizzi o a cui partecipi; nome, città, descrizione e iscritti dei club. Un&#x27;uscita privata la vede solo chi ha il codice o il link (e gli iscritti del club, se è un&#x27;uscita di club); un&#x27;uscita &quot;aperta a tutti&quot; compare sulla mappa dei motociclisti entro 80 km. Gli altri partecipanti vedono il tuo nome e la tua moto.</p>
+<p>Titolo, data, punto e nome del ritrovo, note e partecipanti delle uscite che organizzi o a cui partecipi; nome, città, descrizione e iscritti dei club. Un'uscita privata la vede solo chi ha il codice o il link (e gli iscritti del club, se è un'uscita di club); un'uscita "aperta a tutti" compare sulla mappa dei motociclisti entro 80 km. Gli altri partecipanti vedono il tuo nome e la tua moto. Se due club si gemellano, ciascuno vede nome, città, bandiera e passi dell'anno dell'altro.</p>
+<p><strong>Ospiti senza app</strong>: chi partecipa dalla pagina web scrive un nome e, se vuole, la moto. Li vede chi partecipa all'uscita; si cancellano con l'uscita.</p>
 <h3>Cerco compagnia</h3>
-<p>Se pubblichi una richiesta, i motociclisti entro 120 km vedono nome, moto, giorno, zona scritta da te, chilometri, ritmo, nota e i segnali che scegli (&quot;primi giri&quot;, &quot;accompagno chi inizia&quot;, &quot;con passeggero&quot;). La tua posizione non si vede: per la distanza usiamo un punto arrotondato a circa 10 km. Chi cerca compagnia lo stesso giorno in zona può ricevere un avviso. L&#x27;esperienza la dichiara chi scrive: non la verifichiamo. Gli stessi segnali, se li accendi, compaiono sul tuo profilo e sulle uscite che organizzi.</p>
+<p>Se pubblichi una richiesta, i motociclisti entro 120 km vedono nome, moto, giorno, zona scritta da te, chilometri, ritmo, nota e i segnali che scegli ("primi giri", "accompagno chi inizia", "con passeggero"). La tua posizione non si vede: per la distanza usiamo un punto arrotondato a circa 10 km. Chi cerca compagnia lo stesso giorno in zona può ricevere un avviso. L'esperienza la dichiara chi scrive: non la verifichiamo. Gli stessi segnali, se li accendi, compaiono sul tuo profilo e sulle uscite che organizzi.</p>
 <h3>Inviti agli amici</h3>
-<p>Il tuo link d&#x27;invito contiene un codice casuale. Chi lo apre vede il tuo nome; se crea un account trova un tuo saluto, e ricordiamo che è entrato con il tuo invito. Non leggiamo la rubrica e non mandiamo messaggi al posto tuo: il link lo invii tu. Puoi cambiare codice quando vuoi: quello vecchio smette di funzionare.</p>
+<p>Il tuo link d'invito contiene un codice casuale. Chi lo apre vede il tuo nome; se crea un account trova un tuo saluto, e ricordiamo che è entrato con il tuo invito. Non leggiamo la rubrica e non mandiamo messaggi al posto tuo: il link lo invii tu. Puoi cambiare codice quando vuoi: quello vecchio smette di funzionare.</p>
 <h3>Pagina web di un giro</h3>
-<p>Solo se premi &quot;Crea una pagina web del giro&quot;, chiunque abbia il link vede titolo, giorno, chilometri, disegno della strada, passi, foto, il tuo nome e la tua moto. Non mostriamo mai velocità e durata, e mancano i primi e gli ultimi 500 metri. La pagina resta finché non la spegni o elimini il giro.</p>
+<p>Solo se premi "Crea una pagina web del giro", chiunque abbia il link vede titolo, giorno, chilometri, disegno della strada, passi, foto, il tuo nome e la tua moto. Non mostriamo mai velocità e durata, e mancano i primi e gli ultimi 500 metri. La pagina resta finché non la spegni o elimini il giro.</p>
 <h3>Pagina pubblica di un motoclub</h3>
-<p>Chi ha fondato un club può accendere una pagina web con nome, città, presentazione, numero di iscritti e prossime uscite aperte a tutti. I nomi degli iscritti non compaiono. È spenta finché chi l&#x27;ha fondato non la accende.</p>
+<p>Chi ha fondato un club può accendere una pagina web con nome, città, presentazione, numero di iscritti e prossime uscite aperte a tutti. I nomi degli iscritti non compaiono. È spenta finché chi l'ha fondato non la accende.</p>
 <h3>Notifiche</h3>
-<p>Se le attivi, conserviamo l&#x27;identificativo del dispositivo per le notifiche fornito da Apple (token APNs) e la tua scelta sugli avvisi &quot;motociclisti disponibili vicino a te&quot;. Ti avvisiamo di saluti, messaggi, uscite e, se lo vuoi, di chi è disponibile entro 30 km (al massimo un avviso ogni 3 ore). Il testo delle notifiche passa dal servizio Apple Push Notification. Scadenze della moto e promemoria delle uscite sono notifiche locali: restano sul tuo iPhone.</p>
-<h3>&quot;Segui il mio giro&quot; e rilevamento caduta</h3>
+<p class="iphone"><b class="for">iPhone</b> Se le attivi, conserviamo l'identificativo del dispositivo per le notifiche fornito da Apple (token APNs) e la tua scelta sugli avvisi "motociclisti disponibili vicino a te". Ti avvisiamo di saluti, messaggi, uscite e, se lo vuoi, di chi è disponibile entro 30 km (al massimo un avviso ogni 3 ore). Il testo delle notifiche passa dal servizio Apple Push Notification. Scadenze della moto e promemoria delle uscite sono notifiche locali: restano sul tuo iPhone.</p>
+<p class="android"><b class="for">Android</b> Il telefono chiede al nostro server se ci sono avvisi per te (saluti, messaggi, uscite, SOS, rientri): di norma ogni 15 minuti, più spesso mentre l'app è aperta o registri un giro. Per questo un avviso può arrivare in ritardo. Non usiamo servizi di notifica esterni e non conserviamo identificativi del dispositivo.</p>
+<h3>"Segui il mio giro" e rilevamento caduta</h3>
 <ul>
-<li>Se lo scegli all&#x27;inizio di un giro, generiamo un link segreto: chi lo riceve da te vede la tua ultima posizione (aggiornata circa ogni 30 secondi), da quanto tempo è aggiornata e la velocità, per il tempo che scegli (al massimo 24 ore). Se alla fine confermi di essere arrivato vede solo &quot;arrivato&quot;, senza il luogo.</li>
-<li>Il rilevamento caduta usa l&#x27;accelerometro del telefono solo durante la registrazione e solo sul dispositivo. Se rileva un urto forte seguito da uno stop e non rispondi entro 30 secondi, segnala l&#x27;allarme sulla pagina del link (visibile per 24 ore) e apre un SMS precompilato per il tuo contatto di emergenza, che invii tu.</li>
-<li>Il contatto di emergenza (nome e telefono) resta solo sul tuo iPhone.</li>
+<li>Se lo scegli all'inizio di un giro, generiamo un link segreto: chi lo riceve da te vede la tua ultima posizione (aggiornata circa ogni 30 secondi), da quanto tempo è aggiornata e la velocità, per il tempo che scegli (al massimo 24 ore). Se alla fine confermi di essere arrivato vede solo "arrivato", senza il luogo.</li>
+<li>Il rilevamento caduta usa l'accelerometro del telefono solo durante la registrazione e solo sul dispositivo. Se rileva un urto forte seguito da uno stop e non rispondi entro 30 secondi, segnala l'allarme sulla pagina del link (visibile per 24 ore) e apre un SMS precompilato per il tuo contatto di emergenza, che invii tu.</li>
+<li>Il contatto di emergenza (nome e telefono) resta solo sul tuo telefono: non lo conserviamo sul nostro server.</li>
+<li class="android"><b class="for">Android</b> Se hai attivato il backup di Android, il contatto di emergenza può far parte del tuo backup personale.</li>
+<li><strong>Scatola nera</strong>: durante la registrazione il telefono tiene in memoria gli ultimi 90 secondi di accelerazione, velocità e posizione. Li salva solo se sospetta una caduta e solo sul telefono: decidi tu se e a chi darli.</li>
+<li><strong>Zone senza segnale</strong>: se durante un giro la rete manca a lungo, segniamo su una mappa comune i riquadri di circa un chilometro e la durata, senza nome e senza ora. Chi segue un giro legge così che lì di solito non c'è segnale.</li>
 </ul>
 <h3>In giro insieme</h3>
-<p>Se durante un&#x27;uscita premi &quot;Condividi con il gruppo&quot;, chi partecipa vede dove sei, la velocità e da quanto tempo è aggiornata la posizione, e tu vedi loro. Smette quando lo decidi tu; le posizioni si cancellano comunque dopo 2 ore. Se resti indietro avvisiamo te e chi organizza.</p>
+<p>Se durante un'uscita premi "Condividi con il gruppo", chi partecipa vede dove sei, la velocità e da quanto tempo è aggiornata la posizione, e tu vedi loro. Smette quando lo decidi tu; le posizioni si cancellano comunque dopo 2 ore. Se resti indietro avvisiamo te e chi organizza. Insieme alla posizione inviamo l'autonomia stimata della moto, per scegliere una sosta a cui arrivano tutti: agli altri mostriamo solo la più bassa, senza dire di chi è.</p>
 <h3>SOS e orario di rientro</h3>
 <ul>
 <li><strong>SOS</strong>: solo quando lo lanci tu, inviamo il tuo nome, il punto <strong>esatto</strong>, il motivo e la nota ai motociclisti entro 30 km e a chi ha in programma un percorso che passa a meno di 5 km da te. Dura al massimo 3 ore e lo chiudi quando vuoi.</li>
 <li><strong>Percorso in programma</strong>: se segui un percorso, lo teniamo sul server finché dura il giro per avvisarti di un SOS sulla tua strada. Nessun altro lo vede.</li>
-<li><strong>Orario di rientro</strong>: se lo imposti, conserviamo l&#x27;orario, la nota, gli amici da avvisare e l&#x27;ultima posizione. Gli amici che scegli vedono subito l&#x27;orario; la posizione la vedono solo se non confermi entro 15 minuti dall&#x27;orario previsto.</li>
+<li><strong>Orario di rientro</strong>: se lo imposti, conserviamo l'orario, la nota, gli amici da avvisare e l'ultima posizione. Gli amici che scegli vedono subito l'orario; la posizione la vedono solo se non confermi entro 15 minuti dall'orario previsto.</li>
 </ul>
-<p>Queste funzioni hanno bisogno di rete e batteria e non sostituiscono il 112.</p>
-<h3>Assistente</h3>
-<p>L&#x27;assistente risponde usando soltanto i dati già presenti sul tuo telefono. Non usa servizi di intelligenza artificiale: le tue domande non vengono salvate né inviate a nessuno.</p>
-<h3>Strade e soccorso</h3>
-<p>Per disegnare le strade vere il nostro server invia le coordinate delle tappe, senza la tua identità, ai servizi di routing di FOSSGIS e.V. e del progetto OSRM. Per trovare officine, distributori, rifugi e ospedali vicino a un passo il tuo telefono interroga Overpass API (dati OpenStreetMap), che riceve l&#x27;indirizzo IP e la zona cercata.</p>
+<p>Queste funzioni hanno bisogno di rete e batteria e non sostituiscono i soccorsi.</p>
+<h3>Strade, giri su misura e ritrovi</h3>
+<p>Per disegnare le strade vere, proporre un giro del tempo che hai e trovare un ritrovo giusto per tutti, il nostro server interroga servizi aperti: OSRM e Valhalla di FOSSGIS e.V., il progetto OSRM e Overpass API (dati OpenStreetMap). Ricevono solo coordinate, senza la tua identità; la partenza di un giro su misura e i punti da cui partite per un ritrovo sono arrotondati a circa 500 metri. Conserviamo i risultati senza sapere chi li ha chiesti. Per trovare bar, distributori, officine e posti dove fermarsi anche il tuo telefono può interrogare Overpass API, oppure i suoi server gestiti da private.coffee e Kumi Systems se il primo non risponde: ricevono l'indirizzo IP e la zona cercata, arrotondata a qualche chilometro.</p>
+<h3>Rilievo e webcam</h3>
+<p>Per calcolare sole e ombra e per disegnare il film il telefono scarica l'altezza del terreno dal catalogo pubblico Terrain Tiles su Amazon Web Services (Stati Uniti). Le webcam dei passi arrivano direttamente da chi le pubblica. Questi servizi ricevono l'indirizzo IP e la zona o l'immagine richiesta.</p>
 <h3>Meteo</h3>
-<p>Per mostrarti le previsioni al ritrovo e lungo i percorsi, l&#x27;app invia le coordinate di quei punti (non la tua identità) a Open-Meteo (open-meteo.com), servizio meteo con sede nell&#x27;UE.</p>
-<h3>Scadenze della moto</h3>
-<p>Moto del garage, contachilometri, rifornimenti, tagliandi, revisione, bollo, assicurazione, passi e impostazioni sono salvati sul server insieme al tuo account, per ritrovarli se cambi telefono o rientri. Stanno in una tabella privata: gli altri utenti non possono leggerli. Il contatto di emergenza resta solo sul tuo iPhone.</p>
-<h3>Spese e libretto dei tagliandi</h3>
-<p>Se segni una spesa della moto conserviamo tipo, data, importo, litri, chilometri e nota nella stessa tabella privata. La foto della ricevuta, se la aggiungi, sta in uno <strong>spazio privato</strong> che solo il tuo account può aprire: non ha un link pubblico. Le ricevute possono contenere il tuo nome o la targa: fotografa solo quello che ti serve. Il PDF del libretto si crea sul telefono e lo condividi tu, con chi vuoi. Se elimini la spesa, la moto o l&#x27;account, cancelliamo anche le ricevute.</p>
-<h3>Le tue strade e le tue sfide</h3>
-<p>La mappa di tutte le strade che hai fatto e l&#x27;avanzamento delle sfide si calcolano sul telefono, dai giri che hai già salvato. Nessun altro li vede.</p>
-<h3>Foto</h3>
-<p>Ogni moto del garage ha una foto, che scatti o scegli tu: serve a riconoscerla. La foto della moto che usi è visibile agli altri motociclisti sul tuo profilo; quando la cambi, cancelliamo quella vecchia. Inquadra la moto e non persone; se vuoi, copri la targa. La fotocamera si apre solo quando premi &quot;Scatta&quot;.</p>
-<p>Le foto di profilo, delle moto e dei giri sono salvate in uno spazio di archiviazione accessibile tramite link pubblici non indovinabili. <strong>Chiunque abbia il link può vedere la foto</strong>, anche se il giro è impostato come &quot;solo io&quot;. Prima del caricamento l&#x27;app ricodifica le immagini, operazione che normalmente rimuove i metadati di posizione (EXIF). Non caricare foto che non vuoi rendere visibili.</p>
-<h3>Dati tecnici</h3>
-<p>Indirizzo IP, data e ora delle richieste e informazioni tecniche minime registrate automaticamente dai server del fornitore (log), necessari per far funzionare e proteggere il servizio. Non usiamo strumenti di analisi di altre aziende, pubblicità o tracciamento.</p>
-<h3>Statistiche</h3>
-<p>Per capire se il servizio funziona contiamo dei <strong>totali per giorno</strong>: nuovi account, motociclisti attivi, giri, chilometri, passi, saluti, amicizie, messaggi (solo il numero, mai il contenuto), uscite e club. Contiamo anche, sempre come totali: quanti completano la registrazione e il primo giro, quanti usano ancora l&#x27;app dopo qualche settimana, in quali giorni e ore si gira, quali tipi e marche di moto e quali passi sono più frequenti, e quanti usano iPhone o Android. Una voce di questi elenchi compare solo se riguarda almeno 5 persone. Li calcoliamo sul nostro server dai dati che servono già all&#x27;app. Nella tabella delle statistiche c&#x27;è solo il numero: non c&#x27;è il tuo nome, il tuo codice utente né la tua posizione. Finché gli utenti sono pochi un totale può riguardare poche persone: per questo lo vede solo il titolare. Allo stesso modo contiamo quanti, di chi si è iscritto in una settimana, tornano in quelle dopo, e i paesi e le lingue scelti sul profilo.</p>
-<p>Sul sito contiamo le visite alla pagina principale e i tocchi sui pulsanti degli store. Non usiamo cookie, non salviamo e non leggiamo nulla sul tuo dispositivo e non registriamo l&#x27;indirizzo IP nelle statistiche. Se il tuo browser chiede di non essere tracciato (Global Privacy Control), non contiamo nemmeno la visita. Le pagine degli inviti e della posizione condivisa non sono contate.</p>
-<p><strong>Schermate e tocchi, solo se dici di sì.</strong> Dopo il primo giro salvato l&#x27;app ti chiede se vuoi aiutarci a capire quali schermate servono. Se accetti, quando apri una delle schermate principali o avvii e salvi un giro aggiungiamo uno al totale del giorno (per esempio &quot;mappa: +1&quot;). Non salviamo chi sei, in che ordine ti muovi o su quale telefono, e non contiamo mai posizione, testi, nomi, SOS o cadute. Se dici di no non inviamo niente e l&#x27;app funziona allo stesso modo. Cambi idea quando vuoi in Garage → Privacy e posizione.</p>
-<h3>Dati che restano solo sul tuo iPhone</h3>
-<p>Una copia del profilo, dei giri, delle foto, delle chat e delle impostazioni è salvata localmente sul dispositivo per far funzionare l&#x27;app anche offline. Si cancella con Garage → Elimina account o disinstallando l&#x27;app.</p>
-<h3>Mappe e luoghi</h3>
-<p>Mappe, ricerca di distributori, meccanici e nomi delle città sono forniti da Apple Maps (MapKit). Per mostrarti i servizi intorno a te, l&#x27;app invia ad Apple la zona di ricerca. Apple tratta questi dati secondo la propria informativa e non li collega al tuo account Rider Wave.</p>
-<h2>3. Perché li trattiamo e su quale base giuridica</h2>
-<table><tr><td>Finalità</td><td>Dati</td><td>Base giuridica</td></tr><tr><td>Creare e gestire l&#x27;account, mostrare il profilo, salvare giri, percorsi, luoghi, saluti, amicizie e messaggi</td><td>Account, profilo, giri, contenuti, messaggi</td><td>Esecuzione del contratto (art. 6.1.b GDPR), cioè i <a href="terms.html">Termini d&#x27;uso</a></td></tr><tr><td>Mostrare la tua presenza sulla mappa e trovare motociclisti vicini</td><td>Posizione, disponibilità</td><td>Consenso (art. 6.1.a) dato con il permesso di localizzazione di iOS e le tue scelte di visibilità</td></tr><tr><td>Registrare la traccia di un giro, anche con lo schermo spento</td><td>Posizione durante la registrazione</td><td>Consenso (art. 6.1.a); la registrazione parte solo quando premi tu il pulsante</td></tr><tr><td>&quot;Incrociati sulla strada&quot;</td><td>Tracce dei giri, nome e moto</td><td>Consenso (art. 6.1.a), attivabile e disattivabile in ogni momento</td></tr><tr><td>Passi, affinità, mappa dell&#x27;attività, reputazione, classifiche</td><td>Giri, passi, profilo</td><td>Esecuzione del contratto (art. 6.1.b); puoi spegnerle quando vuoi</td></tr><tr><td>Posizione nel gruppo, orario di rientro, SOS, percorso in programma</td><td>Posizione, orario, persone scelte</td><td>Consenso (art. 6.1.a), dato ogni volta che avvii la funzione. Per l&#x27;SOS anche la salvaguardia di interessi vitali (art. 6.1.d)</td></tr><tr><td>Messaggi vocali, codice QR</td><td>Audio, incontro</td><td>Esecuzione del contratto (art. 6.1.b); microfono e fotocamera solo con il tuo permesso</td></tr><tr><td>Sicurezza della community: blocchi, segnalazioni, filtro dei contenuti offensivi, moderazione, prevenzione di abusi</td><td>Contenuti, segnalazioni, identificativi, log</td><td>Legittimo interesse (art. 6.1.f) a mantenere un servizio sicuro, e obblighi del Regolamento (UE) 2022/2065 sui servizi digitali (art. 6.1.c)</td></tr><tr><td>Sicurezza tecnica e funzionamento del servizio</td><td>Log tecnici</td><td>Legittimo interesse (art. 6.1.f)</td></tr><tr><td>Statistiche sui totali, per capire se il servizio funziona e migliorarlo</td><td>Numero di account, giri e altre attività; visite al sito</td><td>Legittimo interesse (art. 6.1.f): usiamo solo totali e puoi opporti</td></tr><tr><td>Totali su schermate e tocchi nell&#x27;app</td><td>Nome della schermata, sistema (iPhone o Android), giorno</td><td>Consenso (art. 6.1.a), facoltativo e revocabile</td></tr><tr><td>Rispondere ad autorità e obblighi di legge</td><td>Dati strettamente necessari</td><td>Obbligo legale (art. 6.1.c)</td></tr></table>
-<p>Non prendiamo decisioni basate unicamente su trattamenti automatizzati che producano effetti giuridici su di te. Il filtro automatico dei contenuti blocca parole offensive; le decisioni su sospensioni e chiusure degli account sono verificate da una persona.</p>
-<p>Puoi opporti ai trattamenti basati sul legittimo interesse scrivendo a info@giovannimule.com. Se ti opponi alle statistiche, non contiamo più il tuo account.</p>
-<h2>4. Chi può vedere i tuoi dati</h2>
-<ul>
-<li><strong>Altri motociclisti</strong>: vedono profilo, foto, giri e percorsi in base alla visibilità che hai scelto, e la tua posizione solo come descritto nella sezione 2. I messaggi diretti li vedono solo mittente e destinatario.</li>
-<li><strong>Il nostro team</strong>: accede ai dati solo quando serve, per esempio per gestire una segnalazione, rispondere a una tua richiesta o risolvere un problema tecnico. Per farlo può cercare un account e aprirne la scheda: nome, moto, foto e presentazione, paese e lingua, giorno di iscrizione e dell&#x27;ultimo uso, numero di giri, passi, saluti, messaggi e uscite, segnalazioni ricevute. La tua email si vede solo in parte. La scheda non contiene messaggi, percorsi né posizioni. Il team può mandarti un avviso, nascondere un contenuto, sospendere un account o eliminarlo se ce lo chiedi. Ogni scheda aperta e ogni intervento finiscono in un registro interno, con il codice dell&#x27;account e senza il nome.</li>
-<li><strong>Fornitori (responsabili del trattamento, art. 28 GDPR)</strong>:</li>
-<li><strong>Supabase Inc.</strong> — database, autenticazione, archiviazione delle foto e messaggi in tempo reale. I dati sono ospitati nella regione UE di Amazon Web Services a Francoforte, Germania (eu-central-1).</li>
-<li><strong>Vercel Inc.</strong> e <strong>GitHub Inc.</strong> — ospitano il sito (pagina principale, inviti, posizione condivisa, privacy): ricevono l&#x27;indirizzo IP di chi lo apre. Non usiamo i loro strumenti di statistica.</li>
-<li><strong>Apple Inc.</strong> e le sue affiliate — Accedi con Apple, Apple Maps (MapKit), notifiche push (APNs) e distribuzione dell&#x27;app tramite App Store.</li>
-<li><strong>Google</strong> (Google Ireland Limited e affiliate) — solo se entri con Google: accesso all&#x27;account, come titolare autonomo.</li>
-<li><strong>Open-Meteo</strong> — previsioni meteo: riceve solo coordinate, senza dati dell&#x27;account. Per Accedi con Apple e Apple Maps, Apple agisce in parte come titolare autonomo secondo la propria informativa.</li>
-<li><strong>FOSSGIS e.V. e progetto OSRM</strong> (strade) e <strong>Overpass API</strong> (luoghi utili) — ricevono solo coordinate o, per Overpass, indirizzo IP e zona cercata.</li>
-<li><strong>Autorità</strong>: solo se richiesto dalla legge.</li>
-</ul>
-<p>Non vendiamo né cediamo i tuoi dati a terzi per pubblicità o marketing.</p>
-<h2>5. Trasferimenti fuori dall&#x27;Unione europea</h2>
-<p>Il database e le foto sono conservati nell&#x27;Unione europea (Francoforte). Alcuni fornitori, come Supabase Inc., Vercel Inc., GitHub Inc. e Apple Inc., hanno sede negli Stati Uniti e possono accedere ai dati per assistenza o manutenzione. In questi casi il trasferimento avviene sulla base del EU-U.S. Data Privacy Framework, quando il fornitore vi aderisce, oppure delle Clausole contrattuali standard approvate dalla Commissione europea (art. 46 GDPR), con le misure supplementari previste. Puoi chiederci una copia delle garanzie scrivendo a info@giovannimule.com.</p>
-<h3>Orari, velocità e ricerca “Chi hai incontrato”</h3>
-<p>Quando registri un giro conserviamo, oltre alla traccia, l&#x27;orario e la velocità di ogni punto GPS. Questi punti stanno in una tabella privata del server: nessun utente può leggerli direttamente. Mostriamo agli altri solo la traccia, la durata e la velocità massima dei giri che decidi di condividere.</p>
-<p>Con “Chi hai incontrato” puoi indicare un punto sulla mappa e un orario per scoprire chi è passato entro 300 metri nello stesso momento. La ricerca è reciproca e limitata: funziona solo se anche tu risulti in quel punto a quell&#x27;ora con un giro registrato, e mostra solo chi ha attivato “Incrociati”. Non mostra mai la posizione degli altri, solo il profilo e l&#x27;orario approssimativo del passaggio. Puoi disattivare “Incrociati” in qualsiasi momento: da allora non comparirai nelle ricerche e non potrai farne. Base giuridica: il tuo consenso (art. 6.1.a GDPR), revocabile. I punti si cancellano insieme al giro o all&#x27;account.</p>
-<h2>6. Per quanto tempo conserviamo i dati</h2>
-<table><tr><td>Dati</td><td>Conservazione</td></tr><tr><td>Account, profilo, foto, giri, percorsi, luoghi, saluti, amicizie, messaggi</td><td>Finché hai l&#x27;account. Se elimini un singolo giro, lo cancelliamo subito insieme ai suoi dati.</td></tr><tr><td>Posizione attuale</td><td>Conserviamo solo l&#x27;ultima posizione inviata, che sostituisce la precedente. Dopo 7 giorni senza aggiornamenti non è più mostrata a nessuno; viene cancellata dopo 30 giorni senza aggiornamenti o con l&#x27;eliminazione dell&#x27;account.</td></tr><tr><td>&quot;Incrociati sulla strada&quot;</td><td>Finché esiste il giro a cui si riferisce o finché hai l&#x27;account.</td></tr><tr><td>Uscite di gruppo</td><td>Fino a 60 giorni dopo la data dell&#x27;uscita; club e iscrizioni finché esistono o hai l&#x27;account.</td></tr><tr><td>&quot;Segui il mio giro&quot;</td><td>La posizione condivisa viene cancellata 2 giorni dopo la fine della condivisione.</td></tr><tr><td>Posizione nel gruppo</td><td>2 ore dall&#x27;ultimo aggiornamento, o subito quando smetti.</td></tr><tr><td>Orario di rientro</td><td>Subito quando confermi; altrimenti 24 ore dopo l&#x27;orario previsto.</td></tr><tr><td>Percorso in programma</td><td>Fino alla fine del giro, al massimo 72 ore.</td></tr><tr><td>Richieste &quot;Cerco compagnia&quot;</td><td>Fino a 7 giorni dopo il giorno indicato, o subito se le togli.</td></tr><tr><td>Invito e pagine web dei giri</td><td>Finché hai l&#x27;account, o subito quando cambi codice o spegni la pagina.</td></tr><tr><td>SOS</td><td>30 giorni, per gestire eventuali abusi.</td></tr><tr><td>Mappa dell&#x27;attività</td><td>180 giorni, o subito se la disattivi.</td></tr><tr><td>Passi verificati</td><td>Finché esiste il giro.</td></tr><tr><td>Incontri con il QR, voti e obiettivi dei club</td><td>Finché hai l&#x27;account o esiste il club.</td></tr><tr><td>Messaggi vocali</td><td>Finché hai l&#x27;account.</td></tr><tr><td>Segnalazioni sulla strada</td><td>Da 3 ore a 60 giorni secondo il tipo; cancellate 30 giorni dopo la scadenza.</td></tr><tr><td>Avvisi per il telefono</td><td>3 giorni nella coda del server.</td></tr><tr><td>Notifiche</td><td>Il token finché hai l&#x27;account o Apple lo invalida; la coda degli avvisi inviati 7 giorni.</td></tr><tr><td>Statistiche</td><td>Solo totali per giorno, senza dati che ti identificano: senza scadenza.</td></tr><tr><td>Segnalazioni e provvedimenti di moderazione</td><td>12 mesi dalla chiusura della segnalazione, oppure più a lungo se servono per difendere un diritto in giudizio o per obblighi di legge.</td></tr><tr><td>Registro degli interventi del nostro team</td><td>13 mesi, con il codice dell&#x27;account e senza il nome.</td></tr><tr><td>Blocchi</td><td>Finché hai l&#x27;account.</td></tr><tr><td>Log tecnici</td><td>Al massimo 90 giorni.</td></tr><tr><td>Account demo inutilizzati</td><td>Cancellati dopo 24 mesi di inattività.</td></tr></table>
-<p><strong>Eliminazione dell&#x27;account</strong>: dall&#x27;app (Garage → Elimina account) cancelli definitivamente dal server account, profilo, posizione, giri, foto, messaggi anche vocali, saluti, percorsi, luoghi, roadbook e segnalazioni. Le copie di backup del fornitore vengono sovrascritte entro 7 giorni. I messaggi che hai inviato ad altri vengono rimossi anche dalle loro conversazioni sul server, ma potrebbero restare nella copia locale salvata sul loro dispositivo.</p>
-<h2>7. I tuoi diritti</h2>
-<p>Hai diritto di:</p>
-<ul>
-<li><strong>Accesso</strong> (art. 15): sapere quali dati abbiamo e riceverne una copia.</li>
-<li><strong>Rettifica</strong> (art. 16): correggere i dati inesatti. Quasi tutto si modifica direttamente dal profilo.</li>
-<li><strong>Cancellazione</strong> (art. 17): eliminare singoli giri dall&#x27;app o l&#x27;intero account da Garage → Elimina account.</li>
-<li><strong>Portabilità</strong> (art. 20): scaricare i tuoi dati in formato JSON con la funzione di esportazione presente nell&#x27;app.</li>
-<li><strong>Limitazione</strong> (art. 18) del trattamento.</li>
-<li><strong>Opposizione</strong> (art. 21) ai trattamenti basati sul legittimo interesse.</li>
-<li><strong>Revoca del consenso</strong> (art. 7) in qualsiasi momento, senza conseguenze sui trattamenti già effettuati:</li>
-<li>per la posizione: imposta &quot;Chi può vederti&quot; su &quot;Nessuno&quot;, oppure togli il permesso in Impostazioni di iOS → Privacy e sicurezza → Localizzazione → Rider Wave;</li>
-<li>per i totali su schermate e tocchi: disattiva l&#x27;interruttore in Garage → Privacy e posizione;</li>
-<li>per &quot;Incrociati sulla strada&quot;: disattiva l&#x27;interruttore nell&#x27;app.</li>
-<li><strong>Reclamo</strong> al Garante per la protezione dei dati personali (www.garanteprivacy.it) o all&#x27;autorità di controllo del Paese UE in cui vivi o lavori.</li>
-</ul>
-<p>Per esercitare i diritti scrivi a info@giovannimule.com. Rispondiamo entro un mese. Potremmo chiederti di dimostrare di essere il titolare dell&#x27;account, per esempio inviando la richiesta dall&#x27;app o indicando il tuo identificativo utente.</p>
-<h2>8. Minori</h2>
-<p>Rider Wave è riservata ai maggiorenni. Se hai meno di 18 anni non puoi usare l&#x27;app. Se scopriamo che un account appartiene a un minore lo chiudiamo e cancelliamo i dati. Se pensi che un minore stia usando Rider Wave, scrivi a info@giovannimule.com.</p>
-<h2>9. Sicurezza</h2>
-<ul>
-<li>Tutte le comunicazioni tra app e server viaggiano cifrate (HTTPS/TLS).</li>
-<li>Ogni tabella del database è protetta da regole di accesso per riga: ogni utente può leggere solo ciò che è autorizzato a vedere.</li>
-<li>La posizione precisa sta in una tabella privata; gli altri ricevono solo un&#x27;area calcolata dal server.</li>
-<li>La sessione di accesso è salvata nel Portachiavi (Keychain) di iOS.</li>
-<li>Un filtro lato server blocca parole offensive nei testi pubblicati.</li>
-</ul>
-<p>Nessun sistema è sicuro al 100%. In caso di violazione dei dati che presenti rischi per te, informeremo il Garante e, quando previsto, anche te, nei tempi stabiliti dal GDPR.</p>
-<p><strong>Consiglio pratico</strong>: la posizione approssimativa protegge il punto in cui ti trovi, ma pubblicare giri che partono sempre da casa tua può rivelarne la zona. Usa la visibilità &quot;amici&quot; o &quot;solo io&quot; per i giri che partono da casa.</p>
-<h2>10. Modifiche a questa informativa</h2>
-<p>Possiamo aggiornare questa informativa quando cambiano l&#x27;app o la legge. La data in cima indica l&#x27;ultima versione. Se le modifiche sono importanti te lo diremo nell&#x27;app prima che entrino in vigore.</p>
-<h2>11. Contatti</h2>
-<p>Privacy: info@giovannimule.com</p>
-<p>Assistenza: info@giovannimule.com</p>
-<p>Giovanni Mulè, trading as Formule, Twenty20 Business Centre, Triq L-Intornjatur, Birkirkara CBD 3050, Malta</p></section>
-<section id="android"><p class="k" style="padding-top:20px">App per Android</p>
-<p>Ultimo aggiornamento: 30 dicembre 2026</p>
-<h1>Informativa privacy di Rider Wave</h1>
-<p>Questa informativa spiega quali dati tratta l&#x27;app Rider Wave, perché, per quanto tempo e quali diritti hai. È scritta ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679 (&quot;GDPR&quot;) e del Codice Privacy italiano (D.Lgs. 196/2003).</p>
-<p>In breve:</p>
-<ul>
-<li>Rider Wave è solo per maggiorenni (18+).</li>
-<li>Non ci sono pubblicità né tracciamento. Contiamo solo totali (per esempio quanti giri al giorno), senza registrare chi ha fatto cosa. Non vendiamo i tuoi dati.</li>
-<li>La tua posizione precisa resta sul server in una tabella privata: gli altri vedono solo un&#x27;area approssimativa, a meno che tu non scelga &quot;precisa&quot;.</li>
-<li>Puoi esportare i tuoi dati ed eliminare l&#x27;account in qualsiasi momento dall&#x27;app.</li>
-</ul>
-<p>Rider Wave è il nome attuale dell&#x27;app che prima si chiamava Due Dita e poi Biker Wave: titolare, account e dati sono gli stessi, e questa informativa vale sempre.</p>
-<h2>1. Chi è il titolare del trattamento</h2>
-<p>Giovanni Mulè, trading as Formule</p>
-<p>Twenty20 Business Centre, Triq L-Intornjatur, Birkirkara CBD 3050, Malta</p>
-<p>P.IVA MT25403930</p>
-<p>Email per la privacy: info@giovannimule.com</p>
-<p>Responsabile della protezione dei dati (DPO): non nominato</p>
-<h2>2. Quali dati trattiamo</h2>
-<h3>Account</h3>
-<ul>
-<li><strong>Identificativo utente</strong>: un codice univoco generato quando crei un account. L&#x27;account demo, invece, funziona sul telefono; se con la demo usi una funzione online viene creato un account di prova senza nome né email.</li>
-<li><strong>Email e password</strong>: servono per creare l&#x27;account, confermarlo e accedere. La password è conservata solo in forma cifrata irreversibile (hash): non possiamo leggerla. L&#x27;email non è visibile agli altri motociclisti e non la usiamo per comunicazioni commerciali.</li>
-<li><strong>Continua con Google</strong> (se scegli questa strada): riceviamo da Google un identificativo stabile, la tua email e il nome che hai su quell&#x27;account. Servono solo a creare l&#x27;account e a riconoscerti; non leggiamo contatti, posta o altri dati di Google e l&#x27;email non è visibile agli altri.</li>
-<li>Se lo scegli, puoi salvare le credenziali nel gestore di password del tuo telefono (per esempio quello di Google).</li>
-</ul>
-<h3>Profilo</h3>
-<p>Nome o soprannome, marca, modello e categoria della moto, stili di guida, esperienza, biografia, foto del profilo, foto della moto. Queste informazioni sono visibili agli altri motociclisti.</p>
-<h3>Posizione</h3>
-<ul>
-<li><strong>Posizione attuale</strong>: quando l&#x27;app è aperta e hai concesso il permesso, inviamo periodicamente la tua posizione al server (al massimo ogni 2 minuti o ogni 300 metri). È salvata in una <strong>tabella privata</strong> che nessun altro utente può leggere.</li>
-<li><strong>Cosa vedono gli altri</strong>: in base alle tue impostazioni:</li>
-<li><em>Approssimativa</em> (predefinita): un&#x27;area con raggio da 1 a 20 km, con il centro spostato rispetto al punto reale, così nessuno può risalire a dove ti trovi;</li>
-<li><em>Precisa</em>: il punto esatto, solo se lo scegli tu;</li>
-<li><em>Chi può vederti</em>: tutti, solo amici, contatti selezionati o nessuno.</li>
-<li>Una presenza più vecchia di 7 giorni non viene mostrata a nessuno.</li>
-<li><strong>Disponibilità</strong>: lo stato &quot;disponibile per un giro&quot;, la nota e la destinazione che scrivi.</li>
-</ul>
-<h3>Giri registrati</h3>
-<p>Traccia GPS, distanza, durata, data, titolo, note, foto e visibilità (community, amici, solo io). Durante la registrazione l&#x27;app continua a rilevare la posizione anche con lo schermo spento (vedi sezione 3). Fuori dalla registrazione non usiamo la posizione in background.</p>
-<h3>&quot;Incrociati sulla strada&quot;</h3>
-<p>Funzione facoltativa e reciproca. Se l&#x27;hai attivata tu <strong>e</strong> l&#x27;altro motociclista, il server confronta i giri: quando due giri si sovrappongono nel tempo e passano a meno di 300 metri l&#x27;uno dall&#x27;altro, ciascuno dei due vede il nome e la moto dell&#x27;altro. Non viene mostrato il percorso dell&#x27;altro né il punto esatto dell&#x27;incrocio. Se la funzione è disattivata non vedi nessuno e nessuno vede te.</p>
-<h3>Passi, affinità e mappa dell&#x27;attività</h3>
-<ul>
-<li><strong>Passi</strong>: quando un giro passa entro 600 metri dalla cima di un passo del catalogo, il server lo segna con la data. Serve per la tua collezione, la rarità dei passi, il campionato, gli obiettivi dei club e i territori. Contiamo solo i passi, mai la velocità.</li>
-<li><strong>Affinità e cose in comune</strong>: confrontiamo tipo di moto, stili, lunghezza abituale dei giri, giorni in cui esci, passi e zone percorse da te e dall&#x27;altro motociclista. L&#x27;altro vede una percentuale e frasi come &quot;2 passi in comune&quot;, mai i tuoi giri privati, gli orari o dove abiti.</li>
-<li><strong>Mappa dell&#x27;attività</strong>: dividiamo il territorio in riquadri di circa 2 km e contiamo quanti motociclisti ci sono passati. Un riquadro si accende solo con almeno tre persone diverse.</li>
-<li><strong>Reputazione</strong>: quante persone diverse hai incrociato (verificate dal GPS di entrambi) o conosciuto di persona.</li>
-</ul>
-<p>Puoi spegnere ognuna di queste funzioni in Garage → Privacy e posizione: &quot;Suggeriscimi agli altri&quot;, &quot;Mostra cosa abbiamo in comune&quot;, &quot;Conta nella mappa dell&#x27;attività&quot;.</p>
-<h3>Incontri con il codice QR</h3>
-<p>Il codice che mostri vale 10 minuti e contiene un numero casuale, non i tuoi dati. Se tutti e due avete la posizione attiva controlliamo che siate vicini; conserviamo con chi e in che giorno, non il luogo. Per leggere il codice la fotocamera non salva e non invia immagini. Il lettore è quello di Google Play Services: legge il codice sul telefono, l&#x27;app non vede la fotocamera.</p>
-<h3>Messaggi vocali e radio del gruppo</h3>
-<p>Il microfono registra solo quando premi il pulsante. L&#x27;audio è salvato in uno spazio privato: lo può ascoltare solo chi può leggere quella chat.</p>
-<h3>Segnalazioni sulla strada e roadbook</h3>
-<p>Tipo, punto, nota e ora delle segnalazioni (neve, ghiaia, chiusure…) sono visibili agli altri motociclisti insieme al tuo nome. I roadbook sono privati, a meno che tu non li condivida con un codice.</p>
-<h3>Rapporti con altri utenti e contenuti</h3>
-<ul>
-<li>Saluti &quot;due dita&quot; (richieste di amicizia; due saluti reciproci = amici).</li>
-<li>Messaggi diretti con altri motociclisti.</li>
-<li>Utenti bloccati e segnalazioni che invii (o che ricevi).</li>
-<li>Percorsi salvati e percorsi pubblicati.</li>
-<li>Luoghi che aggiungi alla mappa (punti panoramici, ritrovi) con nome, nota e coordinate.</li>
-</ul>
-<h3>Uscite di gruppo e motoclub</h3>
-<p>Titolo, data, punto e nome del ritrovo, note e partecipanti delle uscite che organizzi o a cui partecipi; nome, città, descrizione e iscritti dei club. Un&#x27;uscita privata la vede solo chi ha il codice o il link (e gli iscritti del club, se è un&#x27;uscita di club); un&#x27;uscita &quot;aperta a tutti&quot; compare sulla mappa dei motociclisti entro 80 km. Gli altri partecipanti vedono il tuo nome e la tua moto.</p>
-<h3>Cerco compagnia</h3>
-<p>Se pubblichi una richiesta, i motociclisti entro 120 km vedono nome, moto, giorno, zona scritta da te, chilometri, ritmo, nota e i segnali che scegli (&quot;primi giri&quot;, &quot;accompagno chi inizia&quot;, &quot;con passeggero&quot;). La tua posizione non si vede: per la distanza usiamo un punto arrotondato a circa 10 km. Chi cerca compagnia lo stesso giorno in zona può ricevere un avviso. L&#x27;esperienza la dichiara chi scrive: non la verifichiamo. Gli stessi segnali, se li accendi, compaiono sul tuo profilo e sulle uscite che organizzi.</p>
-<h3>Inviti agli amici</h3>
-<p>Il tuo link d&#x27;invito contiene un codice casuale. Chi lo apre vede il tuo nome; se crea un account trova un tuo saluto, e ricordiamo che è entrato con il tuo invito. Non leggiamo la rubrica e non mandiamo messaggi al posto tuo: il link lo invii tu. Puoi cambiare codice quando vuoi: quello vecchio smette di funzionare.</p>
-<h3>Pagina web di un giro</h3>
-<p>Solo se premi &quot;Crea una pagina web del giro&quot;, chiunque abbia il link vede titolo, giorno, chilometri, disegno della strada, passi, foto, il tuo nome e la tua moto. Non mostriamo mai velocità e durata, e mancano i primi e gli ultimi 500 metri. La pagina resta finché non la spegni o elimini il giro.</p>
-<h3>Pagina pubblica di un motoclub</h3>
-<p>Chi ha fondato un club può accendere una pagina web con nome, città, presentazione, numero di iscritti e prossime uscite aperte a tutti. I nomi degli iscritti non compaiono. È spenta finché chi l&#x27;ha fondato non la accende.</p>
-<h3>Notifiche</h3>
-<p>Il telefono chiede al nostro server se ci sono avvisi per te (saluti, messaggi, uscite, SOS, rientri): di norma ogni 15 minuti, più spesso mentre l&#x27;app è aperta o registri un giro. Per questo un avviso può arrivare in ritardo. Non usiamo servizi di notifica esterni e non conserviamo identificativi del dispositivo.</p>
-<h3>&quot;Segui il mio giro&quot; e rilevamento caduta</h3>
-<ul>
-<li>Se lo scegli all&#x27;inizio di un giro, generiamo un link segreto: chi lo riceve da te vede la tua ultima posizione (aggiornata circa ogni 30 secondi), da quanto tempo è aggiornata e la velocità, per il tempo che scegli (al massimo 24 ore). Se alla fine confermi di essere arrivato vede solo &quot;arrivato&quot;, senza il luogo.</li>
-<li>Il rilevamento caduta usa l&#x27;accelerometro del telefono solo durante la registrazione e solo sul dispositivo. Se rileva un urto forte seguito da uno stop e non rispondi entro 30 secondi, segnala l&#x27;allarme sulla pagina del link (visibile per 24 ore) e apre un SMS precompilato per il tuo contatto di emergenza, che invii tu.</li>
-<li>Il contatto di emergenza (nome e telefono) resta solo sul tuo telefono: non lo conserviamo sul nostro server. Se hai attivato il backup di Android, può far parte del tuo backup personale.</li>
-</ul>
-<h3>In giro insieme</h3>
-<p>Se durante un&#x27;uscita premi &quot;Condividi con il gruppo&quot;, chi partecipa vede dove sei, la velocità e da quanto tempo è aggiornata la posizione, e tu vedi loro. Smette quando lo decidi tu; le posizioni si cancellano comunque dopo 2 ore. Se resti indietro avvisiamo te e chi organizza.</p>
-<h3>SOS e orario di rientro</h3>
-<ul>
-<li><strong>SOS</strong>: solo quando lo lanci tu, inviamo il tuo nome, il punto <strong>esatto</strong>, il motivo e la nota ai motociclisti entro 30 km e a chi ha in programma un percorso che passa a meno di 5 km da te. Dura al massimo 3 ore e lo chiudi quando vuoi.</li>
-<li><strong>Percorso in programma</strong>: se segui un percorso, lo teniamo sul server finché dura il giro per avvisarti di un SOS sulla tua strada. Nessun altro lo vede.</li>
-<li><strong>Orario di rientro</strong>: se lo imposti, conserviamo l&#x27;orario, la nota, gli amici da avvisare e l&#x27;ultima posizione. Gli amici che scegli vedono subito l&#x27;orario; la posizione la vedono solo se non confermi entro 15 minuti dall&#x27;orario previsto.</li>
-</ul>
-<p>Queste funzioni hanno bisogno di rete e batteria e non sostituiscono il 112.</p>
-<h3>Assistente</h3>
-<p>L&#x27;assistente risponde usando soltanto i dati già presenti sul tuo telefono. Non usa servizi di intelligenza artificiale: le tue domande non vengono salvate né inviate a nessuno.</p>
-<h3>Strade e soccorso</h3>
-<p>Per disegnare le strade vere il nostro server invia le coordinate delle tappe, senza la tua identità, ai servizi di routing di FOSSGIS e.V. e del progetto OSRM. Per trovare officine, distributori, rifugi e ospedali vicino a un passo il tuo telefono interroga Overpass API (dati OpenStreetMap), che riceve l&#x27;indirizzo IP e la zona cercata.</p>
-<h3>Meteo</h3>
-<p>Per mostrarti le previsioni al ritrovo e lungo i percorsi, l&#x27;app invia le coordinate di quei punti (non la tua identità) a Open-Meteo (open-meteo.com), servizio meteo con sede nell&#x27;UE.</p>
+<p>Per mostrarti le previsioni al ritrovo e lungo i percorsi, l'app invia le coordinate di quei punti (non la tua identità) a Open-Meteo (open-meteo.com), servizio meteo con sede in Svizzera. Per dirti quando curare la moto, dopo un giro l'app chiede una volta sola che tempo ha fatto lungo la strada: invia da uno a otto punti del giro, arrotondati a circa un chilometro, mai la partenza e l'arrivo, senza nome e senza account.</p>
 <h3>Garage, scadenze e impostazioni</h3>
 <p>Moto del garage, contachilometri, rifornimenti, tagliandi, revisione, bollo, assicurazione, passi, percorsi importati e impostazioni sono salvati sul server insieme al tuo account, per ritrovarli se cambi telefono. Stanno in una tabella privata: gli altri utenti non possono leggerli.</p>
 <h3>Spese e libretto dei tagliandi</h3>
-<p>Se segni una spesa della moto conserviamo tipo, data, importo, litri, chilometri e nota nella stessa tabella privata. La foto della ricevuta, se la aggiungi, sta in uno <strong>spazio privato</strong> che solo il tuo account può aprire: non ha un link pubblico. Le ricevute possono contenere il tuo nome o la targa: fotografa solo quello che ti serve. Il PDF del libretto si crea sul telefono e lo condividi tu, con chi vuoi. Se elimini la spesa, la moto o l&#x27;account, cancelliamo anche le ricevute.</p>
+<p>Se segni una spesa della moto conserviamo tipo, data, importo, litri, chilometri e nota nella stessa tabella privata. La foto della ricevuta, se la aggiungi, sta in uno <strong>spazio privato</strong> che solo il tuo account può aprire: non ha un link pubblico. Le ricevute possono contenere il tuo nome o la targa: fotografa solo quello che ti serve. Il PDF del libretto si crea sul telefono e lo condividi tu, con chi vuoi. Se elimini la spesa, la moto o l'account, cancelliamo anche le ricevute.</p>
+<p>Se passi il libretto a chi compra la moto, viaggiano solo le righe scritte (data, chilometri, tipo, testo e, se vuoi, importi), il modello e il numero di passi: mai ricevute, tracce, nomi o targhe. Chi ha il codice lo legge per 60 giorni.</p>
 <h3>Le tue strade e le tue sfide</h3>
-<p>La mappa di tutte le strade che hai fatto e l&#x27;avanzamento delle sfide si calcolano sul telefono, dai giri che hai già salvato. Nessun altro li vede.</p>
+<p>La mappa di tutte le strade che hai fatto e l'avanzamento delle sfide si calcolano sul telefono, dai giri che hai già salvato. Nessun altro li vede.</p>
 <h3>Foto</h3>
-<p>Ogni moto del garage ha una foto, che scatti o scegli tu: serve a riconoscerla. La foto della moto che usi è visibile agli altri motociclisti sul tuo profilo; quando la cambi, cancelliamo quella vecchia. Inquadra la moto e non persone; se vuoi, copri la targa. La fotocamera si apre solo quando premi &quot;Scatta&quot;.</p>
-<p>Le foto di profilo, delle moto e dei giri sono salvate in uno spazio di archiviazione accessibile tramite link pubblici non indovinabili. <strong>Chiunque abbia il link può vedere la foto</strong>, anche se il giro è impostato come &quot;solo io&quot;. Prima del caricamento l&#x27;app ricodifica le immagini, operazione che normalmente rimuove i metadati di posizione (EXIF). Non caricare foto che non vuoi rendere visibili.</p>
+<p>Ogni moto del garage ha una foto, che scatti o scegli tu: serve a riconoscerla. La foto della moto che usi è visibile agli altri motociclisti sul tuo profilo; quando la cambi, cancelliamo quella vecchia. Inquadra la moto e non persone; se vuoi, copri la targa. La fotocamera si apre solo quando premi "Scatta".</p>
+<p>Le foto di profilo, delle moto e dei giri sono salvate in uno spazio di archiviazione accessibile tramite link pubblici non indovinabili. <strong>Chiunque abbia il link può vedere la foto</strong>, anche se il giro è impostato come "solo io". Prima del caricamento l'app ricodifica le immagini, operazione che normalmente rimuove i metadati di posizione (EXIF). Non caricare foto che non vuoi rendere visibili.</p>
 <h3>Dati tecnici</h3>
 <p>Indirizzo IP, data e ora delle richieste e informazioni tecniche minime registrate automaticamente dai server del fornitore (log), necessari per far funzionare e proteggere il servizio. Non usiamo strumenti di analisi di altre aziende, pubblicità o tracciamento.</p>
 <h3>Statistiche</h3>
-<p>Per capire se il servizio funziona contiamo dei <strong>totali per giorno</strong>: nuovi account, motociclisti attivi, giri, chilometri, passi, saluti, amicizie, messaggi (solo il numero, mai il contenuto), uscite e club. Contiamo anche, sempre come totali: quanti completano la registrazione e il primo giro, quanti usano ancora l&#x27;app dopo qualche settimana, in quali giorni e ore si gira, quali tipi e marche di moto e quali passi sono più frequenti, e quanti usano iPhone o Android. Una voce di questi elenchi compare solo se riguarda almeno 5 persone. Li calcoliamo sul nostro server dai dati che servono già all&#x27;app. Nella tabella delle statistiche c&#x27;è solo il numero: non c&#x27;è il tuo nome, il tuo codice utente né la tua posizione. Finché gli utenti sono pochi un totale può riguardare poche persone: per questo lo vede solo il titolare. Allo stesso modo contiamo quanti, di chi si è iscritto in una settimana, tornano in quelle dopo, e i paesi e le lingue scelti sul profilo.</p>
-<p>Sul sito contiamo le visite alla pagina principale e i tocchi sui pulsanti degli store. Non usiamo cookie, non salviamo e non leggiamo nulla sul tuo dispositivo e non registriamo l&#x27;indirizzo IP nelle statistiche. Se il tuo browser chiede di non essere tracciato (Global Privacy Control), non contiamo nemmeno la visita. Le pagine degli inviti e della posizione condivisa non sono contate.</p>
-<p><strong>Schermate e tocchi, solo se dici di sì.</strong> Dopo il primo giro salvato l&#x27;app ti chiede se vuoi aiutarci a capire quali schermate servono. Se accetti, quando apri una delle schermate principali o avvii e salvi un giro aggiungiamo uno al totale del giorno (per esempio &quot;mappa: +1&quot;). Non salviamo chi sei, in che ordine ti muovi o su quale telefono, e non contiamo mai posizione, testi, nomi, SOS o cadute. Se dici di no non inviamo niente e l&#x27;app funziona allo stesso modo. Cambi idea quando vuoi in Garage → Privacy e posizione.</p>
-<h3>Copia sul tuo telefono</h3>
-<p>Una copia del profilo, dei giri, delle foto, delle chat e delle impostazioni è salvata localmente sul dispositivo per far funzionare l&#x27;app anche offline. Si cancella con Garage → Elimina account o disinstallando l&#x27;app.</p>
+<p>Per capire se il servizio funziona contiamo dei <strong>totali per giorno</strong>: nuovi account, motociclisti attivi, giri, chilometri, passi, saluti, amicizie, messaggi (solo il numero, mai il contenuto), uscite e club. Contiamo anche, sempre come totali: quanti completano la registrazione e il primo giro, quanti ne fanno un secondo dopo due settimane, quanti usano ancora l'app dopo qualche settimana, in quali giorni e ore si gira, quali tipi e marche di moto e quali passi sono più frequenti, e quanti usano iPhone o Android. Una voce di questi elenchi compare solo se riguarda almeno 5 persone. Li calcoliamo sul nostro server dai dati che servono già all'app. Nella tabella delle statistiche c'è solo il numero: non c'è il tuo nome, il tuo codice utente né la tua posizione. Finché gli utenti sono pochi un totale può riguardare poche persone: per questo lo vede solo il titolare. Allo stesso modo contiamo quanti, di chi si è iscritto in una settimana, tornano in quelle dopo, e i paesi e le lingue scelti sul profilo.</p>
+<p>Quando apri l'app chiediamo al server se c'è un avviso di servizio per te (per esempio una manutenzione): l'app dice solo sistema, versione e lingua. Da questa domanda, una volta al giorno per telefono, contiamo quante volte sono state usate ogni versione e ogni lingua: anche qui solo totali, e il server non registra chi l'ha fatta.</p>
+<p>Sul sito contiamo quante volte vengono aperte la pagina principale e le pagine di passi, strade, curve, Onda e luce, e i tocchi sui pulsanti degli store: solo totali del giorno. Non usiamo cookie e non registriamo l'indirizzo IP nelle statistiche. Se il tuo browser chiede di non essere tracciato (Global Privacy Control), non contiamo nemmeno la visita. Delle pagine che si aprono con un codice (inviti, adesivi, passeggero, libretti) contiamo al massimo quante volte vengono aperte in un giorno, mai quale codice. La posizione condivisa non è contata. Contiamo anche, sempre come totali del giorno, da che tipo di posto arriva la visita (un motore di ricerca, un social, un altro sito o nessuno), la lingua della pagina e se lo schermo è di un telefono o di un computer.</p>
+<p>Nel tuo browser restano solo le cose che servono alla pagina che hai aperto: il punteggio del gioco "Che strada è?", il tuo posto da ospite in un'uscita, il codice del passeggero. Le cancelli svuotando i dati del sito.</p>
+<p><strong>Schermate e tocchi, solo se dici di sì.</strong> Dopo il primo giro salvato l'app ti chiede se vuoi aiutarci a capire quali schermate servono. Se accetti, quando apri una delle schermate principali o avvii e salvi un giro aggiungiamo uno al totale del giorno (per esempio "mappa: +1"). Non salviamo chi sei, in che ordine ti muovi o su quale telefono, e non contiamo mai posizione, testi, nomi, SOS o cadute. Se dici di no non inviamo niente e l'app funziona allo stesso modo. Cambi idea quando vuoi in Garage → Impostazioni → Privacy e posizione.</p>
+<h3>Quello che resta sul telefono</h3>
+<p>Una copia del profilo, dei giri, delle foto, delle chat e delle impostazioni è salvata sul dispositivo per far funzionare l'app anche offline. Il film, il numero del mese, il passaporto, il suono del motore e la scatola nera nascono e restano sul telefono, finché non li condividi tu. Il testo di una capsula è salvato con i dati privati del tuo account. Se usi la copia di sicurezza del telefono (iCloud o Google), una copia dei dati dell'app va anche lì, sotto il tuo controllo: ne restano fuori l'accesso al tuo account e la scatola nera. Si cancella tutto con Garage → Impostazioni → Elimina account o disinstallando l'app.</p>
 <h3>Mappe e luoghi</h3>
-<p>Le mappe sono di OpenStreetMap (© i contributori di OpenStreetMap). Per mostrarle, l&#x27;app scarica i dati da OpenFreeMap e il rilievo dal catalogo pubblico Terrain Tiles su Amazon Web Services (Stati Uniti); per la vista in 3D di un giro o di un passo scarica anche le immagini satellitari da EOX IT Services GmbH (Austria). Questi servizi ricevono l&#x27;indirizzo IP e la zona visualizzata, senza dati del tuo account. Il nome della città è fornito dal servizio di geocodifica del telefono (di solito Google), che riceve le coordinate.</p>
+<p class="iphone"><b class="for">iPhone</b> Mappe, ricerca di distributori, meccanici e nomi delle città sono forniti da Apple Maps (MapKit). Per mostrarti i servizi intorno a te, l'app invia ad Apple la zona di ricerca. Apple tratta questi dati secondo la propria informativa e non li collega al tuo account Rider Wave.</p>
+<p class="android"><b class="for">Android</b> Le mappe sono di OpenStreetMap (© i contributori di OpenStreetMap). Per mostrarle, l'app scarica i dati da OpenFreeMap e il rilievo dal catalogo pubblico Terrain Tiles su Amazon Web Services (Stati Uniti); per la vista in 3D di un giro o di un passo scarica anche le immagini satellitari da EOX IT Services GmbH (Austria). Questi servizi ricevono l'indirizzo IP e la zona visualizzata, senza dati del tuo account. Il nome della città è fornito dal servizio di geocodifica del telefono (di solito Google), che riceve le coordinate.</p>
+<h3>Quando apri il sito</h3>
+<p>Alcune pagine del sito caricano dati direttamente da altri servizi, che ricevono così il tuo indirizzo IP e la zona o l'immagine richiesta: mappe di OpenStreetMap, luoghi da Overpass, altezza del terreno da Terrain Tiles su Amazon Web Services (Stati Uniti), previsioni da Open-Meteo (Svizzera), webcam da chi le pubblica. Succede solo sulle pagine che ne hanno bisogno.</p>
 <h2>3. Perché li trattiamo e su quale base giuridica</h2>
-<table><tr><td>Finalità</td><td>Dati</td><td>Base giuridica</td></tr><tr><td>Creare e gestire l&#x27;account, mostrare il profilo, salvare giri, percorsi, luoghi, saluti, amicizie e messaggi</td><td>Account, profilo, giri, contenuti, messaggi</td><td>Esecuzione del contratto (art. 6.1.b GDPR), cioè i <a href="terms.html">Termini d&#x27;uso</a></td></tr><tr><td>Mostrare la tua presenza sulla mappa e trovare motociclisti vicini</td><td>Posizione, disponibilità</td><td>Consenso (art. 6.1.a) dato con il permesso di localizzazione di Android e le tue scelte di visibilità</td></tr><tr><td>Registrare la traccia di un giro, anche con lo schermo spento</td><td>Posizione durante la registrazione</td><td>Consenso (art. 6.1.a); la registrazione parte solo quando premi tu il pulsante</td></tr><tr><td>&quot;Incrociati sulla strada&quot;</td><td>Tracce dei giri, nome e moto</td><td>Consenso (art. 6.1.a), attivabile e disattivabile in ogni momento</td></tr><tr><td>Passi, affinità, mappa dell&#x27;attività, reputazione, classifiche</td><td>Giri, passi, profilo</td><td>Esecuzione del contratto (art. 6.1.b); puoi spegnerle quando vuoi</td></tr><tr><td>Posizione nel gruppo, orario di rientro, SOS, percorso in programma</td><td>Posizione, orario, persone scelte</td><td>Consenso (art. 6.1.a), dato ogni volta che avvii la funzione. Per l&#x27;SOS anche la salvaguardia di interessi vitali (art. 6.1.d)</td></tr><tr><td>Messaggi vocali, codice QR</td><td>Audio, incontro</td><td>Esecuzione del contratto (art. 6.1.b); microfono e fotocamera solo con il tuo permesso</td></tr><tr><td>Sicurezza della community: blocchi, segnalazioni, filtro dei contenuti offensivi, moderazione, prevenzione di abusi</td><td>Contenuti, segnalazioni, identificativi, log</td><td>Legittimo interesse (art. 6.1.f) a mantenere un servizio sicuro, e obblighi del Regolamento (UE) 2022/2065 sui servizi digitali (art. 6.1.c)</td></tr><tr><td>Sicurezza tecnica e funzionamento del servizio</td><td>Log tecnici</td><td>Legittimo interesse (art. 6.1.f)</td></tr><tr><td>Statistiche sui totali, per capire se il servizio funziona e migliorarlo</td><td>Numero di account, giri e altre attività; visite al sito</td><td>Legittimo interesse (art. 6.1.f): usiamo solo totali e puoi opporti</td></tr><tr><td>Totali su schermate e tocchi nell&#x27;app</td><td>Nome della schermata, sistema (iPhone o Android), giorno</td><td>Consenso (art. 6.1.a), facoltativo e revocabile</td></tr><tr><td>Rispondere ad autorità e obblighi di legge</td><td>Dati strettamente necessari</td><td>Obbligo legale (art. 6.1.c)</td></tr></table>
+<div class="wide"><table><tr><th>Finalità</th><th>Dati</th><th>Base giuridica</th></tr></table></div>
+<div class="wide"><table></table></div>
+<div class="wide"><table><tr><th>Creare e gestire l'account, mostrare il profilo, salvare giri, percorsi, luoghi, saluti, amicizie e messaggi</th><th>Account, profilo, giri, contenuti, messaggi</th><th>Esecuzione del contratto (art. 6.1.b GDPR), cioè i <a href="terms.html">Termini d'uso</a></th></tr></table></div>
+<div class="wide"><table><tr><th>Mostrare la tua presenza sulla mappa e trovare motociclisti vicini</th><th>Posizione, disponibilità</th><th>Consenso (art. 6.1.a) dato con il permesso di localizzazione del telefono e le tue scelte di visibilità</th></tr></table></div>
+<div class="wide"><table><tr><th>Registrare la traccia di un giro, anche con lo schermo spento</th><th>Posizione durante la registrazione</th><th>Consenso (art. 6.1.a); la registrazione parte solo quando premi tu il pulsante</th></tr></table></div>
+<div class="wide"><table><tr><th>"Incrociati sulla strada"</th><th>Tracce dei giri, nome e moto</th><th>Consenso (art. 6.1.a), attivabile e disattivabile in ogni momento</th></tr></table></div>
+<div class="wide"><table><tr><th>Passi, affinità, mappa dell'attività, reputazione, classifiche</th><th>Giri, passi, profilo</th><th>Esecuzione del contratto (art. 6.1.b); puoi spegnerle quando vuoi</th></tr></table></div>
+<div class="wide"><table><tr><th>Posizione nel gruppo, orario di rientro, SOS, percorso in programma</th><th>Posizione, orario, persone scelte</th><th>Consenso (art. 6.1.a), dato ogni volta che avvii la funzione. Per l'SOS anche la salvaguardia di interessi vitali (art. 6.1.d)</th></tr></table></div>
+<div class="wide"><table><tr><th>L'Onda, prime ruote, custodi, segni, luce, regali, muro, benvenuto, adesivo, passeggero, ospiti, passaggio del libretto</th><th>Quelli descritti sopra per ogni funzione</th><th>Esecuzione del contratto (art. 6.1.b): partono solo quando le usi tu</th></tr></table></div>
+<div class="wide"><table><tr><th>Mappa delle zone senza segnale</th><th>Riquadri e durata, senza nome</th><th>Legittimo interesse (art. 6.1.f) a non far preoccupare chi ti aspetta</th></tr></table></div>
+<div class="wide"><table><tr><th>Messaggi vocali, codice QR</th><th>Audio, incontro</th><th>Esecuzione del contratto (art. 6.1.b); microfono e fotocamera solo con il tuo permesso</th></tr></table></div>
+<div class="wide"><table><tr><th>Sicurezza della community: blocchi, segnalazioni, filtro dei contenuti offensivi, moderazione, prevenzione di abusi</th><th>Contenuti, segnalazioni, identificativi, log</th><th>Legittimo interesse (art. 6.1.f) a mantenere un servizio sicuro, e obblighi del Regolamento (UE) 2022/2065 sui servizi digitali (art. 6.1.c)</th></tr></table></div>
+<div class="wide"><table><tr><th>Sicurezza tecnica e funzionamento del servizio</th><th>Log tecnici</th><th>Legittimo interesse (art. 6.1.f)</th></tr></table></div>
+<div class="wide"><table><tr><th>Statistiche sui totali, per capire se il servizio funziona e migliorarlo</th><th>Numero di account, giri e altre attività; visite al sito</th><th>Legittimo interesse (art. 6.1.f): usiamo solo totali e puoi opporti</th></tr></table></div>
+<div class="wide"><table><tr><th>Totali su schermate e tocchi nell'app</th><th>Nome della schermata, sistema (iPhone o Android), giorno</th><th>Consenso (art. 6.1.a), facoltativo e revocabile</th></tr></table></div>
+<div class="wide"><table><tr><th>Rispondere ad autorità e obblighi di legge</th><th>Dati strettamente necessari</th><th>Obbligo legale (art. 6.1.c)</th></tr></table></div>
 <p>Non prendiamo decisioni basate unicamente su trattamenti automatizzati che producano effetti giuridici su di te. Il filtro automatico dei contenuti blocca parole offensive; le decisioni su sospensioni e chiusure degli account sono verificate da una persona.</p>
-<p>Puoi opporti ai trattamenti basati sul legittimo interesse scrivendo a info@giovannimule.com. Se ti opponi alle statistiche, non contiamo più il tuo account.</p>
+<p>Puoi opporti ai trattamenti basati sul legittimo interesse scrivendo a <a href="mailto:info@giovannimule.com">info@giovannimule.com</a>. Se ti opponi alle statistiche, non contiamo più il tuo account.</p>
 <h2>4. Chi può vedere i tuoi dati</h2>
 <ul>
 <li><strong>Altri motociclisti</strong>: vedono profilo, foto, giri e percorsi in base alla visibilità che hai scelto, e la tua posizione solo come descritto nella sezione 2. I messaggi diretti li vedono solo mittente e destinatario.</li>
-<li><strong>Il nostro team</strong>: accede ai dati solo quando serve, per esempio per gestire una segnalazione, rispondere a una tua richiesta o risolvere un problema tecnico. Per farlo può cercare un account e aprirne la scheda: nome, moto, foto e presentazione, paese e lingua, giorno di iscrizione e dell&#x27;ultimo uso, numero di giri, passi, saluti, messaggi e uscite, segnalazioni ricevute. La tua email si vede solo in parte. La scheda non contiene messaggi, percorsi né posizioni. Il team può mandarti un avviso, nascondere un contenuto, sospendere un account o eliminarlo se ce lo chiedi. Ogni scheda aperta e ogni intervento finiscono in un registro interno, con il codice dell&#x27;account e senza il nome.</li>
+<li><strong>Il nostro team</strong>: accede ai dati solo quando serve, per esempio per gestire una segnalazione, rispondere a una tua richiesta o risolvere un problema tecnico. Per farlo può cercare un account e aprirne la scheda: nome, moto, foto e presentazione, paese e lingua, giorno di iscrizione e dell'ultimo uso, numero di giri, passi, saluti, messaggi e uscite, segnalazioni ricevute. La tua email si vede solo in parte. La scheda non contiene messaggi, percorsi né posizioni. Il team può mandarti un avviso, nascondere un contenuto, sospendere un account o eliminarlo se ce lo chiedi. Ogni scheda aperta e ogni intervento finiscono in un registro interno, con il codice dell'account e senza il nome.</li>
 <li><strong>Fornitori (responsabili del trattamento, art. 28 GDPR)</strong>:</li>
 <li><strong>Supabase Inc.</strong> — database, autenticazione, archiviazione delle foto e messaggi in tempo reale. I dati sono ospitati nella regione UE di Amazon Web Services a Francoforte, Germania (eu-central-1).</li>
-<li><strong>Vercel Inc.</strong> e <strong>GitHub Inc.</strong> — ospitano il sito (pagina principale, inviti, posizione condivisa, privacy): ricevono l&#x27;indirizzo IP di chi lo apre. Non usiamo i loro strumenti di statistica.</li>
-<li><strong>Google</strong> (Google Ireland Limited e affiliate) — distribuzione dell&#x27;app tramite Google Play, geocodifica e, se li usi, accesso con Google e gestore delle password. Per questi servizi agisce in parte come titolare autonomo secondo la propria informativa.</li>
-<li><strong>OpenFreeMap</strong> e <strong>Amazon Web Services</strong> (Terrain Tiles) — dati e rilievo delle mappe: ricevono indirizzo IP e zona visualizzata, come titolari autonomi.</li>
-<li><strong>EOX IT Services GmbH</strong> — immagini satellitari delle viste in 3D: riceve indirizzo IP e zona visualizzata.</li>
-<li><strong>Open-Meteo</strong> — previsioni meteo: riceve solo coordinate, senza dati dell&#x27;account.</li>
-<li><strong>FOSSGIS e.V. e progetto OSRM</strong> (strade) e <strong>Overpass API</strong> (luoghi utili) — ricevono solo coordinate o, per Overpass, indirizzo IP e zona cercata.</li>
+<li><strong>Vercel Inc.</strong> e <strong>GitHub Inc.</strong> — ospitano il sito (pagina principale, inviti, posizione condivisa, privacy): ricevono l'indirizzo IP di chi lo apre. Non usiamo i loro strumenti di statistica.</li>
+<li class="iphone"><b class="for">iPhone</b> <strong>Apple Inc.</strong> e le sue affiliate — Accedi con Apple, Apple Maps (MapKit), notifiche push (APNs) e distribuzione dell'app tramite App Store.</li>
+<li class="iphone"><b class="for">iPhone</b> <strong>Google</strong> (Google Ireland Limited e affiliate) — solo se entri con Google: accesso all'account, come titolare autonomo.</li>
+<li class="android"><b class="for">Android</b> <strong>Google</strong> (Google Ireland Limited e affiliate) — distribuzione dell'app tramite Google Play, geocodifica e, se li usi, accesso con Google e gestore delle password. Per questi servizi agisce in parte come titolare autonomo secondo la propria informativa.</li>
+<li class="android"><b class="for">Android</b> <strong>OpenFreeMap</strong> e <strong>Amazon Web Services</strong> (Terrain Tiles) — dati e rilievo delle mappe: ricevono indirizzo IP e zona visualizzata, come titolari autonomi.</li>
+<li class="android"><b class="for">Android</b> <strong>EOX IT Services GmbH</strong> — immagini satellitari delle viste in 3D: riceve indirizzo IP e zona visualizzata.</li>
+<li><strong>Open-Meteo</strong> — previsioni meteo: riceve solo coordinate, senza dati dell'account.</li>
+<li class="iphone"><b class="for">iPhone</b> Per Accedi con Apple e Apple Maps, Apple agisce in parte come titolare autonomo secondo la propria informativa.</li>
+<li><strong>FOSSGIS e.V., progetto OSRM</strong> (strade) e <strong>Overpass API</strong> (luoghi utili, anche sui server di private.coffee e Kumi Systems) — ricevono solo coordinate o, per Overpass, indirizzo IP e zona cercata.</li>
+<li><strong>Amazon Web Services</strong> (Terrain Tiles) e chi pubblica le <strong>webcam</strong> dei passi — ricevono indirizzo IP e zona o immagine richiesta.</li>
 <li><strong>Autorità</strong>: solo se richiesto dalla legge.</li>
 </ul>
 <p>Non vendiamo né cediamo i tuoi dati a terzi per pubblicità o marketing.</p>
-<h2>5. Trasferimenti fuori dall&#x27;Unione europea</h2>
-<p>Il database e le foto sono conservati nell&#x27;Unione europea (Francoforte). Alcuni fornitori, come Supabase Inc., Vercel Inc., GitHub Inc. e il gruppo Google, hanno sede negli Stati Uniti e possono accedere ai dati per assistenza o manutenzione. In questi casi il trasferimento avviene sulla base del EU-U.S. Data Privacy Framework, quando il fornitore vi aderisce, oppure delle Clausole contrattuali standard approvate dalla Commissione europea (art. 46 GDPR), con le misure supplementari previste. Puoi chiederci una copia delle garanzie scrivendo a info@giovannimule.com.</p>
+<h2>5. Trasferimenti fuori dall'Unione europea</h2>
+<p>Il database e le foto sono conservati nell'Unione europea (Francoforte). Alcuni fornitori, come Supabase Inc., Vercel Inc., GitHub Inc., Amazon, Apple Inc. e Google, hanno sede negli Stati Uniti e possono accedere ai dati per assistenza o manutenzione. In questi casi il trasferimento avviene sulla base del EU-U.S. Data Privacy Framework, quando il fornitore vi aderisce, oppure delle Clausole contrattuali standard approvate dalla Commissione europea (art. 46 GDPR), con le misure supplementari previste. Puoi chiederci una copia delle garanzie scrivendo a <a href="mailto:info@giovannimule.com">info@giovannimule.com</a>.</p>
 <h3>Orari, velocità e ricerca “Chi hai incontrato”</h3>
-<p>Quando registri un giro conserviamo, oltre alla traccia, l&#x27;orario e la velocità di ogni punto GPS. Questi punti stanno in una tabella privata del server: nessun utente può leggerli direttamente. Mostriamo agli altri solo la traccia, la durata e la velocità massima dei giri che decidi di condividere.</p>
-<p>Con “Chi hai incontrato” puoi indicare un punto sulla mappa e un orario per scoprire chi è passato entro 300 metri nello stesso momento. La ricerca è reciproca e limitata: funziona solo se anche tu risulti in quel punto a quell&#x27;ora con un giro registrato, e mostra solo chi ha attivato “Incrociati”. Non mostra mai la posizione degli altri, solo il profilo e l&#x27;orario approssimativo del passaggio. Puoi disattivare “Incrociati” in qualsiasi momento: da allora non comparirai nelle ricerche e non potrai farne. Base giuridica: il tuo consenso (art. 6.1.a GDPR), revocabile. I punti si cancellano insieme al giro o all&#x27;account.</p>
+<p>Quando registri un giro conserviamo, oltre alla traccia, l'orario e la velocità di ogni punto GPS. Questi punti stanno in una tabella privata del server: nessun utente può leggerli direttamente. Mostriamo agli altri solo la traccia, la durata e la velocità massima dei giri che decidi di condividere.</p>
+<p>Con “Chi hai incontrato” puoi indicare un punto sulla mappa e un orario per scoprire chi è passato entro 300 metri nello stesso momento. La ricerca è reciproca e limitata: funziona solo se anche tu risulti in quel punto a quell'ora con un giro registrato, e mostra solo chi ha attivato “Incrociati”. Non mostra mai la posizione degli altri, solo il profilo e l'orario approssimativo del passaggio. Puoi disattivare “Incrociati” in qualsiasi momento: da allora non comparirai nelle ricerche e non potrai farne. Base giuridica: il tuo consenso (art. 6.1.a GDPR), revocabile. I punti si cancellano insieme al giro o all'account.</p>
 <h2>6. Per quanto tempo conserviamo i dati</h2>
-<table><tr><td>Dati</td><td>Conservazione</td></tr><tr><td>Account, email, profilo, garage e impostazioni, foto, giri, percorsi, luoghi, saluti, amicizie, messaggi</td><td>Finché hai l&#x27;account. Se elimini un singolo giro, lo cancelliamo subito insieme ai suoi dati.</td></tr><tr><td>Posizione attuale</td><td>Conserviamo solo l&#x27;ultima posizione inviata, che sostituisce la precedente. Dopo 7 giorni senza aggiornamenti non è più mostrata a nessuno; viene cancellata dopo 30 giorni senza aggiornamenti o con l&#x27;eliminazione dell&#x27;account.</td></tr><tr><td>&quot;Incrociati sulla strada&quot;</td><td>Finché esiste il giro a cui si riferisce o finché hai l&#x27;account.</td></tr><tr><td>Uscite di gruppo</td><td>Fino a 60 giorni dopo la data dell&#x27;uscita; club e iscrizioni finché esistono o hai l&#x27;account.</td></tr><tr><td>&quot;Segui il mio giro&quot;</td><td>La posizione condivisa viene cancellata 2 giorni dopo la fine della condivisione.</td></tr><tr><td>Posizione nel gruppo</td><td>2 ore dall&#x27;ultimo aggiornamento, o subito quando smetti.</td></tr><tr><td>Orario di rientro</td><td>Subito quando confermi; altrimenti 24 ore dopo l&#x27;orario previsto.</td></tr><tr><td>Percorso in programma</td><td>Fino alla fine del giro, al massimo 72 ore.</td></tr><tr><td>Richieste &quot;Cerco compagnia&quot;</td><td>Fino a 7 giorni dopo il giorno indicato, o subito se le togli.</td></tr><tr><td>Invito e pagine web dei giri</td><td>Finché hai l&#x27;account, o subito quando cambi codice o spegni la pagina.</td></tr><tr><td>SOS</td><td>30 giorni, per gestire eventuali abusi.</td></tr><tr><td>Mappa dell&#x27;attività</td><td>180 giorni, o subito se la disattivi.</td></tr><tr><td>Passi verificati</td><td>Finché esiste il giro.</td></tr><tr><td>Incontri con il QR, voti e obiettivi dei club</td><td>Finché hai l&#x27;account o esiste il club.</td></tr><tr><td>Messaggi vocali</td><td>Finché hai l&#x27;account.</td></tr><tr><td>Segnalazioni sulla strada</td><td>Da 3 ore a 60 giorni secondo il tipo; cancellate 30 giorni dopo la scadenza.</td></tr><tr><td>Avvisi per il telefono</td><td>3 giorni nella coda del server.</td></tr><tr><td>Statistiche</td><td>Solo totali per giorno, senza dati che ti identificano: senza scadenza.</td></tr><tr><td>Segnalazioni e provvedimenti di moderazione</td><td>12 mesi dalla chiusura della segnalazione, oppure più a lungo se servono per difendere un diritto in giudizio o per obblighi di legge.</td></tr><tr><td>Registro degli interventi del nostro team</td><td>13 mesi, con il codice dell&#x27;account e senza il nome.</td></tr><tr><td>Blocchi</td><td>Finché hai l&#x27;account.</td></tr><tr><td>Log tecnici</td><td>Al massimo 90 giorni.</td></tr><tr><td>Account demo inutilizzati</td><td>Cancellati dopo 24 mesi di inattività.</td></tr></table>
-<p><strong>Eliminazione dell&#x27;account</strong>: dall&#x27;app (Garage → Elimina account) cancelli definitivamente dal server account, profilo, posizione, giri, foto, messaggi anche vocali, saluti, percorsi, luoghi, roadbook e segnalazioni. Le copie di backup del fornitore vengono sovrascritte entro 7 giorni. I messaggi che hai inviato ad altri vengono rimossi anche dalle loro conversazioni sul server, ma potrebbero restare nella copia locale salvata sul loro dispositivo.</p>
+<div class="wide"><table><tr><th>Dati</th><th>Conservazione</th></tr></table></div>
+<div class="wide"><table></table></div>
+<div class="wide"><table><tr><th>Account, email, profilo, garage e impostazioni, foto, giri, percorsi, luoghi, saluti, amicizie, messaggi</th><th>Finché hai l'account. Se elimini un singolo giro, lo cancelliamo subito insieme ai suoi dati.</th></tr></table></div>
+<div class="wide"><table><tr><th>Posizione attuale</th><th>Conserviamo solo l'ultima posizione inviata, che sostituisce la precedente. Dopo 7 giorni senza aggiornamenti non è più mostrata a nessuno; viene cancellata dopo 30 giorni senza aggiornamenti o con l'eliminazione dell'account.</th></tr></table></div>
+<div class="wide"><table><tr><th>"Incrociati sulla strada"</th><th>Finché esiste il giro a cui si riferisce o finché hai l'account.</th></tr></table></div>
+<div class="wide"><table><tr><th>Uscite di gruppo</th><th>Fino a 60 giorni dopo la data dell'uscita; club e iscrizioni finché esistono o hai l'account.</th></tr></table></div>
+<div class="wide"><table><tr><th>"Segui il mio giro"</th><th>La posizione condivisa viene cancellata 2 giorni dopo la fine della condivisione.</th></tr></table></div>
+<div class="wide"><table><tr><th>Posizione nel gruppo</th><th>2 ore dall'ultimo aggiornamento, o subito quando smetti.</th></tr></table></div>
+<div class="wide"><table><tr><th>Orario di rientro</th><th>Subito quando confermi; altrimenti 24 ore dopo l'orario previsto.</th></tr></table></div>
+<div class="wide"><table><tr><th>Percorso in programma</th><th>Fino alla fine del giro, al massimo 72 ore.</th></tr></table></div>
+<div class="wide"><table><tr><th>Richieste "Cerco compagnia"</th><th>Fino a 7 giorni dopo il giorno indicato, o subito se le togli.</th></tr></table></div>
+<div class="wide"><table><tr><th>Invito e pagine web dei giri</th><th>Finché hai l'account, o subito quando cambi codice o spegni la pagina.</th></tr></table></div>
+<div class="wide"><table><tr><th>L'Onda</th><th>Il manifesto non ha scadenza, ma dopo 60 giorni nessuna forma è più legata a un account.</th></tr></table></div>
+<div class="wide"><table><tr><th>Prime ruote e numeri</th><th>Finché hai l'account; poi restano bandiera e data, senza nome.</th></tr></table></div>
+<div class="wide"><table><tr><th>Segni sulla strada</th><th>120 giorni, o subito se li togli.</th></tr></table></div>
+<div class="wide"><table><tr><th>Luce</th><th>I luoghi non hanno scadenza; il legame con chi l'ha posata finisce con l'account.</th></tr></table></div>
+<div class="wide"><table><tr><th>Strade in regalo</th><th>Quelle non assegnate 90 giorni; quelle ricevute finché chi le ha ricevute ha l'account.</th></tr></table></div>
+<div class="wide"><table><tr><th>Muro dei passi, passi seguiti, voti alle strade</th><th>Finché hai l'account, o subito se li togli.</th></tr></table></div>
+<div class="wide"><table><tr><th>Benvenuto</th><th>48 ore.</th></tr></table></div>
+<div class="wide"><table><tr><th>Saluti lasciati sull'adesivo</th><th>1 anno.</th></tr></table></div>
+<div class="wide"><table><tr><th>Link del passeggero</th><th>Fino alla fine del giro, al massimo 14 ore; proposte e segni 2 giorni.</th></tr></table></div>
+<div class="wide"><table><tr><th>Libretto passato a chi compra</th><th>60 giorni, più 30 prima della cancellazione.</th></tr></table></div>
+<div class="wide"><table><tr><th>Zone senza segnale</th><th>2 anni dall'ultima volta, senza nome.</th></tr></table></div>
+<div class="wide"><table><tr><th>SOS</th><th>30 giorni, per gestire eventuali abusi.</th></tr></table></div>
+<div class="wide"><table><tr><th>Mappa dell'attività</th><th>180 giorni, o subito se la disattivi. Un riquadro toccato da tre persone diverse resta acceso per sempre sulla mappa comune, senza alcun legame con chi c'è passato.</th></tr></table></div>
+<div class="wide"><table><tr><th>Passi verificati</th><th>Finché esiste il giro.</th></tr></table></div>
+<div class="wide"><table><tr><th>Incontri con il QR, voti e obiettivi dei club</th><th>Finché hai l'account o esiste il club.</th></tr></table></div>
+<div class="wide"><table><tr><th>Messaggi vocali</th><th>Finché hai l'account.</th></tr></table></div>
+<div class="wide"><table><tr><th>Segnalazioni sulla strada</th><th>Da 3 ore a 60 giorni secondo il tipo; cancellate 30 giorni dopo la scadenza.</th></tr></table></div>
+<div class="wide"><table><tr><th>Avvisi per il telefono</th><th>3 giorni nella coda del server.</th></tr></table></div>
+<div class="wide"><table><tr><th>Notifiche</th><th>Il token finché hai l'account o Apple lo invalida; la coda degli avvisi inviati 7 giorni.</th></tr></table></div>
+<div class="wide"><table><tr><th>Statistiche</th><th>Solo totali per giorno, senza dati che ti identificano: senza scadenza.</th></tr></table></div>
+<div class="wide"><table><tr><th>Segnalazioni e provvedimenti di moderazione</th><th>12 mesi dalla chiusura della segnalazione, oppure più a lungo se servono per difendere un diritto in giudizio o per obblighi di legge.</th></tr></table></div>
+<div class="wide"><table><tr><th>Registro degli interventi del nostro team</th><th>13 mesi, con il codice dell'account e senza il nome.</th></tr></table></div>
+<div class="wide"><table><tr><th>Blocchi</th><th>Finché hai l'account.</th></tr></table></div>
+<div class="wide"><table><tr><th>Log tecnici</th><th>Al massimo 90 giorni.</th></tr></table></div>
+<div class="wide"><table><tr><th>Account demo inutilizzati</th><th>Cancellati dopo 24 mesi di inattività.</th></tr></table></div>
+<p><strong>Eliminazione dell'account</strong>: dall'app (Garage → Impostazioni → Elimina account) cancelli definitivamente dal server account, profilo, posizione, giri, foto, messaggi anche vocali, saluti, percorsi, luoghi, roadbook e segnalazioni. Le copie di backup del fornitore vengono sovrascritte entro 7 giorni. I messaggi che hai inviato ad altri vengono rimossi anche dalle loro conversazioni sul server, ma potrebbero restare nella copia locale salvata sul loro dispositivo.</p>
 <h2>7. I tuoi diritti</h2>
 <p>Hai diritto di:</p>
 <ul>
 <li><strong>Accesso</strong> (art. 15): sapere quali dati abbiamo e riceverne una copia.</li>
 <li><strong>Rettifica</strong> (art. 16): correggere i dati inesatti. Quasi tutto si modifica direttamente dal profilo.</li>
-<li><strong>Cancellazione</strong> (art. 17): eliminare singoli giri dall&#x27;app o l&#x27;intero account da Garage → Elimina account.</li>
-<li><strong>Portabilità</strong> (art. 20): scaricare i tuoi dati in formato JSON con la funzione di esportazione presente nell&#x27;app.</li>
+<li><strong>Cancellazione</strong> (art. 17): eliminare singoli giri dall'app o l'intero account da Garage → Impostazioni → Elimina account.</li>
+<li><strong>Portabilità</strong> (art. 20): scaricare i tuoi dati in formato JSON con la funzione di esportazione presente nell'app.</li>
 <li><strong>Limitazione</strong> (art. 18) del trattamento.</li>
 <li><strong>Opposizione</strong> (art. 21) ai trattamenti basati sul legittimo interesse.</li>
 <li><strong>Revoca del consenso</strong> (art. 7) in qualsiasi momento, senza conseguenze sui trattamenti già effettuati:</li>
-<li>per la posizione: imposta &quot;Chi può vederti&quot; su &quot;Nessuno&quot;, oppure togli il permesso in Impostazioni di Android → App → Rider Wave → Autorizzazioni → Posizione;</li>
-<li>per i totali su schermate e tocchi: disattiva l&#x27;interruttore in Garage → Privacy e posizione;</li>
-<li>per &quot;Incrociati sulla strada&quot;: disattiva l&#x27;interruttore nell&#x27;app.</li>
-<li><strong>Reclamo</strong> al Garante per la protezione dei dati personali (www.garanteprivacy.it) o all&#x27;autorità di controllo del Paese UE in cui vivi o lavori.</li>
+<li class="iphone"><b class="for">iPhone</b> per la posizione: imposta "Chi può vederti" su "Nessuno", oppure togli il permesso in Impostazioni di iOS → Privacy e sicurezza → Localizzazione → Rider Wave;</li>
+<li class="android"><b class="for">Android</b> per la posizione: imposta "Chi può vederti" su "Nessuno", oppure togli il permesso in Impostazioni di Android → App → Rider Wave → Autorizzazioni → Posizione;</li>
+<li>per i totali su schermate e tocchi: disattiva l'interruttore in Garage → Impostazioni → Privacy e posizione;</li>
+<li>per "Incrociati sulla strada": disattiva l'interruttore nell'app.</li>
+<li><strong>Reclamo</strong> al Garante per la protezione dei dati personali (www.garanteprivacy.it) o all'autorità di controllo del Paese UE in cui vivi o lavori.</li>
 </ul>
-<p>Per esercitare i diritti scrivi a info@giovannimule.com. Rispondiamo entro un mese. Potremmo chiederti di dimostrare di essere il titolare dell&#x27;account, per esempio inviando la richiesta dall&#x27;app o indicando il tuo identificativo utente.</p>
+<p>Per esercitare i diritti scrivi a <a href="mailto:info@giovannimule.com">info@giovannimule.com</a>. Rispondiamo entro un mese. Potremmo chiederti di dimostrare di essere il titolare dell'account, per esempio inviando la richiesta dall'app o indicando il tuo identificativo utente.</p>
 <h2>8. Minori</h2>
-<p>Rider Wave è riservata ai maggiorenni. Se hai meno di 18 anni non puoi usare l&#x27;app. Se scopriamo che un account appartiene a un minore lo chiudiamo e cancelliamo i dati. Se pensi che un minore stia usando Rider Wave, scrivi a info@giovannimule.com.</p>
+<p>Rider Wave è riservata ai maggiorenni. Se hai meno di 18 anni non puoi usare l'app. Se scopriamo che un account appartiene a un minore lo chiudiamo e cancelliamo i dati. Se pensi che un minore stia usando Rider Wave, scrivi a <a href="mailto:info@giovannimule.com">info@giovannimule.com</a>.</p>
 <h2>9. Sicurezza</h2>
 <ul>
 <li>Tutte le comunicazioni tra app e server viaggiano cifrate (HTTPS/TLS).</li>
 <li>Ogni tabella del database è protetta da regole di accesso per riga: ogni utente può leggere solo ciò che è autorizzato a vedere.</li>
-<li>La posizione precisa sta in una tabella privata; gli altri ricevono solo un&#x27;area calcolata dal server.</li>
-<li>La sessione di accesso è salvata nello spazio privato dell&#x27;app, che le altre app non possono leggere.</li>
+<li>La posizione precisa sta in una tabella privata; gli altri ricevono solo un'area calcolata dal server.</li>
+<li class="iphone"><b class="for">iPhone</b> La sessione di accesso è salvata nel Portachiavi (Keychain) di iOS.</li>
+<li class="android"><b class="for">Android</b> La sessione di accesso è salvata nello spazio privato dell'app, che le altre app non possono leggere.</li>
 <li>Un filtro lato server blocca parole offensive nei testi pubblicati.</li>
 </ul>
-<p>Nessun sistema è sicuro al 100%. In caso di violazione dei dati che presenti rischi per te, informeremo il Garante e, quando previsto, anche te, nei tempi stabiliti dal GDPR.</p>
-<p><strong>Consiglio pratico</strong>: la posizione approssimativa protegge il punto in cui ti trovi, ma pubblicare giri che partono sempre da casa tua può rivelarne la zona. Usa la visibilità &quot;amici&quot; o &quot;solo io&quot; per i giri che partono da casa.</p>
+<p>Nessun sistema è sicuro al 100%. In caso di violazione dei dati che presenti rischi per te, informeremo l'autorità di controllo competente e, quando previsto, anche te, nei tempi stabiliti dal GDPR.</p>
+<p><strong>Consiglio pratico</strong>: la posizione approssimativa protegge il punto in cui ti trovi, ma pubblicare giri che partono sempre da casa tua può rivelarne la zona. Usa la visibilità "amici" o "solo io" per i giri che partono da casa.</p>
 <h2>10. Modifiche a questa informativa</h2>
-<p>Possiamo aggiornare questa informativa quando cambiano l&#x27;app o la legge. La data in cima indica l&#x27;ultima versione. Se le modifiche sono importanti te lo diremo nell&#x27;app prima che entrino in vigore.</p>
+<p>Possiamo aggiornare questa informativa quando cambiano l'app o la legge. La data in cima indica l'ultima versione. Se le modifiche sono importanti te lo diremo nell'app prima che entrino in vigore.</p>
+<p>Questa informativa esiste in più lingue. Se una traduzione è diversa dal testo italiano vale quello italiano, salvo i diritti che la legge del tuo Paese ti riconosce.</p>
 <h2>11. Contatti</h2>
-<p>Privacy: info@giovannimule.com</p>
-<p>Assistenza: info@giovannimule.com</p>
-<p>Giovanni Mulè, trading as Formule, Twenty20 Business Centre, Triq L-Intornjatur, Birkirkara CBD 3050, Malta</p>
-<h2>Versioni Android precedenti alla 0.1.2</h2>
-<p>Nelle versioni 0.1.0 e 0.1.1 eliminare l’account dall’app non cancella le foto già caricate. Scrivi a <a href="mailto:info@giovannimule.com">info@giovannimule.com</a> e le cancelliamo noi.</p></section>
-<p class="k" style="margin-top:48px">Rider Wave · <a href="privacy.html">Privacy</a> · <a href="terms.html">Termini</a> · <a href="supporto.html">Supporto</a></p>
-</main></body></html>
+<p>Privacy: <a href="mailto:info@giovannimule.com">info@giovannimule.com</a></p>
+<p>Assistenza: <a href="mailto:info@giovannimule.com">info@giovannimule.com</a></p>
+<p>Giovanni Mulè, trading as Formule, Twenty20 Business Centre, Triq L-Intornjatur, Birkirkara CBD 3050, Malta</p></main>
+<footer><nav class="menu" aria-label="Altre pagine"><a href="passi/">Posso passare?</a><a href="strada.html">Che strada è?</a><a href="curve.html">L’atlante delle curve</a><a href="onda.html">L’Onda</a><a href="luce.html">La luce</a></nav><nav aria-label="Informazioni"><a href="privacy.html" aria-current="page">Privacy</a><a href="terms.html">Termini</a><a href="supporto.html">Supporto</a><a href="sicurezza-minori.html">Sicurezza dei minori</a></nav><nav class="langs" aria-label="Lingua"><a href="privacy.html?l=it" hreflang="it" lang="it" aria-current="true">Italiano</a><a href="en/privacy.html" hreflang="en" lang="en">English</a><a href="de/privacy.html" hreflang="de" lang="de">Deutsch</a><a href="fr/privacy.html" hreflang="fr" lang="fr">Français</a><a href="es/privacy.html" hreflang="es" lang="es">Español</a><a href="nl/privacy.html" hreflang="nl" lang="nl">Nederlands</a></nav><p>© 2026 Rider Wave. Per maggiorenni. Rispetta il Codice della Strada e non usare il telefono mentre guidi.</p></footer>
+</body></html>

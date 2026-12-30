@@ -1,407 +1,97 @@
 <!doctype html>
-<html lang="it">
+<html lang="it" data-flat>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Rider Wave · L’app dei motociclisti</title>
-<meta name="description" content="Trova chi è in sella vicino a te, organizza uscite, colleziona 81 passi di montagna, rivivi i giri in 3D e parti più sicuro. Gratis, senza pubblicità, per iPhone e Android.">
-<meta name="theme-color" content="#06121e">
+<title>Rider Wave · L’app di chi va in moto</title>
+<meta name="description" content="Una strada per il tempo che hai, i passi aperti adesso, chi viene con te e un mese in moto che diventa un giornale. Gratis, senza pubblicità, in sei lingue, per iPhone e Android.">
+<!--head-->
+<script>(()=>{const q=new URLSearchParams(location.search),L=["it","en","de","fr","es","nl"],a=q.get("l"),n=navigator,l=L.includes(a)?a:/bot|crawl|spider|slurp|externalhit/i.test(n.userAgent)||document.referrer.startsWith(location.origin+"/")?"it":(n.languages||[n.language]).map(x=>x.slice(0,2)).find(x=>L.includes(x))||"en";if(["u","c","a","s","go"].some(k=>q.has(k))||(a&&!L.includes(a)))return document.documentElement.dataset.any=1;if(l!="it"){window.moving=1;q.delete("l");location.replace(""+l+"/"+(q+""?"?"+q:"")+location.hash)}})()</script>
 <link rel="canonical" href="https://riderwave.vercel.app/">
-<meta property="og:title" content="Rider Wave · L’app dei motociclisti">
-<meta property="og:description" content="Quando incroci una moto, abbassi due dita. Qui quel saluto diventa un giro insieme.">
-<meta property="og:image" content="https://riderwave.vercel.app/assets/og.jpg">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/icon.png?3">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?3">
-<link rel="preload" href="assets/fonts/serif_bold.woff2" as="font" type="font/woff2" crossorigin>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Rider Wave", "operatingSystem": "iOS 16, Android 8", "applicationCategory": "TravelApplication", "inLanguage": "it", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "url": "https://riderwave.vercel.app/"}</script>
-<style>
-@font-face{font-family:Lit;font-weight:700;src:url(assets/fonts/serif_bold.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Lit;font-weight:600;font-style:italic;src:url(assets/fonts/serif_semibold_italic.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Int;font-weight:400;src:url(assets/fonts/sans_regular.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Int;font-weight:600 700;src:url(assets/fonts/sans_semibold.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Num;font-weight:800;src:url(assets/fonts/numeral_heavy.woff2) format("woff2");font-display:swap}
-/* The rules are in DESIGN.md. Phone first; the wide layout is the exception (min-width:900px). */
-:root{color-scheme:dark;--bg:#06121e;--panel:#0d2030;--panel2:#142c41;--text:#f1f6fa;--muted:#94aabb;--accent:#2bb8e6;--onAccent:#03131e;--go:#45d985;--signal:#fac929;--warn:#f74d40;--sign:#6b3d26;
-  --line:color-mix(in srgb,var(--text) 12%,transparent);--strong:color-mix(in srgb,var(--text) 24%,transparent);--amber:var(--accent);--pad:20px;
-  --serif:Lit,ui-serif,"New York",Georgia,serif;--mono:ui-monospace,"SF Mono",Menlo,monospace;--sans:Int,-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;--num:Num,Impact,"Arial Narrow",sans-serif}
-*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:70px;-webkit-text-size-adjust:100%}
-body{margin:0;color:var(--text);font:17px/1.5 var(--sans);-webkit-font-smoothing:antialiased;transition:color .5s}
-html{transition:background-color .5s;background:url(assets/grain.png) 0 0/96px,radial-gradient(460px at 0 0,color-mix(in srgb,var(--accent) 8%,transparent),transparent) no-repeat,var(--bg)} /* the apps' Backdrop: glow and film grain (tools/grain.py). On html, or Safari leaves flat strips under its bars */
-#landing{overflow-x:clip} /* on body it would not stop phones from widening the page */
-h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0;padding:0}ul,ol{list-style:none}img,video,svg{display:block;max-width:100%}
-a{color:var(--accent)}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-:focus-visible{outline:2px solid var(--text);outline-offset:3px}
-h1,h2{font-family:var(--serif);font-weight:700;line-height:1.06;letter-spacing:-.018em;text-wrap:balance}
-h2{font-size:clamp(34px,9.4vw,68px)}
-.w{width:min(1160px,100% - 2*var(--pad));margin-inline:auto}
-.lead{color:var(--muted);font-size:clamp(17px,4.5vw,20px);max-width:34em;margin-top:16px;text-wrap:pretty}
-.k{font:500 12px/1.5 var(--mono);color:var(--muted)}
-.n{font-family:var(--num);font-weight:800;line-height:.9;font-variant-numeric:tabular-nums}
-section{padding-block:clamp(72px,19vw,150px) 0}
-.ex{display:inline-block;border:1px solid var(--strong);border-radius:3px;padding:1px 5px;font:500 11px/1.4 var(--mono);color:var(--muted);vertical-align:2px}
-
-header{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top)}
-header.on{background:url(assets/grain.png) 0 0/96px color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-header .w{display:flex;align-items:center;justify-content:space-between;height:60px}
-.lock{display:flex;align-items:center;gap:8px;font:700 20px var(--serif);color:var(--text);text-decoration:none;min-height:44px}
-.lock svg{width:27px;height:27px;fill:var(--text)}
-.get{display:flex;align-items:center;min-height:44px;padding:0 4px 0 16px;color:var(--accent);font-weight:600;text-decoration:none}
-
-/* Cover: the real Passo dello Stelvio (relief and road from open data). `assets/stelvio.webp` is only transparency: the colour is the theme's. The road and the lights are drawn on the same 2200 × 1500 points. */
-.cover{padding:0;position:relative;display:flex;flex-direction:column;min-height:100svh;margin-top:-60px;padding:60px 0 24px;overflow:clip}
-.cover .w{position:relative;z-index:2}.cover .t{padding-top:16px}
-h1{font-size:clamp(36px,min(11.4vw,6.2svh),92px);max-width:9.5em}
-.pass{position:relative;flex:1 1 auto;min-height:min(52vw,330px)}
-.scene{position:absolute;bottom:-84px;height:max(470px,100% + 170px,118vw);aspect-ratio:22/15;left:50%;translate:-70.5% 0}
-.scene i{position:absolute;inset:0;background:var(--accent);-webkit-mask:url(assets/stelvio.webp) 0 0/100% 100%;mask:url(assets/stelvio.webp) 0 0/100% 100%}
-.scene>.lights{position:absolute;inset:0;width:100%;height:100%;-webkit-mask:linear-gradient(#000 70%,transparent 84%);mask:linear-gradient(#000 70%,transparent 84%)}
-#road{stroke:color-mix(in srgb,var(--accent) 46%,var(--bg));fill:none;stroke-linecap:round}
-.wave{position:absolute;width:clamp(64px,9%,120px);aspect-ratio:1;translate:-50% -128%;fill:var(--text);opacity:0;overflow:visible;pointer-events:none;filter:drop-shadow(0 6px 22px var(--bg))}
-.wave.on{animation:wave 2.4s cubic-bezier(.2,.9,.25,1) both}
-@keyframes wave{0%{opacity:0;scale:.6;rotate:26deg}14%{opacity:1;scale:1.06;rotate:-4deg}24%,78%{opacity:1;scale:1;rotate:0deg}100%{opacity:0;scale:.98;rotate:0deg}}
-.cover .lead{margin-top:0}.cover .where{margin-top:14px}
-.stores{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.store{flex:1 1 168px;max-width:230px;display:flex;align-items:center;gap:11px;background:var(--text);color:var(--bg);text-decoration:none;padding:0 16px;border-radius:6px;min-height:58px;transition:background-color .5s,color .5s}
-.store svg{width:25px;height:25px;flex:none}.store small{display:block;font-size:12px;line-height:1.2;opacity:.8}.store strong{display:block;white-space:nowrap;font-size:18px;line-height:1.15}
-.note{color:var(--muted);font-size:14px;margin-top:14px;max-width:44em}
-
-/* Map: the app's own, edge to edge */
-.map{position:relative;margin-top:28px;overflow:clip}.map img{width:100%;height:auto;-webkit-mask:linear-gradient(transparent,#000 16%,#000 70%,transparent);mask:linear-gradient(transparent,#000 16%,#000 70%,transparent)}
-.pin{position:absolute;width:64px;height:64px;translate:-50% -50%;border-radius:50%}
-.pin::after{content:"";position:absolute;inset:3px;border-radius:50%;border:3px solid var(--go);opacity:0}
-.pin[aria-pressed=true]::after{opacity:1;animation:ping 1.6s ease-out infinite}@keyframes ping{from{transform:scale(.8);opacity:1}to{transform:scale(1.7);opacity:0}}
-.who{position:relative;z-index:2;margin-top:-54px;display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:center;min-height:112px}
-.who i{grid-row:span 2;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:italic 600 27px var(--serif);background:#453c36;box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--go);color:#f1f6fa}
-.who strong{font:700 24px/1.2 var(--serif)}.who p{grid-column:1/-1;margin-top:12px;font-size:19px;line-height:1.4}
-
-/* Today's score */
-.score{display:flex;align-items:flex-end;gap:18px;margin-top:26px}
-.score .n{font-size:clamp(190px,58vw,360px);line-height:.76;letter-spacing:-.02em;color:var(--c,var(--accent));transition:color .4s}
-.score p{padding-bottom:4px}.score strong{display:block;font:700 clamp(26px,7vw,44px)/1.1 var(--serif)}
-.segs{display:flex;gap:5px;margin-top:30px}.segs i{flex:1;height:5px;background:var(--line);transition:background-color .3s}.segs i.on{background:var(--c,var(--accent))}
-.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.chip{min-height:46px;padding:0 15px;border:1px solid var(--strong);border-radius:4px;font-weight:600;font-size:16px}
-.chip[aria-pressed=true]{background:var(--text);color:var(--bg);border-color:transparent}
-
-/* 3D flight */
-.fly img{width:100%;height:auto;margin-top:26px;-webkit-mask:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
-.fly .k{margin-top:8px}
-
-/* The 81 passes as one skyline */
-.ridge{position:relative;margin-top:34px;height:clamp(210px,54vw,360px)}
-.ridge svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.ridge path{vector-effect:non-scaling-stroke}
-.ridge span{position:absolute;left:0;font:500 12px/1 var(--mono);color:var(--muted);translate:0 -17px}
-.ridge input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
-.ridge:focus-within{outline:2px solid var(--text);outline-offset:4px}
-.sg{display:flex;align-items:stretch;gap:14px;margin-top:20px;flex-wrap:wrap}
-.sign{flex:1 1 230px;max-width:380px;background:url(assets/grain.png) 0 0/96px var(--sign);color:#fff6ea;border-radius:7px;padding:17px 20px 15px;box-shadow:inset 0 0 0 4px var(--sign),inset 0 0 0 6px #f3e6d4;min-height:124px;transition:filter .3s}
-.sign small{display:block;font-size:15px;line-height:1.3}.sign b{display:block;font:700 clamp(25px,7.4vw,32px)/1.12 var(--serif)}.sign span{font:800 25px/1.25 var(--num)}
-.done{flex:1 1 140px;max-width:240px;display:grid;align-content:space-between;gap:12px}.done .n{font-size:54px}.done .n small{font:italic 600 21px var(--serif);color:var(--muted)}
-.btn{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:6px;padding:0 18px;font-weight:600;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);color:var(--accent);transition:transform .15s}.btn:active{transform:scale(.975)}
-.btn.on{background:var(--accent);color:var(--onAccent)}
-.all{margin-top:22px}.all ul{columns:2 150px;column-gap:26px;padding-top:12px}.all li{break-inside:avoid;padding:6px 0;font-size:15px}.all li span{color:var(--muted);font:500 12px var(--mono);white-space:nowrap}
-
-/* Ticket */
-.ticket{display:grid;grid-template-columns:104px 1fr;margin-top:30px;background:var(--panel2);border-radius:6px;-webkit-mask:radial-gradient(circle 11px at 104px 0,#0000 98%,#000) 0 0/100% 51% no-repeat,radial-gradient(circle 11px at 104px 100%,#0000 98%,#000) 0 100%/100% 51% no-repeat;mask:radial-gradient(circle 11px at 104px 0,#0000 98%,#000) 0 0/100% 51% no-repeat,radial-gradient(circle 11px at 104px 100%,#0000 98%,#000) 0 100%/100% 51% no-repeat;transition:background-color .5s}
-.ticket>div{padding:24px 20px 20px}.stub{text-align:center;border-right:2px dashed var(--strong);padding-inline:6px!important}.stub .n{font-size:66px;margin:8px 0 6px}.stub .n+.k+.n{font-size:30px;margin-top:22px}
-.ticket h3{font:700 clamp(27px,7.6vw,40px)/1.1 var(--serif);margin:8px 0 10px}.ticket .go{margin-top:28px;display:flex;justify-content:space-between;gap:10px}
-.stamp{position:absolute;right:14px;top:50%;font:800 38px/1 var(--num);color:var(--go);border:4px solid;border-radius:6px;padding:9px 13px 7px;rotate:-11deg;opacity:0;pointer-events:none;background:color-mix(in srgb,var(--panel2) 80%,transparent)}
-.tk{position:relative;max-width:640px}.tk.in .stamp{animation:st .45s cubic-bezier(.2,1.5,.4,1) forwards}@keyframes st{from{opacity:0;scale:1.9}to{opacity:1;scale:1}}
-.under{color:var(--muted);margin-top:24px;max-width:36em}
-
-/* The bike, as a magazine cover */
-.mag{position:relative;padding:0;margin-top:clamp(80px,20vw,150px);display:grid;overflow:hidden}
-.mag>*{grid-area:1/1}.mag img{width:100%;height:min(132vw,92svh);object-fit:cover;object-position:56% 50%}
-.mag::after{content:"";grid-area:1/1;background:linear-gradient(color-mix(in srgb,#06121e 58%,transparent),transparent 36%,transparent 52%,#06121ee6)}
-.mag .w{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-between;padding-block:26px 24px;color:#f1f6fa}
-.mag h2{font-size:clamp(46px,14.6vw,120px);letter-spacing:-.03em;line-height:.94}
-.mag ul{display:grid;gap:10px;justify-items:start}.mag li{font-size:16px}.mag li b{font:800 31px/1 var(--num);margin-right:7px}
-
-/* A fall, second by second */
-.fall{margin-top:34px;border-left:3px solid var(--strong);padding-left:22px;display:grid;gap:34px;position:relative}
-.fall li{position:relative}.fall li::before{content:"";position:absolute;left:-31px;top:13px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--strong);transition:.3s}
-.fall li.on::before{background:var(--warn);border-color:var(--warn)}
-.fall .n{font-size:64px;display:block}.fall li:last-child .n{color:var(--warn)}.fall strong{display:block;margin-top:8px;font-size:19px}.fall p{color:var(--muted)}
-.leg{border-top:1px solid var(--line);margin-top:34px;padding-top:18px;color:var(--muted);max-width:42em}.leg b{color:var(--text)}
-
-/* Privacy */
-.area{margin-top:28px;background:var(--panel);border-radius:6px;overflow:hidden;transition:background-color .5s}.area svg{width:100%;height:auto}
-.rng{display:flex;align-items:center;gap:18px;margin-top:16px}.rng .n{font-size:46px;min-width:2.6em}
-input[type=range].r{-webkit-appearance:none;appearance:none;flex:1;height:44px;background:none;margin:0}
-.r::-webkit-slider-runnable-track{height:5px;background:var(--strong);border-radius:3px}.r::-moz-range-track{height:5px;background:var(--strong);border-radius:3px}
-.r::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:29px;margin-top:-12px;border-radius:15px;background:var(--text)}.r::-moz-range-thumb{border:0;width:44px;height:29px;border-radius:15px;background:var(--text)}
-
-/* Themes repaint the page */
-.tints{margin-top:28px}.tints button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:68px;padding:0 var(--pad);background:var(--b);color:var(--t);text-align:left}
-.tints strong{font:700 25px var(--serif)}.tints i{width:30px;height:30px;border-radius:50%;background:var(--a);box-shadow:0 0 0 0 var(--a);transition:.3s}.tints [aria-pressed=true] i{box-shadow:0 0 0 4px var(--b),0 0 0 7px var(--a)}
-
-.list{margin-top:26px;border-top:1px solid var(--strong)}
-details{border-bottom:1px solid var(--line)}summary{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:62px;padding:10px 0;cursor:pointer;list-style:none;font-weight:600;font-size:18px}
-summary::-webkit-details-marker{display:none}summary span{font:700 24px var(--serif)}summary i{font:500 13px var(--mono);color:var(--muted)}
-summary::after{content:"+";font:400 27px/1 var(--sans);color:var(--accent);margin-left:auto}summary i{order:2;min-width:1.4em;text-align:right}details[open]>summary::after{content:"–"}
-details ul,details p{padding-bottom:22px}details p{color:var(--muted);max-width:44em}.list li{padding:9px 0}.list li b{display:block;font-weight:600}.list li p{padding:0}.list em{font:500 11px var(--mono);color:var(--muted);margin-left:8px}
-
-.end img{width:100%;height:104vw;object-fit:cover;object-position:51% 0;-webkit-mask:linear-gradient(transparent,#000 16%,#000 70%,transparent);mask:linear-gradient(transparent,#000 16%,#000 70%,transparent)}.end .w{margin-top:-34px;position:relative;padding-bottom:44px}
-footer{color:var(--muted);font-size:15px;padding:8px 0 calc(30px + env(safe-area-inset-bottom))}footer nav{display:flex;flex-wrap:wrap;column-gap:24px}footer a{color:var(--text);display:flex;align-items:center;min-height:44px}
-
-@media(min-width:900px){
-  h2{font-size:clamp(44px,4.8vw,72px)}section{padding-top:170px}
-  .cover{justify-content:center;min-height:min(100svh,980px)}.cover .w{width:min(1160px,100% - 40px)}.cover .t{padding-top:0}.cover h1{max-width:7.4em;font-size:clamp(50px,5.6vw,84px)}.cover .lead{margin-top:26px;max-width:24em}
-  .pass{position:absolute;inset:0;min-height:0}.scene{height:auto;width:max(100vw,calc(min(100svh,980px)*22/15 - 200px));left:auto;right:0;translate:0;bottom:-6%}.scene>.lights{-webkit-mask:none;mask:none}
-  .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 90px;align-items:center}
-  .two.x>:first-child{order:2}
-  #mappa{display:grid;grid-template-columns:1fr min(50vw,680px);align-items:center;column-gap:60px;padding-left:max(20px,calc((100vw - 1160px)/2))}#mappa .w{width:auto;margin:0}#mappa .map{grid-area:1/2/3/3;margin:0}#mappa .who{margin-top:34px;align-self:start}#mappa .w:first-child{align-self:end}
-  .fly{display:grid;grid-template-columns:min(48vw,680px) 1fr;column-gap:80px;align-items:center;padding-right:max(20px,calc((100vw - 1160px)/2))}.fly img{grid-area:1/1/3/2;margin:0;max-height:92vh;object-fit:cover}.fly .w{width:auto;margin:0}.fly .w:first-child{grid-area:1/2;align-self:end}.fly .w:last-child{grid-area:2/2;align-self:start}
-  .mag img{height:min(100vh,860px);object-position:50% 58%}.mag .w{padding-block:60px 50px}.mag ul{grid-auto-flow:column;gap:44px}
-  .score .n{font-size:min(23vw,340px)}.score strong{font-size:clamp(24px,2.9vw,44px)}
-  .fall{border-left:0;border-top:3px solid var(--strong);padding:34px 0 0;grid-template-columns:repeat(4,1fr);gap:34px}.fall li::before{left:0;top:-43px}.fall .n{font-size:clamp(56px,6.2vw,84px)}
-  .tints{display:grid;grid-template-columns:repeat(5,1fr);width:min(1160px,100% - 40px);margin-inline:auto}.tints button{height:210px;flex-direction:column;align-items:flex-start;padding:24px}
-  .col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:80px}.col .list{margin-top:0}
-  .all ul{columns:4}
-  .end{display:grid;grid-template-columns:max(20px,calc((100vw - 1160px)/2)) minmax(0,500px) 1fr;align-items:center}.end img{grid-area:1/2/2/4;height:760px;object-position:50% 0;margin-left:200px;width:calc(100% - 200px);-webkit-mask:linear-gradient(transparent,#000 16%,#000 70%,transparent),linear-gradient(90deg,transparent,#000 30%);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 16%,#000 70%,transparent),linear-gradient(90deg,transparent,#000 30%);mask-composite:intersect}.end .w{grid-area:1/2;width:auto;margin:0;z-index:1}
-}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}html{scroll-behavior:auto}}
-
-/* Invites and live link */
-#app{max-width:520px;margin:0 auto;padding:32px 20px 48px}
-#app h1{font-size:38px;margin:6px 0 8px}#app p{margin:14px 0}
-#app .panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;margin:18px 0}
-#app .btn{background:var(--accent);color:var(--onAccent);text-decoration:none;margin-top:12px}
-#app .ghost{background:transparent;color:var(--accent)}
-#app .code{font:700 28px var(--mono);letter-spacing:2px;color:var(--accent)}
-#app .sosbox{background:var(--warn);color:#1a0503;padding:14px 16px;border-radius:6px;font-weight:600}
-#app iframe{width:100%;height:320px;border:0;border-radius:6px}
-#app .back{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
-</style>
+<link rel="alternate" hreflang="it" href="https://riderwave.vercel.app/"><link rel="alternate" hreflang="en" href="https://riderwave.vercel.app/en/"><link rel="alternate" hreflang="de" href="https://riderwave.vercel.app/de/"><link rel="alternate" hreflang="fr" href="https://riderwave.vercel.app/fr/"><link rel="alternate" hreflang="es" href="https://riderwave.vercel.app/es/"><link rel="alternate" hreflang="nl" href="https://riderwave.vercel.app/nl/"><link rel="alternate" hreflang="x-default" href="https://riderwave.vercel.app/en/">
+<meta property="og:title" content="Rider Wave · L’app di chi va in moto"><meta property="og:description" content="Una strada per il tempo che hai, i passi aperti adesso, chi viene con te e un mese in moto che diventa un giornale. Gratis, senza pubblicità, in sei lingue, per iPhone e Android."><meta property="og:image" content="https://riderwave.vercel.app/assets/og.jpg"><meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#19a7e0"><link rel="icon" href="assets/icon.png?3"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?3">
+<link rel="preload" href="assets/fonts/segnale_largo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/page.css"><link rel="stylesheet" href="assets/stampe.css">
+<!--/head-->
+<link rel="stylesheet" href="assets/viaggio.css"><script>delete document.documentElement.dataset.flat</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Rider Wave","operatingSystem":"iOS 16, Android 8","applicationCategory":"TravelApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"https://riderwave.vercel.app/","sameAs":["https://apps.apple.com/app/id6841178946","https://play.google.com/store/apps/details?id=app.duedita.mobile"]}</script>
 </head>
-<body>
+<body class="home" data-print="alpino">
 <div id="landing">
-<header><div class="w"><a class="lock" href="#top"><svg viewBox="13.28 10.1 62.91 62.91" aria-hidden="true"><path d="M13.50,70.41C13.51,70.30 13.53,70.18 13.54,70.07C13.86,68.94 15.32,66.17 15.88,64.94C17.22,62.03 18.56,59.12 19.92,56.22C20.57,54.82 21.16,53.33 21.95,52.00C22.19,51.60 22.46,51.18 22.76,50.82C25.41,47.61 33.32,45.16 37.39,45.52C39.80,45.73 42.19,46.61 44.46,47.39C47.28,48.36 52.49,50.13 53.91,52.93C54.21,53.54 54.37,54.21 54.38,54.89C54.42,57.02 51.29,63.25 49.84,64.85C49.45,65.26 49.04,65.63 48.55,65.92C47.67,66.44 45.87,66.88 44.85,66.71C44.74,66.67 44.64,66.63 44.54,66.59C45.23,64.77 47.88,59.33 47.39,57.66C47.15,56.83 46.58,56.34 45.88,55.88C44.53,55.01 36.43,52.78 34.80,52.82C34.04,52.84 33.29,53.00 32.60,53.35C31.20,54.04 27.61,58.00 26.07,59.34C24.39,60.82 22.61,62.19 20.80,63.50C19.81,64.22 18.70,64.87 17.78,65.68C17.62,65.84 17.45,66.00 17.29,66.17C23.40,63.81 28.58,61.98 35.26,61.86C36.35,61.85 37.53,61.78 38.62,61.94C38.81,61.99 38.99,62.03 39.18,62.07C36.14,62.83 33.01,63.40 29.96,64.19C23.77,65.77 19.20,67.64 13.50,70.41ZM52.88,66.51C52.89,66.40 52.91,66.29 52.92,66.18C53.15,65.48 53.93,64.35 54.30,63.64C55.52,61.31 58.23,56.64 57.82,54.06C57.61,52.71 56.71,51.70 55.94,50.68C58.06,51.20 62.82,52.31 64.25,53.94C64.96,54.76 65.25,55.75 65.20,56.82C65.12,58.67 63.02,62.80 61.76,64.16C61.16,64.79 60.42,65.34 59.63,65.70C57.59,66.64 55.06,66.51 52.88,66.51ZM48.21,45.53C48.25,45.38 48.30,45.23 48.34,45.08C48.78,44.13 49.58,43.26 50.17,42.40C52.22,39.43 54.31,36.50 56.39,33.55C58.65,30.35 60.90,27.13 63.24,23.98C63.95,23.01 64.63,22.02 65.40,21.09C66.18,20.16 67.02,19.17 68.05,18.50C70.09,17.16 73.37,16.86 75.14,18.84C76.24,20.08 76.29,21.87 75.80,23.38C75.65,23.85 75.36,24.35 75.12,24.78C74.12,26.55 72.87,28.21 71.74,29.89C69.52,33.18 67.30,36.46 65.08,39.75C63.56,42.01 62.05,44.27 60.53,46.53C59.91,47.45 59.37,48.48 58.67,49.33C58.53,49.47 58.39,49.61 58.25,49.75C56.21,48.86 54.16,47.91 52.08,47.09C51.03,46.67 49.41,46.23 48.48,45.73C48.39,45.67 48.30,45.60 48.21,45.53ZM30.37,44.87C30.38,44.76 30.39,44.65 30.41,44.54C30.67,43.51 31.60,41.84 32.06,40.80C33.91,36.62 35.77,32.46 37.67,28.31C38.92,25.57 40.16,22.84 41.42,20.11C41.94,19.00 42.40,17.81 43.00,16.74C43.51,15.85 44.11,14.95 44.89,14.27C46.52,12.86 48.86,12.18 50.93,12.95C52.35,13.48 53.44,14.58 53.77,16.09C53.95,16.94 53.80,17.88 53.64,18.72C53.42,19.93 52.99,21.13 52.64,22.30C52.01,24.45 51.34,26.60 50.67,28.74C49.04,34.04 47.46,39.43 45.59,44.62C41.91,43.66 38.19,42.12 34.34,43.23C32.98,43.62 31.64,44.31 30.37,44.87Z"/></svg>Rider Wave</a><a class="get" id="get" href="#scarica">Scarica</a></div></header>
+<canvas id="mondo" aria-hidden="true"></canvas>
+<!--top--><header class="top"><a class="lock" href="#top"><i></i><span translate="no">Rider Wave</span></a><nav class="ways" aria-label="Altre pagine"><a href="passi/">Posso passare?</a><a href="strada.html">Che strada è?</a><a href="curve.html">L’atlante delle curve</a><a href="onda.html">L’Onda</a></nav><a class="get" href="#scarica">Scarica l’app</a><details class="post"><summary aria-label="Menu"></summary><div><a class="go" href="passi/">Posso passare?</a><a class="go" href="strada.html">Che strada è?</a><a class="go" href="curve.html">L’atlante delle curve</a><a class="go" href="onda.html">L’Onda</a><a class="go" href="luce.html">La luce</a><a class="go" href="#scarica">Scarica l’app</a></div></details></header><!--/top-->
 <main id="top">
 
-<section class="cover">
-  <div class="w t"><h1>Quando incroci una moto, abbassi due dita.</h1></div>
-  <div class="pass" aria-hidden="true"><div class="scene"><i></i><svg class="lights" viewBox="0 0 2200 1500"><defs><radialGradient id="glow"><stop offset="0" stop-color="var(--text)" stop-opacity=".95"/><stop offset=".1" stop-color="var(--text)" stop-opacity=".8"/><stop offset=".26" stop-color="var(--accent)" stop-opacity=".5"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></radialGradient></defs><g id="road"></g><g id="m0"></g><g id="m1"></g></svg><svg class="wave" id="wave" viewBox="13.28 10.1 62.91 62.91"><path d="M13.50,70.41C13.51,70.30 13.53,70.18 13.54,70.07C13.86,68.94 15.32,66.17 15.88,64.94C17.22,62.03 18.56,59.12 19.92,56.22C20.57,54.82 21.16,53.33 21.95,52.00C22.19,51.60 22.46,51.18 22.76,50.82C25.41,47.61 33.32,45.16 37.39,45.52C39.80,45.73 42.19,46.61 44.46,47.39C47.28,48.36 52.49,50.13 53.91,52.93C54.21,53.54 54.37,54.21 54.38,54.89C54.42,57.02 51.29,63.25 49.84,64.85C49.45,65.26 49.04,65.63 48.55,65.92C47.67,66.44 45.87,66.88 44.85,66.71C44.74,66.67 44.64,66.63 44.54,66.59C45.23,64.77 47.88,59.33 47.39,57.66C47.15,56.83 46.58,56.34 45.88,55.88C44.53,55.01 36.43,52.78 34.80,52.82C34.04,52.84 33.29,53.00 32.60,53.35C31.20,54.04 27.61,58.00 26.07,59.34C24.39,60.82 22.61,62.19 20.80,63.50C19.81,64.22 18.70,64.87 17.78,65.68C17.62,65.84 17.45,66.00 17.29,66.17C23.40,63.81 28.58,61.98 35.26,61.86C36.35,61.85 37.53,61.78 38.62,61.94C38.81,61.99 38.99,62.03 39.18,62.07C36.14,62.83 33.01,63.40 29.96,64.19C23.77,65.77 19.20,67.64 13.50,70.41ZM52.88,66.51C52.89,66.40 52.91,66.29 52.92,66.18C53.15,65.48 53.93,64.35 54.30,63.64C55.52,61.31 58.23,56.64 57.82,54.06C57.61,52.71 56.71,51.70 55.94,50.68C58.06,51.20 62.82,52.31 64.25,53.94C64.96,54.76 65.25,55.75 65.20,56.82C65.12,58.67 63.02,62.80 61.76,64.16C61.16,64.79 60.42,65.34 59.63,65.70C57.59,66.64 55.06,66.51 52.88,66.51ZM48.21,45.53C48.25,45.38 48.30,45.23 48.34,45.08C48.78,44.13 49.58,43.26 50.17,42.40C52.22,39.43 54.31,36.50 56.39,33.55C58.65,30.35 60.90,27.13 63.24,23.98C63.95,23.01 64.63,22.02 65.40,21.09C66.18,20.16 67.02,19.17 68.05,18.50C70.09,17.16 73.37,16.86 75.14,18.84C76.24,20.08 76.29,21.87 75.80,23.38C75.65,23.85 75.36,24.35 75.12,24.78C74.12,26.55 72.87,28.21 71.74,29.89C69.52,33.18 67.30,36.46 65.08,39.75C63.56,42.01 62.05,44.27 60.53,46.53C59.91,47.45 59.37,48.48 58.67,49.33C58.53,49.47 58.39,49.61 58.25,49.75C56.21,48.86 54.16,47.91 52.08,47.09C51.03,46.67 49.41,46.23 48.48,45.73C48.39,45.67 48.30,45.60 48.21,45.53ZM30.37,44.87C30.38,44.76 30.39,44.65 30.41,44.54C30.67,43.51 31.60,41.84 32.06,40.80C33.91,36.62 35.77,32.46 37.67,28.31C38.92,25.57 40.16,22.84 41.42,20.11C41.94,19.00 42.40,17.81 43.00,16.74C43.51,15.85 44.11,14.95 44.89,14.27C46.52,12.86 48.86,12.18 50.93,12.95C52.35,13.48 53.44,14.58 53.77,16.09C53.95,16.94 53.80,17.88 53.64,18.72C53.42,19.93 52.99,21.13 52.64,22.30C52.01,24.45 51.34,26.60 50.67,28.74C49.04,34.04 47.46,39.43 45.59,44.62C41.91,43.66 38.19,42.12 34.34,43.23C32.98,43.62 31.64,44.31 30.37,44.87Z"/></svg></div></div>
-  <div class="w c"><p class="lead">Rider Wave parte da lì: trovi chi è in sella vicino a te, uscite insieme e tornate a casa più sicuri.</p>
-  <div class="stores" data-stores></div><p class="k where">Passo dello Stelvio, 2757 metri. La strada e i monti sono quelli veri.</p></div>
+<section class="leg" data-print="alpino" data-leg="0" id="saluto">
+  <div class="stick first"><div class="pane"><div class="voice"><h1><span>Abbassa</span> <span>due dita.</span></h1></div>
+    <div class="low"><div class="board"><p>Rider Wave parte da quel saluto: una strada per il tempo che hai, il passo aperto, chi viene con te.</p><div class="stores" data-stores></div></div></div></div></div>
+  <div class="stick second"><div class="pane"><div class="voice"><h2>Dura un secondo. Poi vi ritrovate.</h2><p class="lead">Se lo volete tutti e due, l’app ti dice chi hai incrociato per strada. Un saluto a testa, e siete amici.</p></div></div></div>
 </section>
 
-<section id="mappa">
-  <div class="w"><h2>Sulla mappa c’è solo chi è in sella.</h2><p class="lead">Niente moto ferme in garage. Tocca qualcuno e leggi che giro ha in testa.</p></div>
-  <div class="map"><img src="assets/app/mappa.webp" width="1080" height="1308" loading="lazy" decoding="async" alt="La mappa dell’app intorno a Lecco, con tre motociclisti di esempio in sella">
-    <button class="pin" style="left:37.1%;top:45.2%" data-r="0" aria-pressed="true" aria-label="Luca"></button><button class="pin" style="left:36.7%;top:63.2%" data-r="1" aria-pressed="false" aria-label="Simone"></button><button class="pin" style="left:91.8%;top:56.6%" data-r="2" aria-pressed="false" aria-label="Matteo"></button></div>
-  <div class="w who" id="who" aria-live="polite"></div>
-</section>
+<section class="leg" data-print="mappa" data-leg="1" id="ore"><div class="pane"><div class="voice"><h2><span>Ho</span> <b id="time">due ore.</b></h2><p class="lead">Un anello parte da casa e ci torna: poche statali, molte curve, le soste già nel conto.</p></div>
+  <div class="low legend"><dl class="facts" id="facts" aria-live="polite"></dl><label class="dial"><span class="hide">Quanto tempo hai</span><input type="range" id="hours" min="0" max="4" step="1" value="1"><b id="disc" aria-hidden="true" translate="no">2</b></label><p class="k"><span class="ex">esempio</span> <span>Cinque anelli veri, da Lecco.</span></p></div></div></section>
 
-<section id="oggi"><div class="w two">
-  <div><h2>Apri l’app e sai già se è giornata.</h2><p class="lead">Temperatura, pioggia e vento della tua zona diventano un voto. Uno sguardo e hai deciso.</p></div>
-  <div><div class="score" aria-live="polite"><span class="n" id="vote">9</span><p><span class="k">su 10</span><strong id="word">Giornata perfetta</strong></p></div>
-  <div class="segs" id="segs" aria-hidden="true"></div>
-  <div class="pick" id="sky"><button class="chip" aria-pressed="true">Sole, 8°</button><button class="chip" aria-pressed="false">Vento forte</button><button class="chip" aria-pressed="false">Pioggia, 4°</button></div></div>
-</div></section>
+<section class="leg" data-print="neve" data-leg="2" id="passo"><div class="pane"><div class="voice"><h2>Posso passare?</h2><p class="lead">Risponde chi gestisce la strada, riletto ogni ora. Se è chiuso, l’app ti avvisa quando apre.</p></div>
+  <div class="low"><div class="board"><p class="told" id="told" aria-live="polite"><b id="word"><i class="lane"></i></b><span id="why">Chiedo alla strada.</span></p><div class="pick" id="which" role="group" aria-label="Scegli un passo"></div></div><a class="go" href="passi/">Tutti i passi, adesso</a></div></div></section>
 
-<section class="fly" id="rivivi">
-  <div class="w"><h2>Rivivi il giro dall’alto.</h2><p class="lead">Torni a casa, premi play e sorvoli in 3D la strada che hai fatto. Le montagne sono quelle vere.</p></div>
-  <img src="assets/app/volo.webp" width="1080" height="1350" loading="lazy" decoding="async" alt="Il replay in 3D: la traccia blu del giro sale tra montagne e laghetti alpini">
-  <div class="w"><p class="k">Immagine dall’app. Terrain Tiles, EOxCloudless © EOX, Copernicus Sentinel 2017, OpenFreeMap © OpenMapTiles, dati OpenStreetMap</p></div>
-</section>
+<section class="leg over" data-print="bosco" data-leg="3" id="filo"><div class="pane"><div class="voice"><h2>Nessuno resta indietro.</h2><p class="lead">Il gruppo è un filo, dal primo all’ultimo. Se si allunga, l’app lo dice nel casco: chi aspetta, e dove.</p></div>
+  <div class="low"><div class="board line" id="thread"><p aria-live="polite">&nbsp;</p><i></i></div><p class="k"><span class="ex">esempio</span></p></div></div></section>
 
-<section id="passi"><div class="w">
-  <h2>81 passi. Quanti sono tuoi?</h2><p class="lead">In fila dal più basso al più alto: scorri con il dito e segna i tuoi. Nell’app un passo conta solo se ci arrivi davvero, con un giro registrato.</p>
-  <div class="ridge"><svg id="ridge" preserveAspectRatio="none" aria-hidden="true"></svg><span style="top:37.4%">2000 m</span><span style="top:74.2%">1000 m</span><input id="pass" type="range" min="0" max="80" value="80" aria-label="Scegli un passo"></div>
-  <div class="sg"><div class="sign" id="sign" aria-live="polite"></div><div class="done"><p class="n"><span id="got">0</span> <small>di 81</small></p><button class="btn" id="did" aria-pressed="false">L’ho fatto</button></div></div>
-  <details class="all"><summary>Tutti i passi</summary><ul><li>Passo dello Stelvio <span>2757 m</span></li><li>Passo del Foscagno <span>2291 m</span></li><li>Passo San Marco <span>1985 m</span></li><li>Passo di Crocedomini <span>1892 m</span></li><li>Madonna del Ghisallo <span>754 m</span></li><li>Passo di Valcava <span>1336 m</span></li><li>Passo Gardena <span>2121 m</span></li><li>Passo Campolongo <span>1875 m</span></li><li>Passo San Pellegrino <span>1918 m</span></li><li>Passo di Lavazè <span>1808 m</span></li><li>Passo delle Erbe <span>1987 m</span></li><li>Passo di Pennes <span>2211 m</span></li><li>Passo Giau <span>2236 m</span></li><li>Passo Tre Croci <span>1805 m</span></li><li>Passo Staulanza <span>1766 m</span></li><li>Colle del Gran San Bernardo <span>2469 m</span></li><li>Colle del Nivolet <span>2612 m</span></li><li>Colle del Moncenisio <span>2083 m</span></li><li>Colle della Lombarda <span>2350 m</span></li><li>Passo del Maloja <span>1815 m</span></li><li>Passo del Lucomagno <span>1914 m</span></li><li>Passo della Cisa <span>1041 m</span></li><li>Passo di Croce Arcana <span>1669 m</span></li><li>Passo del Giogo <span>882 m</span></li><li>Campo Imperatore <span>2130 m</span></li><li>Passo del Bracco <span>615 m</span></li><li>Passo dei Giovi <span>472 m</span></li><li>Passo di Gavia <span>2652 m</span></li><li>Passo d’Eira <span>2208 m</span></li><li>Passo dell’Aprica <span>1176 m</span></li><li>Passo Maniva <span>1664 m</span></li><li>Colle di Balisio <span>723 m</span></li><li>Passo del Penice <span>1149 m</span></li><li>Passo Sella <span>2244 m</span></li><li>Passo Fedaia <span>2057 m</span></li><li>Passo di Costalunga <span>1745 m</span></li><li>Passo Manghen <span>2047 m</span></li><li>Passo Furcia <span>1789 m</span></li><li>Passo del Rombo <span>2474 m</span></li><li>Passo Falzarego <span>2105 m</span></li><li>Passo Cimabanche <span>1530 m</span></li><li>Monte Grappa <span>1745 m</span></li><li>Colle del Piccolo San Bernardo <span>2188 m</span></li><li>Colle delle Finestre <span>2178 m</span></li><li>Colle dell’Agnello <span>2744 m</span></li><li>Colle di Tenda <span>1871 m</span></li><li>Passo dello Julier <span>2284 m</span></li><li>Passo del San Gottardo <span>2106 m</span></li><li>Passo del Cerreto <span>1261 m</span></li><li>Passo della Futa <span>903 m</span></li><li>Passo del Muraglione <span>907 m</span></li><li>Passo Lanciano <span>1306 m</span></li><li>Passo del Bocco <span>956 m</span></li><li>Sicilia Etna, Rifugio Sapienza <span>1910 m</span></li><li>Passo del Mortirolo <span>1852 m</span></li><li>Passo dello Spluga <span>2114 m</span></li><li>Passo del Vivione <span>1828 m</span></li><li>Passo della Presolana <span>1297 m</span></li><li>Culmine San Pietro <span>1258 m</span></li><li>Passo del Tonale <span>1883 m</span></li><li>Passo Pordoi <span>2239 m</span></li><li>Passo Rolle <span>1989 m</span></li><li>Passo Nigra <span>1688 m</span></li><li>Passo Vezzena <span>1402 m</span></li><li>Passo del Giovo <span>2094 m</span></li><li>Passo del Brennero <span>1370 m</span></li><li>Passo Valparola <span>2192 m</span></li><li>Passo Duran <span>1601 m</span></li><li>Passo di Monte Croce Carnico <span>1360 m</span></li><li>Colle San Carlo <span>1971 m</span></li><li>Colle del Sestriere <span>2035 m</span></li><li>Colle della Maddalena <span>1996 m</span></li><li>Passo del Bernina <span>2328 m</span></li><li>Passo del San Bernardino <span>2065 m</span></li><li>Passo del Sempione <span>2005 m</span></li><li>Passo dell’Abetone <span>1388 m</span></li><li>Passo della Raticosa <span>968 m</span></li><li>Passo delle Capannelle <span>1300 m</span></li><li>Abruzzo Blockhaus <span>2142 m</span></li><li>Passo del Turchino <span>532 m</span></li><li>Portella Mandrazzi <span>1125 m</span></li></ul></details>
-</div></section>
+<section class="leg" data-print="corsa" data-leg="4" id="moto"><div class="pane"><div class="voice"><h2>Ogni pezzo ha la sua storia.</h2><p class="lead">Pieni, tagliandi, gomme e scadenze su una linea sola, con il costo di ogni chilometro.</p></div>
+  <ul class="parts" id="parts" aria-label="La vita della moto, un esempio"><li data-part="tank"><b>Benzina</b><span>18,4 km con un litro</span></li><li data-part="engine"><b>Olio e filtri</b><span>tra 640 km</span></li><li data-part="chain"><b>Catena</b><span>38 km sotto la pioggia: ingrassala</span></li><li data-part="front"><b>Gomme</b><span>8200 km, guarda il battistrada</span></li><li data-part="seat"><b>Assicurazione</b><span>scade il 18 gennaio</span></li></ul>
+  <div class="low"><p class="k"><span class="ex">esempio</span></p></div></div></section>
 
-<section id="uscite"><div class="w two x">
-  <div><h2>L’uscita sta tutta in un biglietto.</h2><p class="lead">Mandi un link nel gruppo. Chi non ha l’app vede l’invito nel browser e lo mette in calendario.</p></div>
-  <div><div class="tk" id="tk"><div class="ticket"><div class="stub"><span class="k">dom</span><div class="n" id="dd">27</div><span class="k" id="mm">dic</span><div class="n">09:00</div></div><div><span class="k">Motoclub Lario</span><h3>Giro dei tre laghi</h3><p>Bar del Passo, Lecco</p><p class="k go"><span id="num">6 partecipanti</span><span class="ex">esempio</span></p></div></div><span class="stamp" aria-hidden="true">CI SEI</span></div>
-  <div class="pick" id="rsvp"><button class="chip" aria-pressed="false">Ci sono</button><button class="chip" aria-pressed="false">Forse</button><button class="chip" aria-pressed="false">Non posso</button></div>
-  <p class="under">E il motoclub smette di vivere in dieci chat: iscritti, ruoli, sondaggi e uscite stanno in un posto solo.</p></div>
-</div></section>
+<section class="leg" data-print="notte" data-leg="5" id="sicurezza"><div class="pane"><div class="voice"><h2>Se cadi e non rispondi, qualcuno lo sa.</h2><p class="lead">Un urto forte, poi fermo: l’app chiede se stai bene. Senza risposta, chi segue il tuo giro vede dove sei. E con l’SOS arriva chi è vicino.</p></div>
+  <div class="low"><p class="k">Rider Wave non sostituisce i soccorsi e può non rilevare ogni caduta.</p></div></div></section>
 
-<section class="mag" id="garage">
-  <img src="assets/app/monster.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Una Ducati Monster rossa tra le vigne">
-  <div class="w"><h2>La tua moto, in&nbsp;copertina.</h2><ul><li><b>1644</b>km con lei</li><li><b>252</b>km col pieno</li><li><b>16</b>giri insieme <span class="ex" style="color:inherit;margin-left:6px">esempio</span></li></ul></div>
-</section>
+<section class="leg" data-print="notte" data-leg="6" id="mondo-passi"><div class="pane"><div class="voice"><h2><b class="n" translate="no"><!--many-->3.522<!--/many--></b> <span>passi. Il primo lo scegli tu.</span></h2><p class="lead">Un passo è tuo quando ci sali davvero. E la prima domenica del mese si gira tutti, ognuno sulle sue strade: è l’Onda.</p></div>
+  <div class="low"><p class="next"><b class="n" id="dd" translate="no">&nbsp;</b><span><strong>La prossima Onda</strong><span class="k" id="mm">&nbsp;</span></span></p><button class="go" id="onda">Fai partire l’onda</button></div></div></section>
 
-<section id="sicurezza"><div class="w">
-  <h2>Se cadi e non rispondi, qualcuno lo sa.</h2><p class="lead">Mentre registri il giro, l’app tiene d’occhio gli urti forti. Poi va così.</p>
-  <ol class="fall" id="fall"><li><span class="n">Urto</span><strong>Un colpo forte in marcia</strong><p>Conta solo se andavi ad almeno 20 km/h.</p></li><li><span class="n">8 s</span><strong>Sei fermo?</strong><p>Se riparti era una buca, e finisce lì.</p></li><li><span class="n">30 s</span><strong>«Sto bene»</strong><p>Un allarme sonoro e un tasto grande per fermarlo.</p></li><li><span class="n">Allarme</span><strong>Chi ti segue vede dove sei</strong><p>E un SMS con la posizione è pronto da inviare.</p></li></ol>
-  <p class="leg"><b>Ti serve solo una mano?</b> L’SOS avvisa i motociclisti entro 30 km. Rider Wave non sostituisce il 112 e può non rilevare ogni caduta: in emergenza chiama il 112.</p>
-</div></section>
+<section class="foglio flat" data-print="tramonto" id="giornale"><div class="w"><div class="voice"><h2>Il tuo mese diventa un giornale.</h2><p class="lead">Si compone da solo sul telefono, con i tuoi giri e le tue foto. E ogni giro diventa un film di trenta secondi.</p><p class="k"><span class="ex">esempio</span> <span>Le pagine e il film sono dell’app.</span></p></div>
+  <div class="issue" id="issue" role="group" aria-label="Cinque pagine di un numero, e il film di un giro"><figure class="film"><video muted loop playsinline preload="none" poster="assets/film.webp" width="432" height="768" aria-label="Il film di un giro sullo Stelvio, visto dall’alto di notte"></video></figure></div></div></section>
 
-<section id="privacy"><div class="w two">
-  <div><h2>Vicino, ma mai sotto casa.</h2><p class="lead">Agli altri mostri un’area, spostata di proposito. Quanto grande lo decidi tu. E dai giri condivisi togliamo l’inizio e la fine.</p></div>
-  <div><div class="area"><svg id="area" viewBox="0 0 560 400" role="img" aria-label="Tu sei un punto, gli altri vedono solo un’area che non ti ha al centro"></svg></div>
-  <div class="rng"><span class="n" id="kmo">5 km</span><input class="r" id="km" type="range" min="1" max="20" value="5" aria-label="Raggio dell’area in chilometri"></div></div>
-</div></section>
+<section class="flat book" data-print="mappa" id="roadbook"><div class="w"><div class="voice"><h2>Tutto il resto, nota per nota.</h2><p class="lead">Come il roadbook di un rally: ogni riga una cosa che l’app sa fare.</p></div>
+  <div class="roll"><i class="roller" aria-hidden="true"></i><ol id="notes">
+  <li class="ps">Da solo</li>
+  <li data-t="Y"><b>Quando parto?</b><p>Pioggia e sole lungo la strada, per ogni partenza delle prossime 36 ore.</p></li>
+  <li data-t="R"><b>La voce nel casco</b><p>Svolta dopo svolta, anche a schermo spento. Se esci di strada ne trova un’altra.</p></li>
+  <li data-t="Q"><b>Giro al buio</b><p>Un anello senza nome e senza mappa. Lo scopri guidando.</p></li>
+  <li data-t="H"><b>Il copilota</b><p>Legge i tornanti ad alta voce, su nove strade famose.</p></li>
+  <li data-t="B"><b>Passaporto</b><p>Un timbro per ogni Paese in cui entri in sella.</p></li>
+  <li data-t="T"><b>Regole di qui</b><p>Che cosa chiede ogni Paese a chi va in moto. Sono 37, con la fonte.</p></li>
+  <li class="ps">Insieme</li>
+  <li data-t="M"><b>Chi viene?</b><p>Adesso, un giorno, una data: chi è libero vicino a te.</p></li>
+  <li data-t="O"><b>Ritrovo giusto</b><p>Il bar che costa a tutti lo stesso tempo.</p></li>
+  <li data-t="F"><b>Lascia un segno</b><p>Una frase su un passo, per chi si fermerà dopo di te.</p></li>
+  <li data-t="S"><b>La luce</b><p>In tutta l’app ce n’è una sola, e passa di mano in mano.</p></li>
+  <li data-t="X"><b>Una strada in regalo</b><p>Il disegno di una tua strada a uno sconosciuto di un altro Paese. Il venerdì ne torna una.</p></li>
+  <li data-t="D"><b>Il passeggero</b><p>Il suo telefono, senza l’app, fa le foto e propone le soste.</p></li>
+  <li data-t="L"><b>L’adesivo</b><p>Un codice sulla moto: chi lo inquadra ti manda un saluto.</p></li>
+  <li data-t="M"><b>Motoclub</b><p>Uscite, chat con le voci, sondaggi, una pagina pubblica.</p></li>
+  <li class="ps">La moto</li>
+  <li data-t="C"><b>Quanto costa davvero</b><p>Benzina, gomme e officina, divise per i chilometri.</p></li>
+  <li data-t="U"><b>Il libretto viaggia</b><p>Ricevute e tagliandi passano a chi compra la moto, con un codice.</p></li>
+  <li data-t="S"><b>Tocca e vai</b><p>Il telefono tocca un’etichetta sulla moto, e il giro è pronto.</p></li>
+  <li data-t="Q"><b>Il suono</b><p>Dieci secondi del tuo motore diventano il suono dei tuoi film.</p></li>
+  <li data-t="H"><b>Le tue strade</b><p>Ogni strada che hai fatto, su una mappa che vedi solo tu.</p></li>
+  <li class="ps">Al sicuro</li>
+  <li data-t="D"><b>Segui il mio giro</b><p>Un link per chi aspetta a casa. Non serve l’app.</p></li>
+  <li data-t="U"><b>Orario di rientro</b><p>Se a quell’ora non sei tornato, qualcuno lo sa.</p></li>
+  <li data-t="C"><b>Scatola nera</b><p>Gli ultimi novanta secondi prima di un urto. Restano sul telefono.</p></li>
+  <li data-t="O"><b>Una zona, mai il punto</b><p>Gli altri vedono dove sei all’incirca, e solo se vuoi. Casa tua non si vede mai.</p></li>
+  </ol><i class="roller" aria-hidden="true"></i></div></div></section>
 
-<section id="temi"><div class="w"><h2>Il colore lo decidi tu.</h2><p class="lead">Cinque temi per tutta l’app. Toccane uno: cambia anche questa pagina.</p></div><div class="tints" id="tints"></div></section>
+<section class="flat vms" data-print="notte" id="lingue"><div class="w"><div class="voice"><h2>Parla la lingua di chi incontri.</h2><p class="lead">Quaranta frasi da moto, scritte da persone. Tocchi la tua, l’altro la legge nella sua.</p></div>
+  <div class="panel"><canvas id="led" aria-hidden="true"></canvas><p class="hide" id="speak" aria-live="polite" translate="no">Ci vediamo sulla strada.</p></div><div class="tongues" id="tongues" role="group" aria-label="Lingua della frase"></div><button class="go" id="more">Un’altra frase</button></div></section>
 
-<section id="funzioni"><div class="w col"><div><h2>E tutto il resto.</h2><p class="lead">56 funzioni, le stesse su iPhone e Android salvo dove è scritto.</p></div><div class="list"><details><summary><span>Oggi</span><i>7</i></summary><ul><li><b>Indice di guida</b><p>Un voto da 0 a 10 con temperatura, pioggia e vento della tua zona.</p></li><li><b>Finestre di bel tempo</b><p>Per ogni passo, le ore migliori dei prossimi sette giorni.</p></li><li><b>In sella adesso</b><p>Chi è libero per un giro, con il suo messaggio e la distanza.</p></li><li><b>Il prossimo passo</b><p>Il più vicino che ti manca, entro 300 km.</p></li><li><b>Attività</b><p>Giri, passi conquistati, incontri ed eventi di chi conosci.</p></li><li><b>Il tuo anno in sella</b><p>Da novembre a gennaio: chilometri, passi, giro più lungo, tutto da condividere.</p></li><li><b>Assistente</b><p>Tredici domande pronte sui tuoi giri, sui passi e sulla moto. Risponde con i tuoi dati, sul telefono, senza intelligenza artificiale.</p></li></ul></details><details><summary><span>Persone</span><i>8</i></summary><ul><li><b>Solo chi è in sella</b><p>La mappa mostra chi è disponibile adesso. Nell’elenco puoi vedere anche gli altri.</p></li><li><b>Affinità</b><p>Passi in comune, incroci, durata dei giri e giorni in cui uscite.</p></li><li><b>Stessa strada, stesso passo</b><p>Scopri chi è passato dove sei passato tu.</p></li><li><b>Zone vive</b><p>Dove si gira di più, senza nomi: una zona compare solo con almeno tre motociclisti.</p></li><li><b>Saluti e amici</b><p>Saluti con due dita. Se ricambiano, siete amici.</p></li><li><b>Incontri</b><p>Cerchi chi c’era in un punto a una certa ora, durante i tuoi giri.</p></li><li><b>Codice QR</b><p>Vi incontrate di persona e l’incontro vale come verificato.</p></li><li><b>Chat e vocali</b><p>Messaggi privati, con la vostra storia in comune in cima.</p></li></ul></details><details><summary><span>Giro</span><i>8</i></summary><ul><li><b>Registrazione</b><p>Continua a schermo spento. Pausa, ripresa e recupero dei giri interrotti.</p></li><li><b>Rivivi in 3D</b><p>Sorvoli il tuo giro tra montagne vere, con cursore e velocità doppia.</p></li><li><b>Avanzamento</b><p>Quanto manca alla fine del percorso e al prossimo passo.</p></li><li><b>Navigatore</b><p>Apri la destinazione nel navigatore che usi già.</p></li><li><b>Foto e scheda</b><p>Fino a otto foto per giro e una scheda da mettere nelle storie.</p></li><li><b>GPX</b><p>Importi ed esporti le tracce, senza vincoli.</p></li><li><b>Pubblica un percorso</b><p>Il tuo giro diventa un percorso per gli altri.</p></li><li><b>Widget e schermata di blocco<em>Solo iPhone</em></b><p>Il giro in corso senza sbloccare il telefono.</p></li></ul></details><details><summary><span>Uscite e club</span><i>7</i></summary><ul><li><b>Uscite</b><p>Ritrovo, ora, posti, percorso e meteo. Si entra con un link o un codice.</p></li><li><b>Eventi e calendario</b><p>I raduni della zona, giorno per giorno, da aggiungere al tuo calendario.</p></li><li><b>Giro al volo</b><p>Inviti chi è nel raggio che scegli. L’invito scade da solo.</p></li><li><b>Gruppo dal vivo</b><p>Vi vedete sulla mappa durante l’uscita, solo se scegliete di condividere.</p></li><li><b>Chi resta indietro</b><p>Un avviso se qualcuno si stacca dal gruppo.</p></li><li><b>Radio</b><p>Premi e parla: brevi messaggi vocali che il gruppo sente subito.</p></li><li><b>Motoclub</b><p>Iscritti, ruoli, chat, sondaggi e obiettivi.</p></li></ul></details><details><summary><span>Passi</span><i>8</i></summary><ul><li><b>Collezione</b><p>81 passi e salite. Contano solo se ci arrivi davvero, con il GPS.</p></li><li><b>Rarità</b><p>Quanti motociclisti l’hanno già conquistato.</p></li><li><b>Cacciatore di passi</b><p>Anelli di un giorno su quelli che ti mancano, scelti per meteo, strada aperta e rarità.</p></li><li><b>Condizioni</b><p>Neve, ghiaia, chiusure: le segnala chi è appena passato.</p></li><li><b>Campionato</b><p>Classifica di stagione, regione per regione. Contano i passi, mai la velocità.</p></li><li><b>Territori</b><p>Le zone che hai già esplorato.</p></li><li><b>Roadbook</b><p>Un viaggio di più giorni, tappa per tappa.</p></li><li><b>Aiuto vicino</b><p>Benzinai e officine intorno a ogni passo.</p></li></ul></details><details><summary><span>Garage</span><i>8</i></summary><ul><li><b>La foto della tua moto</b><p>Ogni moto ne ha una: la scatti o la scegli. Sta nel garage e sul tuo profilo.</p></li><li><b>Più moto</b><p>21 marche e 192 modelli, o la tua special. Chilometri separati per ognuna.</p></li><li><b>Autonomia</b><p>Quanta strada resta, con un avviso sotto i 40 km.</p></li><li><b>Manutenzione</b><p>La data prevista dal tuo uso reale, non solo dal calendario.</p></li><li><b>Scadenze</b><p>Sette tipi, con promemoria prima e il giorno stesso.</p></li><li><b>Statistiche</b><p>Mesi, giorni, quote, record e settimane di fila.</p></li><li><b>Numero di gara</b><p>Il tuo numero sulla tabella, sul profilo.</p></li><li><b>Cinque temi</b><p>Alpino, Corsa, Bosco, Tramonto e Asfalto: cambiano i colori di tutta l’app.</p></li></ul></details><details><summary><span>Sicurezza</span><i>5</i></summary><ul><li><b>Rilevamento caduta</b><p>Dopo un urto forte e uno stop, 30 secondi per dire che stai bene.</p></li><li><b>Segui il mio giro</b><p>Un link con la tua posizione, per chi ti aspetta.</p></li><li><b>Orario di rientro</b><p>Se non confermi, l’app avvisa chi hai scelto con l’ultima posizione.</p></li><li><b>SOS vicino</b><p>Chiedi aiuto ai motociclisti entro 30 km e a chi sta per passare di lì.</p></li><li><b>Pericoli sulla strada</b><p>Ghiaia, olio, animali: li segnali e li vedi sulla mappa.</p></li></ul></details><details><summary><span>Privacy</span><i>5</i></summary><ul><li><b>Area, non punto</b><p>Da 1 a 20 km, spostata di proposito.</p></li><li><b>Chi può vederti</b><p>Tutti, solo amici, contatti scelti o nessuno.</p></li><li><b>Casa al sicuro</b><p>Dai giri condivisi togliamo l’inizio e la fine.</p></li><li><b>Blocca e segnala</b><p>Su profili, giri, percorsi, club e messaggi.</p></li><li><b>I tuoi dati</b><p>Li scarichi quando vuoi. Elimini l’account dall’app.</p></li></ul></details></div></div></section>
+<section class="flat" data-print="neve" id="domande"><div class="w ask4"><h2>Prima che tu lo chieda.</h2><div class="list"><details><summary>Quanto costa?</summary><p>Niente. Nessun abbonamento, nessun acquisto, nessuna pubblicità.</p></details><details><summary>Su quali telefoni funziona?</summary><p>iPhone con iOS 16 o successivo, telefoni con Android 8 o successivo. Le schermate sono le stesse, in sei lingue.</p></details><details><summary>Posso provarla senza registrarmi?</summary><p>Sì, con l’account demo: motociclisti, giri e chat finti, segnati come esempio.</p></details><details><summary>Gli altri vedono dove abito?</summary><p>No. Mostri una zona spostata di proposito, non un punto, e dai giri condivisi togliamo l’inizio e la fine. Puoi anche restare invisibile.</p></details><details><summary>Usa l’intelligenza artificiale?</summary><p>No. I consigli sono calcoli su strade, meteo e luce, e le frasi le hanno scritte delle persone.</p></details><details><summary>Ci sono classifiche?</summary><p>Mai di velocità. Contano i passi, le strade nuove e gli incontri.</p></details></div></div></section>
 
-<section id="domande"><div class="w col"><h2>Prima che tu lo chieda.</h2><div class="list"><details><summary>Quanto costa?</summary><p>Niente. Non ci sono abbonamenti, acquisti nell’app o pubblicità.</p></details><details><summary>Su quali telefoni funziona?</summary><p>iPhone con iOS 16 o successivo e telefoni Android 8 o successivi. Le schermate sono le stesse.</p></details><details><summary>Posso provarla senza registrarmi?</summary><p>Sì. «Prova con l’account demo» apre l’app piena di esempi: motociclisti, giri, chat e passi finti, segnati come esempio.</p></details><details><summary>Gli altri vedono dove abito?</summary><p>No. Agli altri mostri un’area, non un punto, e dai giri condivisi togliamo l’inizio e la fine. Puoi anche restare invisibile.</p></details><details><summary>Usa l’intelligenza artificiale?</summary><p>No. I consigli sono calcoli semplici su distanze, meteo e passi che ti mancano.</p></details><details><summary>Se cado chiama il 112?</summary><p>No. L’app mostra l’allarme a chi segue il tuo giro e prepara un SMS con la posizione. Per un’emergenza chiama sempre il 112.</p></details></div></div></section>
+<section class="leg end" data-print="tramonto" data-leg="7" id="scarica"><div class="pane"><div class="voice"><h2>Il prossimo saluto è tuo.</h2><p class="lead">Gratis, senza pubblicità. Per dare un’occhiata prima, entra con l’account demo.</p><div class="stores" data-stores></div></div></div></section>
 </main>
-
-<section class="end" id="scarica"><img src="assets/art.webp" alt="" width="1672" height="941" loading="lazy" decoding="async"><div class="w"><h2>Il prossimo saluto è tuo.</h2><p class="lead">Gratis, senza pubblicità. Se vuoi prima dare un’occhiata, entra con l’account demo.</p><div class="stores" data-stores></div></div></section>
-<footer><div class="w"><nav aria-label="Informazioni"><a href="passi/">Gli 81 passi</a><a href="privacy.html">Privacy</a><a href="terms.html">Termini</a><a href="supporto.html">Supporto</a><a href="sicurezza-minori.html">Sicurezza dei minori</a></nav><p>© 2026 Rider Wave. Per maggiorenni. Rispetta il Codice della Strada e non usare il telefono mentre guidi. Strada dello Stelvio © OpenStreetMap, rilievo da Terrain Tiles.</p></div></footer>
+<!--note:© 2026 Rider Wave. Per maggiorenni. Rispetta il Codice della Strada e non usare il telefono mentre guidi. Passi e strade © OpenStreetMap, coste Natural Earth.-->
+<!--foot--><footer><nav class="menu" aria-label="Altre pagine"><a href="passi/">Posso passare?</a><a href="strada.html">Che strada è?</a><a href="curve.html">L’atlante delle curve</a><a href="onda.html">L’Onda</a><a href="luce.html">La luce</a></nav><nav aria-label="Informazioni"><a href="privacy.html">Privacy</a><a href="terms.html">Termini</a><a href="supporto.html">Supporto</a><a href="sicurezza-minori.html">Sicurezza dei minori</a></nav><nav class="langs" aria-label="Lingua"><a href="./?l=it" hreflang="it" lang="it" aria-current="true">Italiano</a><a href="en/" hreflang="en" lang="en">English</a><a href="de/" hreflang="de" lang="de">Deutsch</a><a href="fr/" hreflang="fr" lang="fr">Français</a><a href="es/" hreflang="es" lang="es">Español</a><a href="nl/" hreflang="nl" lang="nl">Nederlands</a></nav><p>© 2026 Rider Wave. Per maggiorenni. Rispetta il Codice della Strada e non usare il telefono mentre guidi. Passi e strade © OpenStreetMap, coste Natural Earth.</p></footer><!--/foot-->
 </div>
-<div id="app" hidden></div>
-<script>
-// Public (publishable) key: these two functions only answer to whoever holds the code or link.
-const URL_ = "https://wdqnzinieupecggoapep.supabase.co/rest/v1/rpc/";
-const KEY = "sb_publishable_zT_NBQNflV5BSJbB7kZF7w_C-N-F41W";
-// Store links (both live since 2026-12-25). Empty = the buttons read "In arrivo".
-const APP_STORE = "https://apps.apple.com/app/id6841178946";
-const PLAY_STORE = "https://play.google.com/store/apps/details?id=app.duedita.mobile";
-const q = new URLSearchParams(location.search);
-const app = document.getElementById("app");
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const rpc = (fn, body) => fetch(URL_ + fn, { method:"POST", headers:{ apikey:KEY, "Content-Type":"application/json" }, body:JSON.stringify(body) }).then(r => r.json());
-const when = d => new Date(d).toLocaleString("it-IT", { weekday:"long", day:"numeric", month:"long", hour:"2-digit", minute:"2-digit" });
-const storeLine = `${APP_STORE ? `<a class="btn ghost" href="${APP_STORE}">Scarica per iPhone</a>` : ""}${PLAY_STORE ? `<a class="btn ghost" href="${PLAY_STORE}">Scarica per Android</a>` : ""}${!APP_STORE && !PLAY_STORE ? `<p class="k">L’app arriva presto su App Store e Google Play.</p>` : ""}`;
-
-const NAME = "Rider Wave";
-const day = d => new Date(d).toLocaleTimeString("it-IT", { hour:"2-digit", minute:"2-digit" });
-const stamp = d => new Date(d).toISOString().replace(/[-:]|\.\d+/g, "");
-const ics = s => String(s ?? "").replace(/\\/g, "\\\\").replace(/[;,]/g, "\\$&").replace(/\r?\n/g, "\\n");
-function calendar(x, code) { // same file as the apps make
-  const end = x.ends_at ?? new Date(new Date(x.starts_at).getTime() + 4 * 3600e3), url = location.origin + location.pathname + "?u=" + code;
-  const l = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Rider Wave//IT", "BEGIN:VEVENT", `UID:${code}@riderwave`, `DTSTAMP:${stamp(Date.now())}`, `DTSTART:${stamp(x.starts_at)}`, `DTEND:${stamp(end)}`,
-    `SUMMARY:${ics(x.title)}`, `LOCATION:${ics(x.meet_name)}`, `DESCRIPTION:${ics([x.note, url].filter(Boolean).join("\n"))}`, `URL:${url}`, "END:VEVENT", "END:VCALENDAR"];
-  return URL.createObjectURL(new Blob([l.join("\r\n") + "\r\n"], { type:"text/calendar" }));
-}
-
-// duedita:// and not riderwave://: apps up to 1.1.1 know only this one, the newer ones both. Change it when app_release closes 1.1.1.
-async function invite(code) {
-  const x = await rpc("invite_preview", { p_code: code });
-  if (!x || x.code) { app.innerHTML = `<a class="back" href="./">← ${NAME}</a><h1>Invito non valido</h1><p class="k">Il codice non esiste più.</p>`; return; }
-  if (x.kind === "rider") { app.innerHTML = `<a class="back" href="./">← ${NAME}</a><p class="k">Un invito per te</p><h1>${esc(x.title)} ti aspetta in sella</h1><p>Su ${NAME} trovi già il suo saluto. Se lo ricambi siete amici, e potete organizzare il prossimo giro.</p>
-    <div class="panel"><p class="k">Codice amico</p><div class="code">${esc(code.toUpperCase())}</div><a class="btn" href="riderwave://a/${encodeURIComponent(code)}">Apri nell’app</a>${storeLine}</div>
-    <p class="k">Prima volta? Scarica l’app, crea l’account, poi riapri questo link o inserisci il codice in “Ho un codice”, nella schermata Oggi.</p>`; return; }
-  const ride = x.kind === "ride";
-  const what = !ride ? "Motoclub" : x.type === "flash" ? "Giro al volo" : x.type === "event" ? "Evento" : "Uscita in moto";
-  const full = ride && x.max_riders && x.members >= x.max_riders;
-  app.innerHTML = `
-    <a class="back" href="./">← ${NAME}</a>
-    <p class="k">${what} su ${NAME}</p>
-    <h1>${esc(x.title)}</h1>
-    ${ride ? `<p>${esc(when(x.starts_at))}${x.ends_at ? "<br>Fino a " + esc(when(x.ends_at)) : ""}<br>Ritrovo: ${esc(x.meet_name)}${x.route_name ? "<br>Percorso: " + esc(x.route_name) : ""}</p>
-           ${x.note ? `<p>${esc(x.note)}</p>` : ""}<p class="k">Organizza ${esc(x.owner_name)} · ${x.members} ${x.members == 1 ? "partecipante" : "partecipanti"}${full ? " · al completo" : ""}</p>`
-           : `<p class="k">${esc(x.city || "")} · ${x.members} iscritti</p>`}
-    ${x.expired ? `<p><b>Questo invito è scaduto.</b></p>` : `<div class="panel"><p class="k">Codice ${ride ? "uscita" : "club"}</p><div class="code">${esc(code.toUpperCase())}</div>
-      <a class="btn" href="duedita://${ride ? "u" : "c"}/${encodeURIComponent(code)}">Apri nell’app</a>
-      ${ride ? `<a class="btn ghost" id="cal" download="uscita.ics">Aggiungi al calendario</a>` : ""}
-      ${storeLine}</div>`}
-    <p class="k">Non hai l’app? Scaricala qui sopra, poi nella schermata Oggi tocca “Ho un codice” e inserisci quello qui sopra.</p>`;
-  const cal = document.getElementById("cal");
-  if (cal) cal.href = calendar(x, code.toUpperCase());
-}
-
-async function live(token) {
-  const x = await rpc("live_view", { p_token: token });
-  if (!x || x.code) { app.innerHTML = `<h1>Condivisione finita</h1><p class="k">Il giro è terminato o il link è scaduto.</p>`; return; }
-  if (x.arrived_at && !x.emergency) { app.innerHTML = `<p class="k">${NAME}</p><h1>${esc(x.name)} è arrivato</h1><p>Ha confermato alle ${esc(day(x.arrived_at))} che va tutto bene.</p>`; return; }
-  const has = x.lat != null, d = 0.01, age = x.age_s ?? null;
-  const fresh = age == null ? "" : age < 90 ? "posizione aggiornata adesso" : age < 3600 ? `posizione di ${Math.round(age / 60)} minuti fa` : `posizione delle ${day(x.at)}`;
-  app.innerHTML = `
-    ${x.emergency ? `<div class="sosbox">Possibile caduta rilevata. ${esc(x.name)} non ha risposto all’avviso. Prova a chiamare; se non risponde chiama il 112 e indica la posizione qui sotto.</div>` : ""}
-    ${x.late && !x.emergency ? `<div class="sosbox">${esc(x.name)} non ha confermato il rientro${x.due_at ? " previsto alle " + esc(day(x.due_at)) : ""}. Spesso è solo un telefono scarico: prova a chiamare. Se temi un incidente, 112.</div>` : ""}
-    <p class="k">Posizione condivisa da</p><h1>${esc(x.name)}</h1>
-    <p class="k">${x.active ? "In giro adesso" : "Condivisione terminata"}${fresh ? " · " + esc(fresh) : ""}${x.kmh != null && x.active && age < 90 ? " · " + Math.round(x.kmh) + " km/h" : ""}</p>
-    ${x.active && age > 600 ? `<p>Da un po’ non arrivano aggiornamenti: di solito è una zona senza segnale.</p>` : ""}
-    ${x.due_at && !x.late && x.active ? `<p>Rientro previsto alle ${esc(day(x.due_at))}.</p>` : ""}
-    ${has ? `<iframe src="https://www.openstreetmap.org/export/embed.html?bbox=${x.lon-d},${x.lat-d},${x.lon+d},${x.lat+d}&marker=${x.lat},${x.lon}" title="Mappa"></iframe>
-      <a class="btn" href="https://maps.apple.com/?q=${x.lat},${x.lon}">Apri in Mappe</a>
-      <a class="btn ghost" href="https://www.google.com/maps?q=${x.lat},${x.lon}">Apri in Google Maps</a>` : `<p>In attesa della prima posizione…</p>`}
-    <p class="k">La pagina si aggiorna da sola ogni 30 secondi${x.active ? `. Il link vale fino alle ${esc(day(x.expires_at))}` : ""}.</p>`;
-}
-
-
-const code = q.get("u") || q.get("c") || q.get("a"), token = q.get("l");
-if (token || code) {
-  document.getElementById("landing").hidden = true;
-  app.hidden = false;
-  if (token) { live(token); setInterval(() => live(token), 30000); } else invite(code);
-} else {
-  const $ = id => document.getElementById(id), still = matchMedia("(prefers-reduced-motion:reduce)").matches;
-  const apple = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.9-.8-3.1-.8-1.6 0-3.1.9-3.9 2.3-1.7 2.9-.4 7.2 1.2 9.6.8 1.2 1.8 2.5 3.1 2.4 1.2 0 1.7-.8 3.2-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.3.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.6-1-2.6-3.6zM14.1 5.7c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>`;
-  const play = `<svg viewBox="0 0 24 24"><path fill="#00a7d6" d="M3.6 2.2c-.3.3-.4.7-.4 1.3v17c0 .6.1 1 .4 1.3l.1.1 9.5-9.5v-.2L3.7 2.1z"/><path fill="#f2b600" d="m16.4 15.3-3.2-3.2v-.2l3.2-3.2.1.1 3.8 2.2c1.1.6 1.1 1.6 0 2.2l-3.8 2.1z"/><path fill="#ff3a44" d="m16.5 15.2-3.3-3.3-9.6 9.6c.4.4 1 .4 1.6.1l11.3-6.4"/><path fill="#00c462" d="M16.5 8.7 5.2 2.3c-.6-.3-1.2-.3-1.6.1l9.6 9.6z"/></svg>`;
-  // On a phone only its own store: one button, no choice to make.
-  const ua = navigator.userAgent, mine = /iPhone|iPad|iPod/.test(ua) ? "a" : /Android/.test(ua) ? "g" : "";
-  const A = `<a class="store" href="${APP_STORE}">${apple}<span><small>Scarica su</small><strong>App Store</strong></span></a>`, G = `<a class="store" href="${PLAY_STORE}">${play}<span><small>Disponibile su</small><strong>Google Play</strong></span></a>`;
-  document.querySelectorAll("[data-stores]").forEach(el => el.innerHTML = mine == "a" ? A : mine == "g" ? G : A + G);
-  if (mine) $("get").href = mine == "a" ? APP_STORE : PLAY_STORE;
-  // Totals only: a visit, a tap on a store. No cookie, nothing saved, no user; not counted for who asks not to be tracked, nor for tests and bots. Invites and live pages never get here.
-  const hit = n => { if (navigator.globalPrivacyControl || navigator.webdriver || /Headless|bot|crawl|spider/i.test(navigator.userAgent) || location.hostname != "riderwave.vercel.app") return; fetch(URL_ + "count_event", { method: "POST", keepalive: true, headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify({ p_name: n }) }).catch(() => {}); };
-  hit("web_visit"); addEventListener("click", e => { const h = e.target.closest?.("a")?.href; if (h == APP_STORE) hit("web_ios"); else if (h == PLAY_STORE) hit("web_android"); });
-
-  const bar = () => document.querySelector("header").classList.toggle("on", scrollY > 8); addEventListener("scroll", bar, { passive: true }); bar();
-
-  // Contour lines: closed wavy rings around a few peaks (no real place).
-  const rings = (cx, cy, n, step, seed) => Array.from({ length: n }, (_, k) => { let d = ""; for (let a = 0; a <= 72; a++) { const t = a / 72 * 6.2832, r = (k + 1) * step * (1 + .16 * Math.sin(3 * t + seed) + .09 * Math.sin(5 * t + seed * 2 + k * .12)); d += (a ? "L" : "M") + (cx + r * 1.25 * Math.cos(t)).toFixed(1) + " " + (cy + r * Math.sin(t)).toFixed(1); } return `<path d="${d}Z"/>`; }).join("");
-
-  // Cover: two lights on the real bends of the Stelvio, one up and one down. When they pass each other, two fingers.
-  { const D = [1954,1684,37.2,1943,1665,36.4,1929,1638,35.3,1921,1604,34.1,1916,1568,32.8,1912,1539,31.8,1899,1509,30.7,1891,1493,30.1,1883,1478,29.5,1870,1454,28.5,1858,1432,27.6,1847,1410,26.7,1836,1390,25.9,1824,1368,25,1815,1349,24.3,1807,1330,23.7,1801,1314,23.1,1796,1298,22.5,1786,1281,22,1772,1272,21.6,1759,1266,21.4,1740,1257,20.9,1728,1251,20.7,1716,1244,20.5,1705,1238,20.2,1693,1231,20,1682,1224,19.8,1671,1217,19.5,1659,1209,19.3,1648,1201,19.1,1637,1194,18.8,1626,1187,18.6,1615,1180,18.4,1603,1173,18.1,1587,1165,17.8,1577,1160,17.6,1566,1154,17.3,1557,1149,17,1548,1144,16.8,1535,1138,16.5,1529,1129,16.3,1543,1122,16.3,1556,1121,16.5,1570,1123,16.8,1587,1125,17.2,1598,1127,17.4,1612,1129,17.6,1625,1130,17.8,1637,1132,18,1659,1135,18.3,1673,1136,18.5,1687,1137,18.7,1703,1132,18.8,1687,1117,18.4,1673,1113,18.1,1662,1110,17.9,1648,1106,17.7,1638,1103,17.5,1629,1099,17.3,1621,1094,17.1,1610,1087,16.8,1599,1080,16.4,1588,1073,16.1,1576,1065,15.7,1566,1059,15.5,1552,1053,15.2,1538,1047,15,1525,1041,14.7,1513,1036,14.5,1505,1033,14.3,1498,1029,14.2,1491,1025,14.2,1476,1021,14,1465,1019,13.9,1454,1016,13.8,1444,1014,13.7,1434,1012,13.6,1424,1009,13.5,1410,1007,13.4,1398,1004,13.3,1385,1001,13.2,1389,990,13,1407,990,13.2,1420,990,13.3,1437,990,13.4,1450,988,13.5,1462,988,13.6,1474,988,13.6,1486,987,13.7,1499,987,13.8,1511,986,13.8,1531,987,14,1541,987,14.1,1551,987,14.2,1563,987,14.4,1578,988,14.6,1589,989,14.8,1600,990,14.9,1609,991,15,1620,992,15.2,1631,992,15.3,1642,993,15.4,1652,994,15.5,1671,995,15.8,1684,995,16.1,1702,997,16.4,1713,998,16.6,1725,1000,16.7,1735,1001,16.9,1750,1003,17.2,1769,1006,17.6,1784,1007,17.8,1796,1003,17.9,1777,991,17.4,1762,984,17.1,1753,980,16.8,1736,973,16.4,1727,970,16.2,1719,966,16,1701,958,15.7,1692,953,15.5,1684,949,15.3,1675,944,15.2,1664,939,15,1657,931,14.8,1645,920,14.3,1638,913,14.1,1616,905,13.9,1608,903,13.8,1598,898,13.7,1588,896,13.5,1572,892,13.3,1565,890,13.2,1555,889,13.1,1544,888,13,1533,887,12.9,1522,887,12.9,1511,887,12.8,1500,888,12.7,1489,889,12.6,1474,890,12.5,1459,891,12.4,1449,893,12.3,1440,894,12.3,1430,896,12.2,1417,897,12.2,1403,899,12.2,1394,900,12.1,1384,901,12.1,1376,902,12,1359,904,11.9,1351,904,11.9,1342,904,11.8,1333,903,11.7,1323,902,11.7,1331,892,11.6,1340,890,11.7,1347,888,11.7,1365,886,11.8,1374,884,11.8,1387,882,11.9,1399,879,11.9,1411,876,11.9,1423,873,12,1435,870,12,1452,866,12,1468,863,12.1,1480,859,12.1,1487,855,12.2,1499,852,12.2,1513,848,12.3,1528,845,12.3,1541,842,12.4,1561,839,12.5,1579,836,12.6,1590,833,12.6,1601,831,12.7,1613,827,12.8,1620,825,12.8,1628,823,12.9,1638,822,12.9,1651,820,13,1659,819,13.1,1672,818,13.2,1685,817,13.3,1697,816,13.5,1712,815,13.7,1722,815,13.8,1734,814,13.9,1746,813,14.1,1755,812,14.2,1768,808,14.4,1770,800,14.2,1759,800,14.1,1745,800,13.9,1736,800,13.7,1722,800,13.5,1713,800,13.4,1704,799,13.3,1695,798,13.2,1685,798,13,1676,797,12.9,1668,796,12.8,1653,795,12.7,1646,794,12.6,1636,793,12.5,1629,791,12.4,1616,789,12.2,1599,790,12.1,1588,791,12,1577,793,12,1559,796,11.9,1547,797,11.9,1535,799,11.8,1523,800,11.8,1511,802,11.7,1500,803,11.7,1489,804,11.6,1481,805,11.6,1474,805,11.6,1448,806,11.5,1439,805,11.4,1430,805,11.3,1421,804,11.3,1412,804,11.2,1401,802,11.2,1392,801,11.1,1384,800,11.1,1376,798,11,1368,797,11,1359,795,10.9,1350,793,10.8,1340,789,10.7,1329,784,10.6,1321,782,10.5,1315,780,10.5,1309,778,10.4,1302,776,10.4,1292,775,10.3,1289,768,10.2,1295,764,10.2,1304,763,10.2,1317,763,10.3,1326,762,10.4,1336,762,10.5,1345,762,10.5,1354,762,10.6,1363,762,10.6,1372,762,10.7,1381,761,10.7,1391,761,10.8,1400,760,10.8,1409,760,10.9,1418,759,10.9,1435,759,11,1446,758,11,1458,757,11.1,1469,756,11.1,1483,755,11.1,1494,753,11.2,1505,752,11.2,1517,751,11.3,1523,748,11.3,1528,743,11.3,1513,742,11.2,1503,742,11.2,1496,743,11.1,1479,744,11.1,1466,745,11,1453,745,10.9,1441,745,10.9,1434,744,10.8,1428,742,10.8,1419,739,10.7,1413,738,10.7,1407,736,10.6,1401,735,10.6,1395,733,10.5,1385,729,10.4,1373,727,10.3,1367,726,10.2,1358,726,10.1,1351,726,10,1345,726,10,1339,727,10,1328,729,9.9,1318,730,9.9,1322,725,9.8,1330,723,9.9,1338,721,9.9,1346,719,9.9,1352,717,9.9,1361,714,10,1369,711,10,1379,708,10.1,1386,708,10.1,1394,708,10.2,1402,708,10.3,1411,708,10.4,1417,709,10.4,1424,709,10.5,1433,709,10.5,1441,709,10.6,1447,710,10.7,1454,712,10.7,1460,709,10.7,1444,704,10.5,1438,702,10.5,1433,696,10.4,1425,694,10.3,1416,693,10.2,1408,690,10.1,1402,690,10,1392,693,10,1385,694,9.9,1374,696,9.9,1364,698,9.8,1355,700,9.8,1349,702,9.7,1338,706,9.6,1332,707,9.6,1324,708,9.5,1318,709,9.5,1311,709,9.4,1303,710,9.4,1296,710,9.4,1290,710,9.4,1283,710,9.4,1276,710,9.4,1259,709,9.4,1253,706,9.4,1259,705,9.3,1265,705,9.3,1276,704,9.3,1285,704,9.3,1293,703,9.3,1304,703,9.3,1312,702,9.3,1318,700,9.4,1323,696,9.4,1313,695,9.3,1302,696,9.3,1287,697,9.3,1276,697,9.3,1265,698,9.3,1259,698,9.2,1265,695,9.2,1271,694,9.2,1279,694,9.2,1287,692,9.2,1295,691,9.2,1304,690,9.2,1312,688,9.2,1331,684,9.2,1338,679,9.3,1343,675,9.3,1351,671,9.3,1358,668,9.4,1366,665,9.4,1374,660,9.5,1383,657,9.5,1392,654,9.5,1400,651,9.5,1408,648,9.6,1417,646,9.6,1425,643,9.6,1434,640,9.7,1451,637,9.7,1457,634,9.7,1465,633,9.8,1471,635,9.8,1479,637,9.9,1488,638,10,1494,639,10.1,1501,641,10.2,1507,642,10.2,1508,636,10.1,1500,632,10,1494,627,10,1486,626,9.8,1480,622,9.8,1473,619,9.7,1460,620,9.6,1452,622,9.6,1444,623,9.5,1436,624,9.5,1429,626,9.5,1421,627,9.4,1413,629,9.4,1405,630,9.3,1398,631,9.3,1391,632,9.3,1380,633,9.2,1373,634,9.1,1366,636,9.1,1357,639,9,1348,641,9,1340,643,9,1331,645,9,1323,647,9,1315,649,8.9,1304,650,8.9,1294,652,8.9,1285,653,8.8,1277,654,8.8,1269,654,8.8,1263,654,8.8,1255,654,8.7,1249,652,8.7,1243,648,8.7,1236,645,8.6,1229,643,8.6,1223,643,8.5,1217,643,8.4,1210,643,8.4,1204,642,8.3,1211,643,8.2,1220,644,8.1], P = Array.from({ length: D.length / 3 }, (_, i) => [D[3 * i], D[3 * i + 1], D[3 * i + 2]]), U = [0]; // x, y, width of the road there
-    for (let i = 1; i < P.length; i++) U.push(U[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]) / P[i][2]); // far away the same road takes fewer points
-    const L = U.at(-1), at = u => { u = Math.max(0, Math.min(L, u)); let a = 0, b = U.length - 1; while (b - a > 1) { const m = a + b >> 1; U[m] > u ? b = m : a = m; } const k = (u - U[a]) / (U[b] - U[a]); return [0, 1, 2].map(j => P[a][j] + (P[b][j] - P[a][j]) * k); };
-    $("road").innerHTML = P.slice(1).map((p, i) => `<path d="M${P[i][0]} ${P[i][1]}L${p[0]} ${p[1]}" stroke-width="${Math.max(4, p[2] * .62).toFixed(1)}"/>`).join("");
-    const N = 9, make = (g, c) => { g.innerHTML = Array.from({ length: N }, (_, i) => `<path fill="none" stroke="${c}" stroke-linecap="round" stroke-opacity="${((1 - i / N) ** 2 * .85).toFixed(2)}"/>`).join("") + `<circle fill="url(#glow)"/><circle fill="var(--text)"/>`; return [...g.children]; };
-    const A = make($("m0"), "var(--accent)"), B = make($("m1"), "var(--text)");
-    const put = (el, u, dir) => { const pts = Array.from({ length: N + 1 }, (_, i) => at(u - dir * i * 1.1)); for (let i = 0; i < N; i++) { const [x, y, w] = pts[i], q = pts[i + 1]; el[i].setAttribute("d", `M${x.toFixed(1)} ${y.toFixed(1)}L${q[0].toFixed(1)} ${q[1].toFixed(1)}`); el[i].setAttribute("stroke-width", (w * .5 * (1 - i / N * .6)).toFixed(1)); }
-      const [x, y, w] = pts[0]; [[N, 5], [N + 1, .42]].forEach(([i, k]) => { el[i].setAttribute("cx", x); el[i].setAttribute("cy", y); el[i].setAttribute("r", Math.max(k > 1 ? 34 : 5, w * k)); }); };
-    const meet = L * .34, hand = $("wave"); { const [x, y] = at(meet); hand.style.left = x / 22 + "%"; hand.style.top = y / 15 + "%"; }
-    const draw = s => { put(A, meet + s, 1); put(B, meet - s, -1); }; // s: how far from the meeting
-    if (still) { draw(-.8); hand.style.opacity = 1; }
-    else { let s = -L * .3, last = 0, on = false, done = false; const from = -L * .62, to = L * .62;
-      const loop = now => { if (!on) { last = 0; return; } const dt = last ? Math.min(50, now - last) : 0; last = now; s += dt / 1000 * L / 30 * (Math.abs(s) < 2.2 ? .3 : 1); // they slow down to salute
-        if (!done && s > -1.6) { done = true; hand.classList.remove("on"); void hand.getBoundingClientRect(); hand.classList.add("on"); } if (s > to) { s = from; done = false; } draw(s); requestAnimationFrame(loop); };
-      draw(s); new IntersectionObserver(([e]) => { const was = on; on = e.isIntersecting; if (on && !was) requestAnimationFrame(loop); }).observe(document.querySelector(".pass")); } }
-
-  // Map
-  const riders = [["Luca", "SYM Maxsym TL 508", "Cerco compagnia per un giro tranquillo."], ["Simone", "BMW R 1250 RT", "Giro lungo domattina presto."], ["Matteo", "Indian Chief Dark Horse", "Caffè al lago e ritorno."]];
-  const who = i => { const [a, b, c] = riders[i]; $("who").innerHTML = `<i>${a[0]}</i><strong>${a} <span class="ex">esempio</span></strong><span class="k">${b}</span><p>“${c}”</p>`; };
-  const one = (box, b) => box.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x == b));
-  document.querySelector(".map").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { one(e.currentTarget, b); who(+b.dataset.r); } }); who(0);
-
-  // Score
-  $("segs").innerHTML = "<i></i>".repeat(10);
-  const vote = i => { const [n, w, c] = [[9, "Giornata perfetta", "var(--accent)"], [6, "Con giudizio", "var(--signal)"], [2, "Oggi no", "var(--warn)"]][i], s = $("oggi").style; s.setProperty("--c", c); $("vote").textContent = n; $("word").textContent = w; [...$("segs").children].forEach((x, k) => x.classList.toggle("on", k < n)); };
-  $("sky").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { one($("sky"), b); vote([...$("sky").children].indexOf(b)); } }); vote(0);
-
-  // Passes: one climb, from the lowest of the 81 to the highest
-  { const S = [["Passo dello","Stelvio",2757],["Passo del","Foscagno",2291],["Passo","San Marco",1985],["Passo di","Crocedomini",1892],["Madonna del","Ghisallo",754],["Passo di","Valcava",1336],["Passo","Gardena",2121],["Passo","Campolongo",1875],["Passo","San Pellegrino",1918],["Passo di","Lavazè",1808],["Passo delle","Erbe",1987],["Passo di","Pennes",2211],["Passo","Giau",2236],["Passo","Tre Croci",1805],["Passo","Staulanza",1766],["Colle del","Gran San Bernardo",2469],["Colle del","Nivolet",2612],["Colle del","Moncenisio",2083],["Colle della","Lombarda",2350],["Passo del","Maloja",1815],["Passo del","Lucomagno",1914],["Passo della","Cisa",1041],["Passo di","Croce Arcana",1669],["Passo del","Giogo",882],["Campo","Imperatore",2130],["Passo del","Bracco",615],["Passo dei","Giovi",472],["Passo di","Gavia",2652],["Passo d’","Eira",2208],["Passo dell’","Aprica",1176],["Passo","Maniva",1664],["Colle di","Balisio",723],["Passo del","Penice",1149],["Passo","Sella",2244],["Passo","Fedaia",2057],["Passo di","Costalunga",1745],["Passo","Manghen",2047],["Passo","Furcia",1789],["Passo del","Rombo",2474],["Passo","Falzarego",2105],["Passo","Cimabanche",1530],["Monte","Grappa",1745],["Colle del","Piccolo San Bernardo",2188],["Colle delle","Finestre",2178],["Colle dell’","Agnello",2744],["Colle di","Tenda",1871],["Passo dello","Julier",2284],["Passo del","San Gottardo",2106],["Passo del","Cerreto",1261],["Passo della","Futa",903],["Passo del","Muraglione",907],["Passo","Lanciano",1306],["Passo del","Bocco",956],["Sicilia","Etna, Rifugio Sapienza",1910],["Passo del","Mortirolo",1852],["Passo dello","Spluga",2114],["Passo del","Vivione",1828],["Passo della","Presolana",1297],["Culmine","San Pietro",1258],["Passo del","Tonale",1883],["Passo","Pordoi",2239],["Passo","Rolle",1989],["Passo","Nigra",1688],["Passo","Vezzena",1402],["Passo del","Giovo",2094],["Passo del","Brennero",1370],["Passo","Valparola",2192],["Passo","Duran",1601],["Passo di","Monte Croce Carnico",1360],["Colle","San Carlo",1971],["Colle del","Sestriere",2035],["Colle della","Maddalena",1996],["Passo del","Bernina",2328],["Passo del","San Bernardino",2065],["Passo del","Sempione",2005],["Passo dell’","Abetone",1388],["Passo della","Raticosa",968],["Passo delle","Capannelle",1300],["Abruzzo","Blockhaus",2142],["Passo del","Turchino",532],["Portella","Mandrazzi",1125]].sort((a, b) => a[2] - b[2]), y = m => 100 - (m - 300) / 2500 * 92, x = i => (i + .5) / 81 * 1000, mine = new Set();
-    const line = "M0 " + y(S[0][2]) + S.map((s, i) => `L${x(i)} ${y(s[2])}`).join("") + "L1000 " + y(S[80][2]);
-    $("ridge").setAttribute("viewBox", "0 0 1000 100"); $("ridge").innerHTML = `<path d="${line}V100H0Z" fill="var(--panel2)"/><path d="M0 ${y(1000)}H1000M0 ${y(2000)}H1000" stroke="var(--line)"/><path d="${line}" fill="none" stroke="var(--muted)" stroke-width="2"/><path id="pd" stroke="var(--accent)" stroke-width="11" stroke-linecap="round"/><path id="pl" stroke="var(--text)" stroke-width="2"/><path id="pp" stroke="var(--text)" stroke-width="17" stroke-linecap="round"/>`;
-    const dot = i => `M${x(i)} ${y(S[i][2])}h.01`; let at = 80;
-    const show = () => { $("pd").setAttribute("d", [...mine].map(dot).join("")); $("pl").setAttribute("d", `M${x(at)} ${y(S[at][2])}V100`); $("pp").setAttribute("d", dot(at)); const [a, b, m] = S[at]; $("sign").innerHTML = `<small>${a}</small><b>${b}</b><span>${m} m</span>`; $("pass").setAttribute("aria-valuetext", `${a} ${b}, ${m} metri`); const h = mine.has(at); $("did").classList.toggle("on", h); $("did").setAttribute("aria-pressed", h); $("did").textContent = h ? "Fatto" : "L’ho fatto"; $("got").textContent = mine.size; };
-    $("pass").addEventListener("input", e => { at = +e.target.value; navigator.vibrate?.(4); show(); });
-    // The thumb of a range stops short of the edges: read the finger instead.
-    const drag = e => { if (e.pointerType == "mouse" && !e.buttons) return; const r = $("pass").getBoundingClientRect(), i = Math.max(0, Math.min(80, Math.floor((e.clientX - r.left) / r.width * 81))); if (i != at) { at = i; $("pass").value = i; show(); } };
-    $("pass").addEventListener("pointerdown", drag); $("pass").addEventListener("pointermove", drag); $("pass").addEventListener("change", e => { $("pass").value = at; });
-    $("did").addEventListener("click", () => { mine.has(at) ? mine.delete(at) : mine.add(at); navigator.vibrate?.(12); show(); }); show(); }
-
-  { const d = new Date(); d.setDate(d.getDate() + (7 - d.getDay())); $("dd").textContent = d.getDate(); $("mm").textContent = d.toLocaleDateString("it-IT", { month: "short" }); } // always next Sunday
-  $("rsvp").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; one($("rsvp"), b); const i = [...$("rsvp").children].indexOf(b); $("tk").classList.toggle("in", i == 0); $("num").textContent = i == 0 ? "7 partecipanti" : i == 1 ? "6 partecipanti, 1 forse" : "6 partecipanti"; });
-
-  const fio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); fio.unobserve(e.target); } }), { rootMargin: "0px 0px -38% 0px" });
-  [...$("fall").children].forEach(l => fio.observe(l));
-
-  const area = km => { const r = 16 + km * 8.2, dx = r * .46, dy = -r * .34; $("kmo").textContent = km + " km";
-    $("area").innerHTML = `<g fill="none" stroke="var(--accent)" stroke-opacity=".3" stroke-width="1.3">${rings(130, 110, 9, 24, 2)}${rings(450, 330, 10, 24, 5)}</g>
-      <circle cx="${280 + dx}" cy="${200 + dy}" r="${r}" fill="var(--accent)" fill-opacity=".2" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="7 7"/>
-      <circle cx="280" cy="200" r="15" fill="var(--text)" fill-opacity=".22"/><circle cx="280" cy="200" r="7" fill="var(--text)"/><text x="280" y="236" fill="var(--text)" font-size="20" font-weight="600" text-anchor="middle" font-family="Int,sans-serif">Tu</text>`; };
-  $("km").addEventListener("input", e => area(+e.target.value)); area(5);
-
-  // Themes: the same five palettes as the app (docs/design/tokens.json)
-  { const T = {"alpino":{"bg":"#06121E","panel":"#0D2030","panel2":"#142C41","text":"#F1F6FA","muted":"#94AABB","accent":"#2BB8E6","onAccent":"#03131E","d":"Alpino: Blu di quota"},"corsa":{"bg":"#0C0B0A","panel":"#171514","panel2":"#22201D","text":"#F0E9DE","muted":"#A1998F","accent":"#FF6124","onAccent":"#140D09","d":"Corsa: Arancio e inchiostro"},"bosco":{"bg":"#0A110C","panel":"#141E17","panel2":"#1D2A20","text":"#EFF3EA","muted":"#9BAA9C","accent":"#C6E04A","onAccent":"#11170A","d":"Bosco: Lime tra i pini"},"tramonto":{"bg":"#140E17","panel":"#211826","panel2":"#2E2235","text":"#F6EEF4","muted":"#AE9DB0","accent":"#FF8AB3","onAccent":"#1D0A13","d":"Tramonto: Rosa delle Dolomiti"},"asfalto":{"bg":"#0E0F11","panel":"#191B1E","panel2":"#24272B","text":"#F2F3F5","muted":"#9DA2A9","accent":"#E3E7EC","onAccent":"#101214","d":"Asfalto: Bianco su grafite"}};
-    $("tints").innerHTML = Object.entries(T).map(([k, p]) => `<button data-t="${k}" aria-pressed="${k == "alpino"}" style="--b:${p.panel};--t:${p.text};--a:${p.accent}"><span><strong>${p.d.split(":")[0]}</strong><br>${p.d.split(": ")[1]}</span><i></i></button>`).join("");
-    $("tints").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; one($("tints"), b); const p = T[b.dataset.t], s = document.documentElement.style; for (const k in p) if (k != "d") s.setProperty("--" + k, p[k]); document.querySelector("meta[name=theme-color]").content = p.bg; }); }
-}
-</script>
+<script src="assets/site.js"></script>
+<script>need(HTML.dataset.any == null ? "landing.js" : "link.js")</script>
 </body>
 </html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" data-flat>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rider Wave · The app for people who ride</title>
+<meta name="description" content="A road for the time you have, the passes open right now, who’s coming along, and a month of riding that becomes a magazine. Free, no ads, in six languages, for iPhone and Android.">
+<!--head-->
+<link rel="canonical" href="https://riderwave.vercel.app/en/">
+<link rel="alternate" hreflang="it" href="https://riderwave.vercel.app/"><link rel="alternate" hreflang="en" href="https://riderwave.vercel.app/en/"><link rel="alternate" hreflang="de" href="https://riderwave.vercel.app/de/"><link rel="alternate" hreflang="fr" href="https://riderwave.vercel.app/fr/"><link rel="alternate" hreflang="es" href="https://riderwave.vercel.app/es/"><link rel="alternate" hreflang="nl" href="https://riderwave.vercel.app/nl/"><link rel="alternate" hreflang="x-default" href="https://riderwave.vercel.app/en/">
+<meta property="og:title" content="Rider Wave · The app for people who ride"><meta property="og:description" content="A road for the time you have, the passes open right now, who’s coming along, and a month of riding that becomes a magazine. Free, no ads, in six languages, for iPhone and Android."><meta property="og:image" content="https://riderwave.vercel.app/assets/og.jpg"><meta property="og:type" content="website"><meta property="og:locale" content="en_GB"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#19a7e0"><link rel="icon" href="../assets/icon.png?3"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?3">
+<link rel="preload" href="../assets/fonts/segnale_largo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../assets/page.css"><link rel="stylesheet" href="../assets/stampe.css">
+<!--/head-->
+<link rel="stylesheet" href="../assets/viaggio.css"><script>delete document.documentElement.dataset.flat</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Rider Wave","operatingSystem":"iOS 16, Android 8","applicationCategory":"TravelApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"https://riderwave.vercel.app/","sameAs":["https://apps.apple.com/app/id6841178946","https://play.google.com/store/apps/details?id=app.duedita.mobile"]}</script>
+</head>
+<body class="home" data-print="alpino">
+<div id="landing">
+<canvas id="mondo" aria-hidden="true"></canvas>
+<!--top--><header class="top"><a class="lock" href="#top"><i></i><span translate="no">Rider Wave</span></a><nav class="ways" aria-label="Other pages"><a href="passi/">Can I ride it?</a><a href="strada.html">Which road is it?</a><a href="curve.html">The bend atlas</a><a href="onda.html">The Onda</a></nav><a class="get" href="#scarica">Get the app</a><details class="post"><summary aria-label="Menu"></summary><div><a class="go" href="passi/">Can I ride it?</a><a class="go" href="strada.html">Which road is it?</a><a class="go" href="curve.html">The bend atlas</a><a class="go" href="onda.html">The Onda</a><a class="go" href="luce.html">The light</a><a class="go" href="#scarica">Get the app</a></div></details></header><!--/top-->
+<main id="top">
+
+<section class="leg" data-print="alpino" data-leg="0" id="saluto">
+  <div class="stick first"><div class="pane"><div class="voice"><h1><span>Two fingers</span> <span>down.</span></h1></div>
+    <div class="low"><div class="board"><p>Rider Wave starts from that wave: a road for the time you have, a pass that’s open, someone to ride with.</p><div class="stores" data-stores></div></div></div></div></div>
+  <div class="stick second"><div class="pane"><div class="voice"><h2>It lasts a second. Then you find each other.</h2><p class="lead">If you both want it, the app tells you who you passed on the road. One wave each, and you’re friends.</p></div></div></div>
+</section>
+
+<section class="leg" data-print="mappa" data-leg="1" id="ore"><div class="pane"><div class="voice"><h2><span>I’ve got</span> <b id="time">two hours.</b></h2><p class="lead">A loop that starts at home and ends there: few main roads, plenty of bends, the stops already counted.</p></div>
+  <div class="low legend"><dl class="facts" id="facts" aria-live="polite"></dl><label class="dial"><span class="hide">How much time you have</span><input type="range" id="hours" min="0" max="4" step="1" value="1"><b id="disc" aria-hidden="true" translate="no">2</b></label><p class="k"><span class="ex">sample</span> <span>Five real loops, from Lecco.</span></p></div></div></section>
+
+<section class="leg" data-print="neve" data-leg="2" id="passo"><div class="pane"><div class="voice"><h2>Can I ride it?</h2><p class="lead">The answer comes from whoever runs the road, read again every hour. If it’s closed, the app tells you when it opens.</p></div>
+  <div class="low"><div class="board"><p class="told" id="told" aria-live="polite"><b id="word"><i class="lane"></i></b><span id="why">Asking the road.</span></p><div class="pick" id="which" role="group" aria-label="Choose a pass"></div></div><a class="go" href="passi/">All the passes, right now</a></div></div></section>
+
+<section class="leg over" data-print="bosco" data-leg="3" id="filo"><div class="pane"><div class="voice"><h2>Nobody gets left behind.</h2><p class="lead">A group is a thread, from first to last. When it stretches, the app says so in your helmet: who waits, and where.</p></div>
+  <div class="low"><div class="board line" id="thread"><p aria-live="polite">&nbsp;</p><i></i></div><p class="k"><span class="ex">sample</span></p></div></div></section>
+
+<section class="leg" data-print="corsa" data-leg="4" id="moto"><div class="pane"><div class="voice"><h2>Every part has a story.</h2><p class="lead">Fuel, services, tyres and due dates on a single line, with what every kilometre costs you.</p></div>
+  <ul class="parts" id="parts" aria-label="The life of the bike, an example"><li data-part="tank"><b>Fuel</b><span>18.4 km on a litre</span></li><li data-part="engine"><b>Oil and filters</b><span>in 640 km</span></li><li data-part="chain"><b>Chain</b><span>38 km in the rain: grease it</span></li><li data-part="front"><b>Tyres</b><span>8200 km, check the tread</span></li><li data-part="seat"><b>Insurance</b><span>due on 18 January</span></li></ul>
+  <div class="low"><p class="k"><span class="ex">sample</span></p></div></div></section>
+
+<section class="leg" data-print="notte" data-leg="5" id="sicurezza"><div class="pane"><div class="voice"><h2>If you fall and don’t answer, somebody knows.</h2><p class="lead">A hard knock, then stillness: the app asks if you’re OK. With no answer, whoever follows your ride sees where you are. And an SOS calls the riders nearby.</p></div>
+  <div class="low"><p class="k">Rider Wave does not replace the emergency services and may not detect every crash.</p></div></div></section>
+
+<section class="leg" data-print="notte" data-leg="6" id="mondo-passi"><div class="pane"><div class="voice"><h2><b class="n" translate="no"><!--many-->3,522<!--/many--></b> <span>passes. You choose the first.</span></h2><p class="lead">A pass is yours once you’ve really ridden it. And on the first Sunday of the month everybody rides, each on their own roads: that’s the Onda.</p></div>
+  <div class="low"><p class="next"><b class="n" id="dd" translate="no">&nbsp;</b><span><strong>The next Onda</strong><span class="k" id="mm">&nbsp;</span></span></p><button class="go" id="onda">Start the wave</button></div></div></section>
+
+<section class="foglio flat" data-print="tramonto" id="giornale"><div class="w"><div class="voice"><h2>Your month becomes a magazine.</h2><p class="lead">It puts itself together on your phone, with your rides and your photos. And every ride becomes a thirty-second film.</p><p class="k"><span class="ex">sample</span> <span>The pages and the film come from the app.</span></p></div>
+  <div class="issue" id="issue" role="group" aria-label="Five pages of an issue, and the film of a ride"><figure class="film"><video muted loop playsinline preload="none" poster="../assets/film.webp" width="432" height="768" aria-label="The film of a ride on the Stelvio, seen from above at night"></video></figure></div></div></section>
+
+<section class="flat book" data-print="mappa" id="roadbook"><div class="w"><div class="voice"><h2>Everything else, note by note.</h2><p class="lead">Like the roadbook of a rally: every line is something the app can do.</p></div>
+  <div class="roll"><i class="roller" aria-hidden="true"></i><ol id="notes">
+  <li class="ps">On your own</li>
+  <li data-t="Y"><b>When do I leave?</b><p>Rain and sun along the road, for every start in the next 36 hours.</p></li>
+  <li data-t="R"><b>The voice in your helmet</b><p>Turn by turn, even with the screen off. Leave the route and it finds another one.</p></li>
+  <li data-t="Q"><b>Blind ride</b><p>A loop with no name and no map. You discover it as you ride.</p></li>
+  <li data-t="H"><b>The co-driver</b><p>Reads the hairpins out loud, on nine famous roads.</p></li>
+  <li data-t="B"><b>Passport</b><p>A stamp for every country you ride into.</p></li>
+  <li data-t="T"><b>Local rules</b><p>What each country asks of a rider. There are 37, each with its source.</p></li>
+  <li class="ps">Together</li>
+  <li data-t="M"><b>Who’s coming?</b><p>Now, one day, a date: who’s free near you.</p></li>
+  <li data-t="O"><b>Fair meeting point</b><p>The café that costs everybody the same time.</p></li>
+  <li data-t="F"><b>Leave a mark</b><p>A few words on a pass, for whoever stops there after you.</p></li>
+  <li data-t="S"><b>The light</b><p>There’s only one in the whole app, and it goes from hand to hand.</p></li>
+  <li data-t="X"><b>A road as a gift</b><p>The drawing of one of your roads, for a stranger in another country. On Friday one comes back.</p></li>
+  <li data-t="D"><b>The passenger</b><p>Their phone, without the app, takes the photos and suggests the stops.</p></li>
+  <li data-t="L"><b>The sticker</b><p>A code on the bike: whoever scans it sends you a wave.</p></li>
+  <li data-t="M"><b>Motorcycle club</b><p>Rides, a chat with voice, polls, a public page.</p></li>
+  <li class="ps">The bike</li>
+  <li data-t="C"><b>What it really costs</b><p>Fuel, tyres and workshop, divided by the kilometres.</p></li>
+  <li data-t="U"><b>The service book travels</b><p>Receipts and services pass to whoever buys the bike, with a code.</p></li>
+  <li data-t="S"><b>Tap and go</b><p>The phone touches a tag on the bike, and the ride is ready.</p></li>
+  <li data-t="Q"><b>The sound</b><p>Ten seconds of your engine become the sound of your films.</p></li>
+  <li data-t="H"><b>Your roads</b><p>Every road you’ve ridden, on a map only you can see.</p></li>
+  <li class="ps">Safe</li>
+  <li data-t="D"><b>Follow my ride</b><p>A link for whoever is waiting at home. No app needed.</p></li>
+  <li data-t="U"><b>Back home by</b><p>If you’re not back by then, someone knows.</p></li>
+  <li data-t="C"><b>Black box</b><p>The last ninety seconds before a crash. They stay on your phone.</p></li>
+  <li data-t="O"><b>An area, never the spot</b><p>Others see roughly where you are, and only if you want. Your home never shows.</p></li>
+  </ol><i class="roller" aria-hidden="true"></i></div></div></section>
+
+<section class="flat vms" data-print="notte" id="lingue"><div class="w"><div class="voice"><h2>Speak the language of whoever you meet.</h2><p class="lead">Forty rider phrases, written by people. You tap yours, they read it in theirs.</p></div>
+  <div class="panel"><canvas id="led" aria-hidden="true"></canvas><p class="hide" id="speak" aria-live="polite" translate="no">Ci vediamo sulla strada.</p></div><div class="tongues" id="tongues" role="group" aria-label="Language of the phrase"></div><button class="go" id="more">Another phrase</button></div></section>
+
+<section class="flat" data-print="neve" id="domande"><div class="w ask4"><h2>Before you ask.</h2><div class="list"><details><summary>What does it cost?</summary><p>Nothing. No subscription, no purchases, no ads.</p></details><details><summary>Which phones does it work on?</summary><p>iPhones with iOS 16 or later, phones with Android 8 or later. Same screens, in six languages.</p></details><details><summary>Can I try it without signing up?</summary><p>Yes, with the demo account: made-up riders, rides and chats, all marked as examples.</p></details><details><summary>Can others see where I live?</summary><p>No. You show an area, shifted on purpose, not a point, and we cut the start and the end off shared rides. You can also stay invisible.</p></details><details><summary>Does it use artificial intelligence?</summary><p>No. The suggestions are calculations on roads, weather and light, and the phrases were written by people.</p></details><details><summary>Are there rankings?</summary><p>Never for speed. What counts is passes, new roads and people you meet.</p></details></div></div></section>
+
+<section class="leg end" data-print="tramonto" data-leg="7" id="scarica"><div class="pane"><div class="voice"><h2>The next wave is yours.</h2><p class="lead">Free, no ads. To have a look first, go in with the demo account.</p><div class="stores" data-stores></div></div></div></section>
+</main>
+<!--note:© 2026 Rider Wave. Per maggiorenni. Rispetta il Codice della Strada e non usare il telefono mentre guidi. Passi e strade © OpenStreetMap, coste Natural Earth.-->
+<!--foot--><footer><nav class="menu" aria-label="Other pages"><a href="passi/">Can I ride it?</a><a href="strada.html">Which road is it?</a><a href="curve.html">The bend atlas</a><a href="onda.html">The Onda</a><a href="luce.html">The light</a></nav><nav aria-label="About"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="supporto.html">Support</a><a href="sicurezza-minori.html">Child safety</a></nav><nav class="langs" aria-label="Language"><a href="../?l=it" hreflang="it" lang="it">Italiano</a><a href="../en/" hreflang="en" lang="en" aria-current="true">English</a><a href="../de/" hreflang="de" lang="de">Deutsch</a><a href="../fr/" hreflang="fr" lang="fr">Français</a><a href="../es/" hreflang="es" lang="es">Español</a><a href="../nl/" hreflang="nl" lang="nl">Nederlands</a></nav><p>© 2026 Rider Wave. For adults. Respect the traffic laws and don’t use your phone while riding. Passes and roads © OpenStreetMap, coastlines Natural Earth.</p></footer><!--/foot-->
+</div>
+<script src="../assets/site.js"></script>
+<script>need(HTML.dataset.any == null ? "landing.js" : "link.js")</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+// «La luce»: where it rests and the line of its journey. The map is ours (assets/paesi.json) and only the light makes it visible; a finger moves the lantern.
+// The server speaks only of places, a day late. Never write here that somebody has it, nor that it is free.
+ready.then(async () => {
+  hit("web_luce"); let l; const svg = $("night");
+  try { l = await rpc("light"); if (!l?.stops) throw 0; } catch { $("place").textContent = tr("Non la vedo."); $("since").textContent = tr("Controlla la connessione e ricarica."); return; }
+  const S = l.stops, at = S.at(-1), day = d => date(d + "T12:00", { day: "numeric", month: "long", year: "numeric" });
+  $("place").textContent = tr(l.place); $("since").textContent = [country(l.cc), tr("dal {0}", day(l.since))].filter(Boolean).join(", ");
+  if (S.length > 1) { $("trip").hidden = false; $("sum").textContent = l.countries == 1 ? tr("{0} in {1} posti, sempre nello stesso Paese.", km(l.km), S.length) : tr("{0} in {1} posti e {2} Paesi.", km(l.km), S.length, l.countries); $("stops").innerHTML = S.slice().reverse().slice(0, 40).map(s => `<li class="row">${oval(s.cc)}<span>${esc(tr(s.place))}</span><span class="k">${date(s.at + "T12:00", { day: "numeric", month: "short", year: "2-digit" })}</span></li>`).join(""); }
+  // The view: the last places, at least six degrees wide so that the countries can be recognised.
+  const k = Math.cos(at.lat * Math.PI / 180), X = o => o * k, Y = a => -a, near = S.slice(-8), w = svg.clientWidth || 390, h = svg.clientHeight || 600, xs = near.map(s => X(s.lon)), ys = near.map(s => Y(s.lat)), low = h * .3;
+  const span = Math.max(6.5, (Math.max(...xs) - Math.min(...xs)) * 1.5, (Math.max(...ys) - Math.min(...ys)) * 1.5 * w / (h - low)), u = span / w, cx = (Math.max(...xs) + Math.min(...xs)) / 2, cy = (Math.max(...ys) + Math.min(...ys)) / 2 + low * u / 2; const P = s => [(X(s.lon) - cx) / u + w / 2, (Y(s.lat) - cy) / u + h / 2], [ax, ay] = P(at), R = Math.max(w * .62, 250);
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  svg.innerHTML = `<defs><radialGradient id="beam"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="lit" maskUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}"><circle id="lamp" cx="${ax}" cy="${ay}" r="${R}" fill="url(#beam)"/></mask>
+    <radialGradient id="glow"><stop offset=".20" stop-color="#fac929"/><stop offset=".21" stop-color="#fac929" stop-opacity=".40"/><stop offset=".48" stop-color="#fac929" stop-opacity=".40"/><stop offset=".49" stop-color="#fac929" stop-opacity=".16"/><stop offset=".99" stop-color="#fac929" stop-opacity=".16"/><stop offset="1" stop-color="#fac929" stop-opacity="0"/></radialGradient></defs>
+    <g mask="url(#lit)"><g id="land" transform="translate(${w / 2 - cx / u} ${h / 2 - cy / u}) scale(${.06 * k / u} ${.06 / u})"></g></g>
+    <path id="way" d="M${S.map(s => P(s).map(v => v.toFixed(1)).join(" ")).join("L")}"/>${S.slice(0, -1).map(s => { const [x, y] = P(s); return `<circle class="was" cx="${x}" cy="${y}" r="3.5"/>`; }).join("")}
+    <g id="light"><circle class="ping" r="16"/><circle r="74" fill="url(#glow)"/><circle r="8" fill="#fff7e0"/></g>`;
+  const lamp = $("lamp"), light = $("light"), put = (x, y) => { lamp.setAttribute("cx", x); lamp.setAttribute("cy", y); }, rest = () => light.setAttribute("transform", `translate(${ax} ${ay})`);
+  rest(); fetch(A + "paesi.json").then(r => r.json()).then(c => { $("land").innerHTML = `<path d="${Object.values(c).join("")}"/>`; }).catch(() => {});
+  if (S.length > 1 && !still) { const way = $("way"), L = way.getTotalLength(), leg = Math.min(L, 900), t0 = performance.now(), step = n => { const t = Math.min(1, (n - t0) / 1800), q = t < .5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2, o = way.getPointAtLength(L - leg * (1 - q)); light.setAttribute("transform", `translate(${o.x} ${o.y})`); put(o.x, o.y); if (t < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
+  let back = 0; const move = e => { cancelAnimationFrame(back); const b = svg.getBoundingClientRect(); put((e.clientX - b.left) / b.width * w, (e.clientY - b.top) / b.height * h); }, home = () => { const x0 = +lamp.getAttribute("cx"), y0 = +lamp.getAttribute("cy"), t0 = performance.now(), step = n => { const t = still ? 1 : Math.min(1, (n - t0) / 600), q = 1 - (1 - t) ** 3; put(x0 + (ax - x0) * q, y0 + (ay - y0) * q); if (t < 1) back = requestAnimationFrame(step); }; step(t0); };
+  svg.addEventListener("pointermove", move); svg.addEventListener("pointerdown", move); for (const t of ["pointerup", "pointerleave", "pointercancel"]) svg.addEventListener(t, home);
+});

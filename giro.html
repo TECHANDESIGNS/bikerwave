@@ -1,22 +1,7 @@
 <!doctype html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#06121e">
-<title>Un giro su Rider Wave</title><meta property="og:title" content="Un giro in moto"><meta property="og:description" content="Il disegno della strada, i passi e le foto."><meta property="og:image" content="https://riderwave.vercel.app/assets/og.jpg"><link rel="icon" href="assets/icon.png?3"><link rel="stylesheet" href="assets/page.css"></head>
-<body><a class="home" href="./">Rider Wave</a><main id="m"><p class="lead">Un attimo…</p></main>
-<footer><a href="./">Che cos’è Rider Wave</a><a href="privacy.html">Privacy</a><p>I primi e gli ultimi 500 metri non ci sono, e la velocità non la mostriamo. Se qualcosa in questa pagina non va, scrivi a <a href="supporto.html" style="margin:0;min-height:0">supporto</a>.</p></footer>
-<script>
-const KEY = "sb_publishable_zT_NBQNflV5BSJbB7kZF7w_C-N-F41W", API = "https://wdqnzinieupecggoapep.supabase.co", t = new URLSearchParams(location.search).get("g") || "", m = document.getElementById("m");
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function road(p) { // drawn here and not on somebody's map: nobody else learns that this page was opened
-  if (!p || p.length < 2) return ""; const k = Math.cos(p[0][0] * Math.PI / 180), x = p.map(a => a[1] * k), y = p.map(a => -a[0]), l = Math.min(...x), u = Math.min(...y), w = Math.max(...x) - l, h = Math.max(...y) - u, s = Math.min(560 / Math.max(w, 1e-6), 380 / Math.max(h, 1e-6)), X = i => ((x[i] - l) * s + (640 - w * s) / 2).toFixed(1), Y = i => ((y[i] - u) * s + 40).toFixed(1), H = Math.round(h * s + 80);
-  return `<svg class="road" viewBox="0 0 640 ${H}" role="img" aria-label="Il disegno della strada"><path d="M${p.map((_, i) => X(i) + " " + Y(i)).join("L")}" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-}
-(async () => {
-  let x = null; try { const r = await fetch(API + "/rest/v1/rpc/shared_ride", { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify({ p_token: t }) }); if (!r.ok) throw 0; x = await r.json(); } catch { m.innerHTML = `<header><h1>Non riesco a caricare il giro</h1></header><p class="lead">Controlla la connessione e ricarica la pagina.</p>`; return; }
-  if (!x) { m.innerHTML = `<header><h1>Questa pagina non c’è più</h1></header><p class="lead">Chi l’aveva condivisa l’ha spenta, oppure il link è incompleto.</p>`; return; }
-  document.title = x.title + ", su Rider Wave"; const day = new Date(x.day + "T12:00:00").toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" }), mine = API + "/storage/v1/object/public/photos/";
-  m.innerHTML = `<header><p class="k">${esc(x.name)}, ${esc(day)}</p><h1>${esc(x.title)}</h1></header><div class="figs"><div><b>${esc(x.km)}</b><span class="k">chilometri${x.bike ? " con " + esc(x.bike) : ""}</span></div></div>${road(x.track)}
-    ${x.passes.length ? `<h2>${x.passes.length == 1 ? "Passo conquistato" : "Passi conquistati"}</h2><div class="signs">${x.passes.map(p => `<a class="sign" href="passi/${encodeURIComponent(p.id)}.html">${esc(p.name)}<small>${+p.altitude} m</small></a>`).join("")}</div>` : ""}
-    ${x.photos.some(u => u.startsWith(mine)) ? `<h2>Foto</h2><div class="photos">${x.photos.filter(u => u.startsWith(mine)).map(u => `<a href="${esc(u)}"><img src="${esc(u)}" alt="" loading="lazy"></a>`).join("")}</div>` : ""}
-    <h2>Il prossimo lo fate insieme?</h2><p class="lead">Rider Wave è gratis: registri i giri, collezioni i passi e trovi chi gira vicino a te.</p><div class="acts"><a class="btn on" href="./">Scopri l’app</a></div>`;
-})();
-</script></body></html>
+<html lang="it" data-any><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Un giro su Rider Wave</title><meta property="og:title" content="Un giro su Rider Wave"><meta property="og:description" content="Il disegno della strada, i passi e le foto."><meta property="og:image" content="https://riderwave.vercel.app/assets/og.jpg"><link rel="icon" href="assets/icon.png?3"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?3"><link rel="stylesheet" href="assets/page.css"><link rel="stylesheet" href="assets/stampe.css"></head>
+<body class="trip" data-print="alpino"><main><i class="lane"></i></main>
+<!-- One address for everybody: the language is chosen by site.js, the texts are in web/i18n. -->
+<script src="assets/site.js"></script><script src="assets/giro.js"></script>
+</body></html>
