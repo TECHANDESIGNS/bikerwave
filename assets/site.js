@@ -11,7 +11,9 @@ let T = {};   // Italian -> this language, only what the scripts say (made by to
 const plain = s => s.normalize("NFD").replace(/[\u0300-\u036f\u00ad]/g, "").replace(/ß/g, "ss").replace(/ø/gi, "o").replace(/ł/gi, "l").replace(/[’'().,·-]/g, " ").toLowerCase().trim();   // to search: no accents, no signs
 const quote = s => ({ de: `»${s}«`, fr: `«\u00a0${s}\u00a0»`, es: s.endsWith(".") ? `«${s.slice(0, -1)}».` : `«${s}»` })[lang] ?? `“${s}”`;
 const tr = (k, ...a) => (T[k] ?? k).replace(/\{(\d)\}/g, (_, i) => a[i] ?? "");
-const ready = lang == "it" ? Promise.resolve() : fetch(A + "t/" + lang + ".json").then(r => r.json()).then(x => { T = x; }).catch(() => {});
+// a file of assets/, once: the home page has already asked for some before this script was here (window.early). Not <link rel=preload>: Safari downloads those twice
+const take = f => { const p = window.early?.[f]; if (p) delete early[f]; return p ?? fetch(A + f); };
+const ready = lang == "it" ? Promise.resolve() : take("t/" + lang + ".json").then(r => r.json()).then(x => { T = x; }).catch(() => {});
 // A sentence the server writes in Italian, sometimes with numbers inside: "Chiuso di notte, dalle 18 alle 8."
 const said = s => { if (!s || T[s]) return T[s] ?? s ?? ""; for (const k in T) if (k.includes("{0}")) { const m = s.match(new RegExp("^" + k.replace(/[.*+?^$()|[\]\\]/g, "\\$&").replace(/\{\d\}/g, "([\\d.,:]+)") + "$")); if (m) return tr(k, ...m.slice(1)); } return s; };
 const here = p => HOME + (lang == "it" ? "" : lang + "/") + p;   // a page of the site in this language

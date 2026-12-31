@@ -10,7 +10,8 @@ ready.then(() => {
   let stage = null;   // the running world, when there is one
 
   // ── Two hours ── five real loops
-  fetch(A + "anelli.json").then(r => r.json()).then(L => { const say = [tr("un’ora."), tr("due ore."), tr("tre ore."), tr("quattro ore."), tr("cinque ore.")], h = $("hours");
+  const rings = take("anelli.json").then(r => r.json());
+  rings.then(L => { const say = [tr("un’ora."), tr("due ore."), tr("tre ore."), tr("quattro ore."), tr("cinque ore.")], h = $("hours");
     const show = () => { const i = +h.value, l = L[i], [d, u] = km(l.km).split(" "), [m, v] = metres(l.top).split(" "); state.hours = i; $("time").textContent = say[i]; $("disc").textContent = i + 1; h.parentNode.style.setProperty("--at", i / 4); h.setAttribute("aria-valuetext", say[i]);
       $("facts").innerHTML = [[d, u], [num(l.bends), tr("curve")], [m, tr("{0} in cima", v)]].map(([a, b]) => `<div><dd>${a}</dd><dt>${b}</dt></div>`).join("") + `<div class="by"><dt class="hide">${tr("Passa da")}</dt><span>${tr("passa da {0}", esc(tr(l.by)))}</span></div>`; };
     h.addEventListener("input", () => { show(); navigator.vibrate?.(6); }); show(); }).catch(() => {});
@@ -35,7 +36,7 @@ ready.then(() => {
   // ── The magazine ── real pages of the app, in the language of who reads
   { const box = $("issue"); box.insertAdjacentHTML("afterbegin", [1, 2, 3, 4, 5].map(i => `<figure style="--i:${i > 2 ? i : i - 1}"><button aria-label="${tr("Ingrandisci pagina {0}", i)}"><img src="${A}numero/${lang}-${i}.webp" width="560" height="792" alt="" loading="lazy" decoding="async"></button></figure>`).join(""));
     const close = () => box.querySelector(".near")?.classList.remove("near"); box.addEventListener("click", e => { const f = e.target.closest("figure:not(.film)"), was = f?.classList.contains("near"); close(); if (f && !was) { box.style.setProperty("--card-n", f.offsetWidth); f.classList.add("near"); } }); addEventListener("keydown", e => e.key == "Escape" && close());
-    const v = box.querySelector("video"); near(box, () => { if (!navigator.connection?.saveData) { v.src = A + "film.mp4"; v.preload = "auto"; } }); new IntersectionObserver(([x]) => x.isIntersecting && !still ? v.play()?.catch(() => {}) : v.pause(), { threshold: .3 }).observe(v); }
+    const v = box.querySelector("video"); near(box, () => { v.poster = A + "film.webp"; if (!navigator.connection?.saveData) { v.src = A + "film.mp4"; v.preload = "auto"; } }); new IntersectionObserver(([x]) => x.isIntersecting && !still ? v.play()?.catch(() => {}) : v.pause(), { threshold: .3 }).observe(v); }
 
   // ── The roadbook ── tulips: one comes from the dot, one goes with the arrow, the thin roads are the ones not to take
   { const T = { S: ["M50 88V20"], R: ["M50 88V50H80", "M50 50V16"], L: ["M50 88V50H20", "M50 50V16"], Y: ["M50 88V58L74 26", "M50 58L26 26"], T: ["M50 88V34H80", "M50 34H16"], X: ["M50 88V20", "M16 40H84M22 68L78 60"], H: ["M34 88V68H70V48H34V28H76"], U: ["M66 88V38A18 18 0 0 0 30 38V74"], O: ["M50 88V66A17 17 0 1 0 38 38L22 22", "M62 38L80 22M66 52H88"], Q: ["M50 88V72A25 25 0 1 1 74 50"], B: ["M50 88V20", "M14 52H86M14 60H86"], M: ["M50 88V20", "M50 62L20 40M50 50L80 28"], F: ["M50 88V54L28 26", "M50 54L72 30"], D: ["M50 88V60L70 44V18", "M50 60L30 44V18"], C: ["M50 88V66H26V40H50V18", "M50 66H82"] };
@@ -67,10 +68,10 @@ ready.then(() => {
     const r = roll.getBoundingClientRect(); if (r.top < H && r.bottom > 0) roll.style.setProperty("--turn", (-y * .8).toFixed(1) + "px"); const q = issue.getBoundingClientRect(); if (q.top < H && q.bottom > 0) issue.style.setProperty("--open", still ? 1 : (1 - (1 - part(H - q.top, H * .22, H * .86)) ** 3).toFixed(3)); return w; };
 
   const begin = async () => {
-    const canvas = $("mondo"); await need("stampe.js"); await need("manifesto.js"); const [L] = await Promise.all([fetch(A + "anelli.json").then(r => r.json()), need("regia.js"), document.fonts.load("60px Stretto")]);
-    const tall = () => part(1.25 - innerWidth / innerHeight, 0, .7), R = Manifesto.make(canvas); R.prints = PRINTS; let G = Regia(R, { loops: L, tall: tall(), tiny: innerWidth < 500 && innerHeight < 600 }), sharp = Math.min(devicePixelRatio || 1, 2), earth = 0;
+    const canvas = $("mondo"); // everything at once: the head of the page has already asked for these files (build.py, FIRST)
+    const [R, moto, L] = await Promise.all([need("manifesto.js").then(() => Manifesto.make(canvas)), take("moto.bin"), rings, need("stampe.js"), need("regia.js"), document.fonts.load("60px Stretto")]), tall = () => part(1.25 - innerWidth / innerHeight, 0, .7); R.prints = PRINTS; let G = Regia(R, { loops: L, tall: tall(), tiny: innerWidth < 500 && innerHeight < 600 }), sharp = Math.min(devicePixelRatio || 1, 2), earth = 0;
     const repaint = () => R.paint([tr("No."), tr("Sì."), tr("Dipende."), state.pass[0], metres(state.pass[1]), "?", "RIDER", "WAVE"].map((t, i) => i < 3 || i == 5 ? t.replace(".", "").toLocaleUpperCase(lang) : t), "Stretto");
-    const size = () => { const w = canvas.clientWidth, h = canvas.clientHeight; canvas.width = Math.round(w * sharp); canvas.height = Math.round(h * sharp); R.st.dot = Math.max(1, sharp * .8); }; let wide = innerWidth; size(); repaint(); await R.load(A + "moto.bin"); stage = { repaint }; R.st.s = G.state.start = 96;
+    const size = () => { const w = canvas.clientWidth, h = canvas.clientHeight; canvas.width = Math.round(w * sharp); canvas.height = Math.round(h * sharp); R.st.dot = Math.max(1, sharp * .8); }; let wide = innerWidth; size(); repaint(); await R.load(moto); await R.compile(); stage = { repaint }; R.st.s = G.state.start = 96;
     addEventListener("resize", () => { const turned = innerWidth != wide; wide = innerWidth; if (turned || Math.abs(canvas.clientHeight * sharp - canvas.height) > 2) { size(); if (turned) { const old = G.state; G = Regia(R, { loops: L, tall: tall(), tiny: innerWidth < 500 && innerHeight < 600 }); Object.assign(G.state, old); } } });
     canvas.addEventListener("webglcontextlost", flat);
 
@@ -89,7 +90,7 @@ ready.then(() => {
     addEventListener("touchstart", e => { if (e.touches.length == 2 && scrollY < H * .5) hello(); }, { passive: true });
 
     let y = scrollY, last = 0, slow = 0, count = 0, quiet = 0, before = "", shown = false;
-    const picture = (leg, p, e, dt) => { const s = G.state, t = tall(); Object.assign(s, { hours: state.hours, answer: state.answer, gate: state.gate, hello: state.hello, look: state.look }); if (state.spin) { s.spin += state.spin; state.spin = 0; } if (state.wave > 0) { state.wave += dt * 1.15; if (state.wave > 3.2) state.wave = 0; } s.wave = state.wave; if (leg > 3 && leg < 7 && !earth) { earth = 1; fetch(A + "mondo.json").then(r => r.json()).then(R.world).catch(() => {}); } G.play(leg, p, e, dt); state.hello = s.hello; if (leg == 3) thread(s.late); label(leg, p, t); if (!shown) { shown = true; canvas.style.background = "none"; HTML.dataset.live = ""; } };
+    const picture = (leg, p, e, dt) => { const s = G.state, t = tall(); Object.assign(s, { hours: state.hours, answer: state.answer, gate: state.gate, hello: state.hello, look: state.look }); if (state.spin) { s.spin += state.spin; state.spin = 0; } if (state.wave > 0) { state.wave += dt * 1.15; if (state.wave > 3.2) state.wave = 0; } s.wave = state.wave; if (leg > 3 && leg < 7 && !earth) { earth = 1; fetch(A + "mondo.json").then(r => r.json()).then(R.world).catch(() => {}); } G.play(leg, p, e, dt); state.hello = s.hello; if (leg == 3) thread(s.late); label(leg, p, t); if (!shown) { shown = true; canvas.style.background = "none"; HTML.dataset.live = ""; setTimeout(() => R.compile(true).catch(flat), 60); } };
     const loop = now => { requestAnimationFrame(loop); if (!stage || document.hidden) return; const dt = Math.min(.05, (now - last) / 1000 || .016), real = scrollY; y = Math.abs(real - y) > H * 2.4 ? real : y + (real - y) * (1 - Math.exp(-dt * 11)); if (Math.abs(real - y) < .4) y = real; words(real); const w = where(y); if (!w) { last = now; return; }
       quiet = y == real ? quiet + dt : 0; if (quiet > 6 && count++ % 2) return;   // when nobody moves, half the pictures are enough
       const gap = now - last; last = now; picture(...w, dt); if (quiet < 6 && gap < 200) { slow = slow * .94 + gap * .06; if (slow > 24 && sharp > .9 && now > 4000) { sharp *= .84; slow = 14; size(); } } };
