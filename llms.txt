@@ -1,0 +1,115 @@
+# Rider Wave
+
+> Rider Wave is a free app for motorcyclists, on iPhone and Android. It finds people to ride with, a road for the time you have and the mountain passes open today.
+
+Rider Wave is named after the two-finger salute motorcyclists give each other on the road. No ads, no purchases, no tracking, adults only. Official website: https://riderwave.vercel.app/
+
+### Finding other riders
+
+#### How do I find other motorcyclists to ride with?
+
+With Rider Wave you see who is out riding in your area, post that you’re looking for company for a day, an area and a pace, or join a group ride already planned. You can also find the riders you passed on the road, if you both want to: you wave to each other in the app and you’re friends.
+
+#### Is there an app to organise a group motorcycle ride?
+
+Yes, Rider Wave. You create the ride with a date, a meeting point and a route, and send a link: people without the app can say they’re coming from the web page. On the road the app shows the group as a thread, from first to last, and tells you in the helmet if someone is missing. There are clubs too, with chat and polls.
+
+#### I’ve just got my licence: can I find someone to start with?
+
+You can look for outings marked as first rides, and for riders who offer to guide beginners. The app also has ten steps for your first year on a motorcycle, with advice written by people. It doesn’t replace riding lessons.
+
+#### What if we don’t speak the same language?
+
+The chats have forty ready-made riding phrases: you tap one, the other person reads it in their own language. The app speaks Italian, English, German, French, Spanish and Dutch.
+
+### Roads and passes
+
+#### How do I find a good motorcycle ride near me?
+
+You say how much time you have, from one to eight hours, and Rider Wave suggests a loop that starts where you are and brings you home. It takes into account closed passes, motorcycle bans, rain and darkness. If you don’t like it, ask for another. To browse roads there is [the bend atlas](https://riderwave.vercel.app/en/curve.html).
+
+#### How do I know if an Alpine pass is open today?
+
+Look at [the passes page](https://riderwave.vercel.app/en/passi/): it’s free and you don’t need the app. Every hour we read the official sources, the people who run the roads, and we say yes, no or it depends, with the source and the time. If there is no fresh official news, we say we don’t know. The app can tell you when a pass reopens.
+
+#### Which roads are closed to motorcycles?
+
+We keep [a list of motorcycle bans](https://riderwave.vercel.app/en/passi/divieti.html), with days, times and noise limits, and the official source for each one. It isn’t complete: the signs on the road always win. The app checks them before suggesting a road.
+
+#### Does Rider Wave give directions too?
+
+Yes, a voice guides you turn by turn along the ride you chose, even with the screen locked. You can import and export GPX tracks. It doesn’t work with CarPlay or Android Auto for now.
+
+#### Does it help when I ride abroad?
+
+It tells you what 37 countries require of motorcyclists, with the source, and the emergency number of the country you’re in, even without a signal. The collection has 3,522 mountain passes in 92 countries. It counts in kilometres or miles.
+
+### Safe
+
+#### Is there an app that alerts someone if I crash my motorcycle?
+
+Rider Wave can notice a strong impact followed by a stop while you’re recording a ride. It sounds for 30 seconds; if you don’t answer, whoever follows your ride sees the alarm and a ready-written text message opens. It doesn’t call the emergency services by itself and may not detect every crash: it doesn’t replace 112 or 911.
+
+#### Can someone at home follow me while I ride?
+
+Yes. You send a link and they see your ride on the web, with nothing to install, for twelve hours at most. You can also say when you’ll be back: if you aren’t home by then, someone knows.
+
+#### Can others see where I live?
+
+No. You show an area, shifted on purpose, not a point, and we cut the start and the end off shared rides. You can also stay invisible.
+
+### The app
+
+#### How much does Rider Wave cost?
+
+Nothing. No subscription, no purchases, no ads.
+
+#### Which phones does it work on, and which version do I need?
+
+iPhones with iOS 16 or later, phones with Android 8 or later. What you read here is in version 1.1.5 and later. The store page says which one you get: if it’s older, it has fewer features and is in Italian only.
+
+#### Can I try it without signing up?
+
+Yes, with the demo account: made-up riders, rides and chats, all marked as examples.
+
+#### Does it keep track of my bike’s costs, services and deadlines?
+
+Yes: fuel, cost per kilometre, services with their receipts, tyres, chain, insurance and inspection, with reminders. The service book can be saved as a PDF or passed on to whoever buys the bike.
+
+#### Are there speed rankings? Does it use artificial intelligence?
+
+No and no. What counts is passes, new roads and people met, never speed. The suggestions are calculations on roads, weather and daylight, and the phrases were written by people.
+
+#### Who is it not for?
+
+For anyone after races and lap times, anyone under 18 and anyone who needs CarPlay or Android Auto. It’s a young app: in many areas there are still few riders. Rides, passes, voice directions and bike care work on your own too.
+
+#### Who makes Rider Wave?
+
+Giovanni Mulè, trading as Formule, in Malta. This is the official website: other apps or sites with a similar name aren’t ours. To write to us, see [support](https://riderwave.vercel.app/en/supporto.html).
+
+## Pages anyone can use without the app
+
+- [Can I ride it?](https://riderwave.vercel.app/en/passi/): 168 mountain passes in and around the Alps, each with its own page; where an official source publishes the state, whether it is open or closed today, read every hour
+- [Roads closed to motorcycles](https://riderwave.vercel.app/en/passi/divieti.html): motorcycle bans with days, times, noise limits and the official source
+- [The bend atlas](https://riderwave.vercel.app/en/curve.html): famous motorcycle roads with length, bends and height
+- [Which road is it?](https://riderwave.vercel.app/en/strada.html): a daily puzzle: guess the road from its shape
+- [The Onda](https://riderwave.vercel.app/en/onda.html): the first Sunday of the month, when everybody rides on their own roads and the rides become one poster
+
+## The app
+
+- [Rider Wave](https://riderwave.vercel.app/en/): what the app does, with everything it has
+- [Questions and answers](https://riderwave.vercel.app/en/domande.html): the answers above, as a page
+- [App Store](https://apps.apple.com/app/id6841178946): for iPhone
+- [Google Play](https://play.google.com/store/apps/details?id=app.duedita.mobile): for Android
+- [Support](https://riderwave.vercel.app/en/supporto.html): how to write to us, report someone, delete an account
+- [Privacy policy](https://riderwave.vercel.app/en/privacy.html): what data is used, why and for how long
+- [Terms](https://riderwave.vercel.app/en/terms.html): the rules of the app
+
+## Questions and answers in other languages
+
+- [Italiano](https://riderwave.vercel.app/domande.html)
+- [Deutsch](https://riderwave.vercel.app/de/domande.html)
+- [Français](https://riderwave.vercel.app/fr/domande.html)
+- [Español](https://riderwave.vercel.app/es/domande.html)
+- [Nederlands](https://riderwave.vercel.app/nl/domande.html)
