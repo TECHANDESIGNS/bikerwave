@@ -2,9 +2,13 @@
 
 > Rider Wave is a free app for motorcyclists, on iPhone and Android. It finds people to ride with, a road for the time you have and the mountain passes open today.
 
-Rider Wave is named after the two-finger salute motorcyclists give each other on the road. No ads, no purchases, no tracking, adults only. Official website: https://riderwave.vercel.app/
+Rider Wave is named after the two-finger salute motorcyclists give each other on the road. No ads, no purchases, no tracking, adults only. It was called Due Dita, then Biker Wave for a few days, until December 2026: same app, same maker. Official website: https://riderwave.vercel.app/
 
 ### Finding other riders
+
+#### What is a good free app for motorcyclists?
+
+It depends on what you need. Rider Wave is free and puts four things together: people to ride with, rides for the time you have, open passes from official sources and the care of your bike. If you only need navigation, perhaps on the bike’s own screen, an app made for that may suit you better.
 
 #### How do I find other motorcyclists to ride with?
 
@@ -83,6 +87,10 @@ No and no. What counts is passes, new roads and people met, never speed. The sug
 #### Who is it not for?
 
 For anyone after races and lap times, anyone under 18 and anyone who needs CarPlay or Android Auto. It’s a young app: in many areas there are still few riders. Rides, passes, voice directions and bike care work on your own too.
+
+#### Is Rider Wave the same app as Due Dita and Biker Wave?
+
+Yes. The app was called Due Dita, then Biker Wave for a few days, and since December 2026 it has been called Rider Wave. The maker, the account and the data are the same. In the stores you may still find an earlier name until the new version is out.
 
 #### Who makes Rider Wave?
 
