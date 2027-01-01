@@ -9,7 +9,7 @@ const FROM = { web_src_search: "Motori di ricerca", web_src_social: "Social", we
 const BORN = "2026-12-27", LATE = ["active_1", "active_7", "active_30", "web_visit", "web_ios", "web_android", "stores"];   // counted only from this day
 const GROUPS = [
   ["Analisi", { home: "Panoramica", live: "Dal vivo", grow: "Crescita", stay: "Ritorno", ride: "Attività", bike: "Moto e passi", use: "Schermate", site: "Sito", world: "Mondo", goal: "Obiettivi", paper: "Rapporto" }],
-  ["Operazioni", { people: "Motociclisti", reps: "Segnalazioni", news: "Avvisi", pass: "Passi", event: "Eventi", shop: "Store", door: "Porte" }],
+  ["Operazioni", { people: "Motociclisti", reps: "Segnalazioni", talk: "Problemi e idee", news: "Avvisi", pass: "Passi", event: "Eventi", shop: "Store", door: "Porte" }],
   ["Sistema", { ver: "Versioni", bell: "Allarmi", sys: "Server", diary: "Registro", safe: "Sicurezza" }]];
 const TABS = Object.assign({}, ...GROUPS.map(g => g[1])), TIMED = ["home", "grow", "ride", "bike", "use", "site", "world", "paper"];   // the pages that follow the period
 
@@ -27,7 +27,7 @@ function change(m, now, before) { if (vs == "none") return ""; if (!can(m)) retu
 const month = () => ({ p_from: add(today(), -29), p_to: today() }), these = () => ({ p_from: from, p_to: to });
 const NEED = {
   home: { alerts: ["admin_alerts"], goals: ["admin_goals"] }, live: { live: ["admin_live"] }, grow: { again: ["admin_return"] }, stay: { cohorts: ["admin_cohorts"] }, world: { world: ["admin_world", these] }, goal: { goals: ["admin_goals"] },
-  paper: { goals: ["admin_goals"], world: ["admin_world", these], store: ["admin_store"] }, reps: { history: ["admin_history"], terms: ["admin_terms"] }, news: { notices: ["admin_notices"], vers: ["admin_world", month] }, pass: { passes: ["admin_passes"] }, event: { events: ["admin_events"] },
+  paper: { goals: ["admin_goals"], world: ["admin_world", these], store: ["admin_store"] }, reps: { history: ["admin_history"], terms: ["admin_terms"] }, talk: { talk: ["admin_feedback"] }, news: { notices: ["admin_notices"], vers: ["admin_world", month] }, pass: { passes: ["admin_passes"] }, event: { events: ["admin_events"] },
   shop: { store: ["admin_store"] }, door: { doors: ["admin_doors"] }, ver: { vers: ["admin_world", month] }, bell: { alerts: ["admin_alerts"] }, sys: { live: ["admin_live"] }, diary: { log: ["admin_log"] }, people: {},
 };
 const soft = x => { if (x instanceof Stop || /mfa/.test(x.message)) throw x; return null; };   // one piece missing doesn't stop the panel
