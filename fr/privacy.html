@@ -96,7 +96,7 @@
 <h3>Relations avec les autres utilisateurs et contenus</h3>
 <ul>
 <li>Saluts « à deux doigts » (demandes d’ami ; deux saluts réciproques = amis).</li>
-<li>Messages directs avec d’autres motards.</li>
+<li>Messages directs et de groupe, avec photos, vidéos et voix : le serveur ne les garde que jusqu’à leur arrivée sur le téléphone du destinataire, 30 jours au plus. Ensuite ils ne sont que sur vos téléphones. Ce que tu nous écris dans « Problèmes et idées » reste tant que tu as le compte.</li>
 <li>Utilisateurs bloqués et signalements que tu envoies (ou que tu reçois).</li>
 <li>Parcours enregistrés et parcours publiés.</li>
 <li>Lieux que tu ajoutes à la carte (belvédères, rendez-vous) avec nom, note et coordonnées.</li>
@@ -139,6 +139,10 @@
 <p>Pour calculer soleil et ombre et pour dessiner le film, le téléphone télécharge l’altitude du terrain depuis le catalogue public Terrain Tiles sur Amazon Web Services (États-Unis). Les webcams des cols arrivent directement de ceux qui les publient. Ces services reçoivent l’adresse IP et la zone ou l’image demandée.</p>
 <h3>Météo</h3>
 <p>Pour te montrer les prévisions au rendez-vous et le long des parcours, l’application envoie les coordonnées de ces points (pas ton identité) à Open-Meteo (open-meteo.com), un service météo établi en Suisse. Pour te dire quand prendre soin de ta moto, après une balade, l’application demande une seule fois quel temps il a fait le long de la route : elle envoie de un à huit points de la balade, arrondis à environ un kilomètre, jamais le départ ni l’arrivée, sans nom et sans compte.</p>
+<h3>La crew</h3>
+<p>Si toi et un ami vous choisissez, pendant que tu enregistres une balade l'application envoie environ chaque minute ta position et tes kilomètres au serveur, qui ne les montre qu'à ta crew (douze personnes au plus). À moins de 500 mètres du départ, la position n'est pas envoyée. Nous ne gardons que la dernière, sans historique : elle disparaît à la fin de la balade, ou après une heure sans nouvelles. Tu peux tout désactiver ou retirer quelqu'un quand tu veux. Si tu salues la balade d'un ami, ceux qui voient cette balade voient aussi ton nom. Quand vous secouez vos téléphones ensemble, le serveur compare les deux positions et les efface peu après.</p>
+<h3>Recherche et radars</h3>
+<p>Quand tu cherches un lieu, le texte et la zone où tu te trouves vont au service de cartes du téléphone (Apple sur iPhone, Google sur Android) ou, pour les stations-service, garages, cafés, restaurants et hôtels, aux serveurs publics d'OpenStreetMap (Overpass), sans ton nom. Si tu cherches à la voix, la reconnaissance vocale du téléphone la transcrit et peut utiliser les serveurs d'Apple ou de Google : nous ne recevons ni n'enregistrons le son. Tes dernières recherches restent seulement sur le téléphone. Les radars fixes sont déjà dans l'application : pour te prévenir, elle ne demande rien à personne.</p>
 <h3>Garage, échéances et réglages</h3>
 <p>Les motos du garage, le compteur, les pleins, les révisions, le contrôle technique, la vignette fiscale, l’assurance, les cols, les parcours importés et les réglages sont enregistrés sur le serveur avec ton compte, pour les retrouver si tu changes de téléphone. Ils sont dans une table privée : les autres utilisateurs ne peuvent pas les lire.</p>
 <h3>Dépenses et carnet d’entretien</h3>
